@@ -21,6 +21,7 @@
     --q-stepper-button-fg-off: var(--q-fg-subtle);
     --q-stepper-button-bg-hover: var(--q-bg-hover);
     --q-stepper-border-focus: var(--q-accent);
+    --q-stepper-border-invalid: var(--q-status-error-fg);
     --q-stepper-ring-focus: var(--q-ring-soft);
     --q-stepper-field-min-width: var(--q-space-5);
     --q-stepper-field-char: 9px;
@@ -51,6 +52,10 @@
     &:has(> .q-stepper__field:focus-visible) {
       border-color: var(--q-stepper-border-focus);
       box-shadow: var(--q-stepper-ring-focus);
+    }
+
+    &:has(> .q-stepper__field[aria-invalid="true"]) {
+      border-color: var(--q-stepper-border-invalid);
     }
 
     &--sm {

@@ -318,6 +318,7 @@ export function BarChart({
 						x={act.tip[0]}
 						y={act.tip[1]}
 						bounds={{ width }}
+						clear={horizontal ? 0 : act.hit.width / 2}
 						title={act.cat}
 						rows={[{ name: act.s.name, value: formatValue(act.val), color: color(act.s, act.i) }]}
 					/>

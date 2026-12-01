@@ -79,8 +79,11 @@
       box-shadow: var(--q-text-area-ring-focus);
     }
 
+    // aria-invalid too: FormField sets it without the error prop.
     &--invalid,
-    &--invalid:focus {
+    &--invalid:focus,
+    &[aria-invalid="true"],
+    &[aria-invalid="true"]:focus {
       border-color: var(--q-text-area-border-invalid);
     }
 

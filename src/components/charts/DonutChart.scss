@@ -45,7 +45,8 @@
     fill: var(--_color);
     stroke: var(--q-donut-chart-segment-gap);
     stroke-width: var(--q-chart-line-width);
-    outline: none;
+    // An earlier layer's !important beats the global ring's (q.utilities), which boxed the segment.
+    outline: none !important;
     transition: opacity var(--q-dur-hover) var(--q-ease-soft);
 
     &:focus-visible {

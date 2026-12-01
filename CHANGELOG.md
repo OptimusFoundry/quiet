@@ -2,6 +2,32 @@
 
 quiet follows [semver](https://semver.org). Releases are git tags `vX.Y.Z`; nothing is published to a registry.
 
+## 1.5.2
+
+### Fixed
+
+- Keyboard focus draws one ring where it drew two or three. `Dropdown`, `DatePicker` and
+  `MultiSelect` now take the field focus look (accent edge, soft halo) on Tab, as `TextField`
+  does. `Slider`, `ElasticSlider`, `ConsensusSlider`, `RunScrubber`, `ProbabilityToggle` and
+  `ThresholdHandles` keep only their own ring, and `BarChart` and `DonutChart` marks no longer
+  get a box around them. The four agent sliders show the ring for keyboard focus only, not after
+  a click.
+- The focus ring is no longer cut off on a `Sidebar` item, a row of a bordered `List`, or a
+  button in an attached `ButtonGroup`. It is drawn inside the element there.
+- A control inside a `FormField` with `error` shows the error edge. `TextField`, `TextArea`,
+  `Select`, `Dropdown`, `DatePicker`, `MultiSelect` and `Stepper` now read `aria-invalid`, which
+  is what `FormField` sets; before, only the control's own `error` prop coloured the edge.
+  `Stepper` gets `--q-stepper-border-invalid`.
+- A `BarChart` tooltip opens beside the bar it describes, not on top of it. `ChartTooltip` takes
+  `clear`: half the width of the mark at the anchor.
+- A `Drawer` as wide as the viewport has square corners, so the scrim no longer shows through
+  them on a phone.
+- A loading `Table` row is as tall as a text row, so the table doesn't jump when the data lands.
+
+### Removed
+
+- The unused `of-fade` keyframes that `CommandPalette.scss` kept from the reference.
+
 ## 1.5.1
 
 ### Fixed

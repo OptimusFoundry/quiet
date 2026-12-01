@@ -103,8 +103,11 @@
       color: var(--q-select-fg-placeholder);
     }
 
+    // aria-invalid too: FormField sets it without the error prop.
     .q-select--invalid &,
-    .q-select--invalid &:focus {
+    .q-select--invalid &:focus,
+    &[aria-invalid="true"],
+    &[aria-invalid="true"]:focus {
       border-color: var(--q-select-border-invalid);
     }
   }

@@ -167,15 +167,18 @@
       background: var(--q-multi-select-filled-bg);
     }
 
-    &:has(> [aria-expanded="true"]),
-    .q-multi-select--filled > &:has(> [aria-expanded="true"]) {
+    &:has(> :is(:focus-visible, [aria-expanded="true"])),
+    .q-multi-select--filled > &:has(> :is(:focus-visible, [aria-expanded="true"])) {
       border-color: var(--q-multi-select-field-border-open);
       background: var(--q-multi-select-field-bg);
       box-shadow: var(--q-multi-select-field-ring-open);
     }
 
+    // aria-invalid too: FormField sets it without the error prop.
     .q-multi-select--invalid > &,
-    .q-multi-select--invalid > &:has(> [aria-expanded="true"]) {
+    .q-multi-select--invalid > &:has(> :is(:focus-visible, [aria-expanded="true"])),
+    .q-multi-select > &:has(> [aria-invalid="true"]),
+    .q-multi-select > &:has(> [aria-invalid="true"]:is(:focus-visible, [aria-expanded="true"])) {
       border-color: var(--q-multi-select-field-border-invalid);
     }
   }
@@ -184,6 +187,12 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
+
+    // Keyboard focus takes the field's look, not the global ring. An earlier layer's !important
+    // beats the ring's (q.utilities).
+    &:focus-visible {
+      outline: none !important;
+    }
   }
 
   .q-multi-select__values {

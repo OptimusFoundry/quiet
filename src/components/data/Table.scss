@@ -331,6 +331,8 @@
     display: block;
     width: 50%;
     height: var(--q-table-skeleton-height);
+    // Fills one text line, so rows don't change height when the data lands.
+    margin-block: calc((1lh - var(--q-table-skeleton-height)) / 2);
     background: var(--q-table-skeleton-bg);
 
     &--first {

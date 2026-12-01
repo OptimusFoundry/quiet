@@ -118,7 +118,9 @@
     left: 0;
     right: 0;
     height: var(--q-threshold-handles-hit);
-    outline: none;
+    // The tag draws the ring. An earlier layer's !important beats the global one's (q.utilities),
+    // which boxed the full-width hit area.
+    outline: none !important;
     cursor: ns-resize;
     touch-action: none;
     transform: translateY(-50%);

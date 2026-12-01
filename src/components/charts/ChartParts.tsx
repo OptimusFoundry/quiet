@@ -27,6 +27,8 @@ export interface ChartTooltipProps {
 	x: number;
 	y: number;
 	bounds: { width: number };
+	/** Half the width of the mark at the anchor, in px, so the readout starts beside it, not on it */
+	clear?: number;
 	title?: React.ReactNode;
 	rows: ChartTooltipRow[];
 }
@@ -67,9 +69,9 @@ export function ChartLegend({ items, kind = "dot", className, style }: ChartLege
 }
 
 /** Floating readout at (x, y) px inside the plot; flips left/up so it stays inside `bounds`. */
-export function ChartTooltip({ x, y, bounds, title, rows }: ChartTooltipProps) {
+export function ChartTooltip({ x, y, bounds, clear = 0, title, rows }: ChartTooltipProps) {
 	const flipX = x > bounds.width * 0.6;
-	const tx = flipX ? `calc(${x}px - 100% - 12px)` : `${x + 12}px`;
+	const tx = flipX ? `calc(${x - clear}px - 100% - 12px)` : `${x + clear + 12}px`;
 	const ty = `max(0px, calc(${y}px - 50%))`;
 	return (
 		<div
