@@ -142,15 +142,24 @@
       background: var(--q-dropdown-filled-bg);
     }
 
-    &[aria-expanded="true"],
-    .q-dropdown--filled > &[aria-expanded="true"] {
+    // Keyboard focus takes the field's look, not the global ring. An earlier layer's !important
+    // beats the ring's (q.utilities).
+    &:focus-visible {
+      outline: none !important;
+    }
+
+    &:is(:focus-visible, [aria-expanded="true"]),
+    .q-dropdown--filled > &:is(:focus-visible, [aria-expanded="true"]) {
       border-color: var(--q-dropdown-trigger-border-open);
       background: var(--q-dropdown-trigger-bg);
       box-shadow: var(--q-dropdown-trigger-ring-open);
     }
 
+    // aria-invalid too: FormField sets it without the error prop.
     .q-dropdown--invalid > &,
-    .q-dropdown--invalid > &[aria-expanded="true"] {
+    .q-dropdown--invalid > &:is(:focus-visible, [aria-expanded="true"]),
+    .q-dropdown > &[aria-invalid="true"],
+    .q-dropdown > &[aria-invalid="true"]:is(:focus-visible, [aria-expanded="true"]) {
       border-color: var(--q-dropdown-trigger-border-invalid);
     }
   }

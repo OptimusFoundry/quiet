@@ -99,10 +99,11 @@
     height: var(--q-run-scrubber-thumb);
     border-radius: var(--q-radius-pill);
     background: var(--q-run-scrubber-thumb-bg);
-    outline: none;
+    // The thumb draws its own ring. An earlier layer's !important beats the global one's (q.utilities).
+    outline: none !important;
     transition: left var(--_glide) var(--q-ease-soft);
 
-    &:focus {
+    &:focus-visible {
       box-shadow: var(--q-run-scrubber-thumb-ring);
     }
   }

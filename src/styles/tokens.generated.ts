@@ -2147,6 +2147,7 @@ export type TokenName =
 	| "--q-step-indicator-vertical-step-pb"
 	| "--q-stepper-border"
 	| "--q-stepper-border-focus"
+	| "--q-stepper-border-invalid"
 	| "--q-stepper-button-bg-hover"
 	| "--q-stepper-button-fg"
 	| "--q-stepper-button-fg-off"

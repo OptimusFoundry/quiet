@@ -95,11 +95,12 @@
     height: var(--_k);
     border-radius: var(--q-radius-pill);
     background: var(--q-probability-toggle-thumb-bg);
-    outline: none;
+    // The thumb draws its own ring. An earlier layer's !important beats the global one's (q.utilities).
+    outline: none !important;
     transform: translateY(-50%);
     transition: left var(--_glide) var(--q-ease-soft);
 
-    &:focus {
+    &:focus-visible {
       box-shadow: var(--q-probability-toggle-thumb-ring);
     }
   }

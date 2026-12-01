@@ -165,6 +165,12 @@
       background: var(--q-list-item-bg-selected);
     }
 
+    // Inside the row, and rounded: a bordered list clips its children, which cut an outset ring.
+    .q-list--bordered &:focus-visible {
+      border-radius: var(--q-list-item-radius);
+      outline-offset: calc(var(--q-space-0-25) * -1) !important;
+    }
+
     &--interactive:is(:hover, :focus-visible) {
       background: var(--q-list-item-bg-hover);
 

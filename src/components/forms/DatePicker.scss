@@ -143,13 +143,22 @@
       cursor: not-allowed;
     }
 
-    &[aria-expanded="true"] {
+    // Keyboard focus takes the field's look, not the global ring. An earlier layer's !important
+    // beats the ring's (q.utilities).
+    &:focus-visible {
+      outline: none !important;
+    }
+
+    &:is(:focus-visible, [aria-expanded="true"]) {
       border-color: var(--q-date-picker-trigger-border-open);
       box-shadow: var(--q-date-picker-trigger-ring-open);
     }
 
+    // aria-invalid too: FormField sets it without the error prop.
     &--invalid,
-    &--invalid[aria-expanded="true"] {
+    &--invalid:is(:focus-visible, [aria-expanded="true"]),
+    &[aria-invalid="true"],
+    &[aria-invalid="true"]:is(:focus-visible, [aria-expanded="true"]) {
       border-color: var(--q-date-picker-trigger-border-invalid);
     }
   }

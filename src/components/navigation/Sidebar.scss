@@ -238,6 +238,11 @@
     cursor: pointer;
     transition: background var(--q-dur-hover) var(--q-ease-soft);
 
+    // Inside the item: the sidebar clips sideways, which cut an outset ring's ends.
+    &:focus-visible {
+      outline-offset: calc(var(--q-space-0-25) * -1) !important;
+    }
+
     .q-sidebar--compact & {
       height: var(--q-sidebar-item-compact-height);
       font-size: var(--q-sidebar-item-compact-font-size);

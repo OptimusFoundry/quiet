@@ -143,7 +143,8 @@
     height: var(--_k);
     border-radius: var(--q-radius-pill);
     background: var(--q-elastic-slider-thumb-bg);
-    outline: none;
+    // The thumb draws its own ring. An earlier layer's !important beats the global one's (q.utilities).
+    outline: none !important;
     transform: scaleX(calc(1 + var(--_stretch) * var(--q-elastic-slider-stretch)));
     transform-origin: left;
     transition:
@@ -151,7 +152,7 @@
       transform var(--q-dur-expand) var(--q-ease-soft),
       box-shadow var(--q-dur-hover) var(--q-ease-soft);
 
-    &:focus {
+    &:focus-visible {
       box-shadow: var(--q-elastic-slider-thumb-ring);
     }
 

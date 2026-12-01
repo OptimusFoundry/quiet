@@ -59,12 +59,15 @@
     max-width: var(--_max-width);
     height: 100%;
     overflow: hidden;
-    border-radius: var(--q-drawer-radius) 0 0 var(--q-drawer-radius);
+    // Rounded only while the scrim shows beside the panel: 0 once the panel is as wide as the viewport.
+    --_radius: clamp(0px, (100vw - var(--_max-width)) * 9999, var(--q-drawer-radius));
+
+    border-radius: var(--_radius) 0 0 var(--_radius);
     background: var(--q-drawer-bg);
     box-shadow: var(--q-drawer-shadow);
 
     .q-drawer--left > & {
-      border-radius: 0 var(--q-drawer-radius) var(--q-drawer-radius) 0;
+      border-radius: 0 var(--_radius) var(--_radius) 0;
     }
 
     &--sm { --_max-width: var(--q-drawer-sm-width); }

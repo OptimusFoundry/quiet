@@ -64,6 +64,36 @@
         --_divider: var(--q-button-group-divider-ink);
       }
 
+      // Inside the button: the group clips its children, which cut an outset ring.
+      > :focus-visible {
+        outline-offset: calc(var(--q-space-0-25) * -1) !important;
+      }
+
+      // The end children follow the group's corners, so that ring isn't cut there either.
+      > :first-child {
+        border-start-start-radius: inherit !important;
+      }
+
+      > :last-child {
+        border-end-end-radius: inherit !important;
+      }
+
+      &:not(.q-button-group--vertical) > :first-child {
+        border-end-start-radius: inherit !important;
+      }
+
+      &:not(.q-button-group--vertical) > :last-child {
+        border-start-end-radius: inherit !important;
+      }
+
+      &.q-button-group--vertical > :first-child {
+        border-start-end-radius: inherit !important;
+      }
+
+      &.q-button-group--vertical > :last-child {
+        border-end-start-radius: inherit !important;
+      }
+
       > * + * {
         border-left: var(--q-hairline) solid var(--_divider) !important;
       }
