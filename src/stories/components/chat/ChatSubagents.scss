@@ -1,0 +1,20 @@
+/* ChatSubagents stories: a stand-in for the AppShell third pane (360 wide, on the page ground). */
+.q-sb-chat-subagents__pane {
+	display: grid;
+	gap: var(--q-space-1);
+	box-sizing: border-box;
+	width: 360px;
+	max-width: 100%;
+	padding: var(--q-space-1-5);
+	border-radius: var(--q-radius-lg);
+	background: var(--q-bg);
+	box-shadow: var(--q-shadow-float);
+}
+
+.q-sb-chat-subagents__pane-title {
+	margin: 0;
+	padding: 0 var(--q-space-1-25);
+	color: var(--q-fg);
+	font-size: var(--q-text-sm);
+	font-weight: var(--q-weight-semibold);
+}

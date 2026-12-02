@@ -174,8 +174,11 @@ export function rovingKeyDown(
 /**
  * Keeps an element mounted while its exit animation plays.
  * `state` is "open" | "closing"; render while `mounted`, set data-state={state}.
+ * `exit` is the time to wait before unmounting: milliseconds, or the name of a duration token
+ * (`"--q-dur-exit"`, `"--q-dur-expand"`), read from the root element when the close starts.
+ * Reduced motion never waits.
  */
-export function usePresence(open: boolean, exitMs = 160) {
+export function usePresence(open: boolean, exit: number | TokenName = 160) {
 	const [mounted, setMounted] = useState(open);
 	const [state, setState] = useState<"open" | "closing">(open ? "open" : "closing");
 	useEffect(() => {
@@ -187,10 +190,16 @@ export function usePresence(open: boolean, exitMs = 160) {
 		if (!mounted) return;
 		setState("closing");
 		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		const t = setTimeout(() => setMounted(false), reduce ? 0 : exitMs);
+		const t = setTimeout(() => setMounted(false), reduce ? 0 : exitMs(exit));
 		return () => clearTimeout(t);
-	}, [open, exitMs, mounted]);
+	}, [open, exit, mounted]);
 	return { mounted, state };
+}
+
+function exitMs(exit: number | TokenName): number {
+	if (typeof exit === "number") return exit;
+	const ms = motionToken(document.documentElement, exit);
+	return typeof ms === "number" ? ms : 0;
 }
 
 /** Reads a motion token for the Web Animations API: durations in ms, easings as strings. */

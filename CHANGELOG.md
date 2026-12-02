@@ -2,6 +2,45 @@
 
 quiet follows [semver](https://semver.org). Releases are git tags `vX.Y.Z`; nothing is published to a registry.
 
+## 1.6.0
+
+Chat parts and motion that apps were building for themselves, taken from how agentworks uses quiet.
+
+### Added
+
+- `ChatSubagents`: the subagents a turn started, as compact rows with a status, a type and a time.
+  A row opens that subagent's transcript through `onOpen`; it does not expand. `variant="inline"`
+  sits in a message under a foldable header with a count; `variant="list"` is the same rows for a
+  pane. `current` marks the one that is open. Statuses: waiting, running, completed, failed,
+  interrupted.
+- `ChatSources` and `ChatCitation`: a numbered row of sources under a message, and the small
+  numbered marker that points at one from the text. A source with `href` is a link.
+- `ChatProse`: typography for the HTML a markdown renderer produces inside a message (headings,
+  lists, task lists, quotes, tables that scroll inside themselves, inline code, links). quiet
+  ships no parser; the app keeps its own.
+- `ChatArtifact`: a file a turn produced, as a `row` with an Open action or a `card` with a
+  thumbnail. `current` marks the one open in the pane.
+- `Presence`, `Swap` and `Collapse` (layout): React components for the `q-anim-*` and
+  `q-collapse` motion classes. `Presence` keeps its children mounted while they animate out,
+  `Swap` fades content in when its key changes, `Collapse` expands and collapses height.
+- `usePresence` and `motionToken` are exported. `usePresence` also takes a duration token name
+  (`"--q-dur-expand"`) in place of milliseconds.
+- `ToolCall` takes `action`: a control at the row's end, outside the toggle. It also takes `ref`
+  and rest props now.
+- `ChatComposer` takes `maxLength` (counted in code points, with a counter from 90% and
+  `formatCount` for its text; over the limit Send and Enter are off), a `stop` node that
+  replaces the built-in Stop button while `busy`, and an `onSubmit` that may return a promise or
+  `false`: the text and attachments are kept when the send fails.
+- A pattern screen, "Agent turn", that shows these parts in one assistant reply.
+
+### Changed
+
+- `ToolCall kind="thinking"` is a muted row with no ground. Its label reads "Thought for 12
+  seconds" from `duration` once done ("Thinking" while running), and `output` shows as prose, not
+  as a mono block. Tool rows look as before.
+- `ToolCall` wraps its toggle in a new `.q-tool-call__row` element. App CSS that reached into
+  `.q-tool-call` by child position may need a look.
+
 ## 1.5.2
 
 ### Fixed

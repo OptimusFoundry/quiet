@@ -3,9 +3,12 @@ import { Button } from "../../../components/core/Button";
 import { Text } from "../../../components/core/Text";
 import { AspectRatio } from "../../../components/layout/AspectRatio";
 import { Col } from "../../../components/layout/Col";
+import { Collapse } from "../../../components/layout/Collapse";
 import { Grid } from "../../../components/layout/Grid";
 import { PageTransition } from "../../../components/layout/PageTransition";
+import { Presence } from "../../../components/layout/Presence";
 import { Stack } from "../../../components/layout/Stack";
+import { Swap } from "../../../components/layout/Swap";
 import type { Tile } from "./types";
 
 export const tiles: Tile[] = [
@@ -85,6 +88,45 @@ export const tiles: Tile[] = [
 					</Text>
 				</Stack>
 			</PageTransition>
+		),
+	},
+	{
+		name: "Presence",
+		blurb: "Keeps content mounted while it animates out, then removes it.",
+		render: () => (
+			<Presence open anim="rise">
+				<Badge variant="success">Saved</Badge>
+			</Presence>
+		),
+	},
+	{
+		name: "Swap",
+		blurb: "Fades content in when its key changes.",
+		render: () => (
+			<Swap swapKey="running">
+				<Stack gap="xs" align="center">
+					<Text size="sm" color="heading">
+						Run #4182
+					</Text>
+					<Badge>Running</Badge>
+				</Stack>
+			</Swap>
+		),
+	},
+	{
+		name: "Collapse",
+		blurb: "Expands and collapses by height, without measuring.",
+		render: () => (
+			<Stack gap="xs" align="center">
+				<Button size="sm" variant="secondary" aria-expanded="true">
+					Hide details
+				</Button>
+				<Collapse open>
+					<Text size="sm" color="muted">
+						Started 09:14, 2 min 40 s
+					</Text>
+				</Collapse>
+			</Stack>
 		),
 	},
 ];

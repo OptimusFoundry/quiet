@@ -1,6 +1,10 @@
 import { Attachment } from "../../../components/chat/Attachment";
+import { ChatArtifact } from "../../../components/chat/ChatArtifact";
 import { ChatComposer } from "../../../components/chat/ChatComposer";
 import { ChatMessage } from "../../../components/chat/ChatMessage";
+import { ChatProse } from "../../../components/chat/ChatProse";
+import { ChatSources } from "../../../components/chat/ChatSources";
+import { ChatSubagents } from "../../../components/chat/ChatSubagents";
 import { ChatThread } from "../../../components/chat/ChatThread";
 import { CodeBlock } from "../../../components/chat/CodeBlock";
 import { PromptSuggestions } from "../../../components/chat/PromptSuggestions";
@@ -104,6 +108,69 @@ export const tiles: Tile[] = [
 					language="sql"
 					code={"select count(*) as runs\nfrom runs\nwhere status = 'failed';"}
 				/>
+			</div>
+		),
+	},
+	{
+		name: "ChatSubagents",
+		blurb: "The subagents a turn started: a row each, opened in the pane.",
+		wide: true,
+		render: () => (
+			<div className="q-sb-tile-stack">
+				<ChatSubagents
+					summary="Find why mail bounces"
+					agents={[
+						{ id: "1", title: "Read the bounce log", status: "completed", meta: "41s" },
+						{ id: "2", title: "Audit the DNS records", status: "running", meta: "38s" },
+						{ id: "3", title: "Compare the sender score", status: "waiting" },
+					]}
+				/>
+			</div>
+		),
+	},
+	{
+		name: "ChatSources",
+		blurb: "What a reply cites: a numbered row under the message.",
+		wide: true,
+		render: () => (
+			<div className="q-sb-tile-stack">
+				<ChatSources
+					sources={[
+						{ title: "Sends, last 7 days", kind: "Query" },
+						{ title: "Bounce log", kind: "Log" },
+					]}
+				/>
+			</div>
+		),
+	},
+	{
+		name: "ChatProse",
+		blurb: "Typography for rendered markdown in a message; you keep your parser.",
+		wide: true,
+		render: () => (
+			<div className="q-sb-tile-stack">
+				<ChatProse>
+					<h3>Where the minutes went</h3>
+					<p>
+						Fewer runs, but <strong>longer ones</strong>. See the <a href="#report">report</a>.
+					</p>
+					<ul>
+						<li>
+							Hosted minutes from <code>runs</code>: up 41%
+						</li>
+						<li>Self-hosted minutes: flat</li>
+					</ul>
+				</ChatProse>
+			</div>
+		),
+	},
+	{
+		name: "ChatArtifact",
+		blurb: "What a turn produced, under the reply: a row for one, cards for several.",
+		wide: true,
+		render: () => (
+			<div className="q-sb-tile-stack">
+				<ChatArtifact name="q3-pipeline.xlsx" meta="Spreadsheet · v3" onOpen={() => {}} />
 			</div>
 		),
 	},

@@ -22,6 +22,7 @@ const meta = {
 	argTypes: {
 		summary: { control: "text" },
 		children: { control: false },
+		action: { control: false },
 		onOpenChange: { control: false },
 	},
 	decorators: [
@@ -68,7 +69,6 @@ export const States: Story = {
 				kind="thinking"
 				status="done"
 				duration={3400}
-				summary="Weighing the two release notes"
 				output="The second draft is shorter and keeps the one change that matters; the first buries it in the third sentence."
 			/>
 		</Column>
@@ -90,6 +90,123 @@ export const Failed: Story = {
 		output: "403: approver lacks the billing role",
 		defaultOpen: true,
 	},
+};
+
+const REASONING = `The log reader is back. One domain accounts for almost every bounce, so the list is fine. Northwind began to enforce DMARC on Monday, which matches the first rejection.
+
+I can say what is known now. The fix waits until the DNS audit confirms the record.`;
+
+export const Thinking: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'`kind="thinking"`: a muted line with no ground, behind the answer. The label comes from `status` and `duration`: "Thinking" while it runs, "Thought for 12 seconds" from milliseconds (minutes when long), a string duration as given, and "Thought" without one.',
+			},
+		},
+	},
+	render: () => (
+		<Column wide>
+			<ToolCall kind="thinking" status="running" />
+			<ToolCall kind="thinking" status="done" duration={12_000} output={REASONING} />
+			<ToolCall kind="thinking" status="done" duration={184_000} output={REASONING} />
+			<ToolCall kind="thinking" status="done" duration="a moment" output={REASONING} />
+			<ToolCall kind="thinking" status="done" output={REASONING} />
+		</Column>
+	),
+};
+
+export const ThinkingOpen: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story:
+					"Open, the reasoning in `output` reads as muted sans prose. A blank line starts a new paragraph.",
+			},
+		},
+	},
+	render: () => (
+		<Column wide>
+			<ChatMessage from="assistant" name="Claude" showCopy={false}>
+				<ToolCall kind="thinking" status="done" duration={4000} output={REASONING} defaultOpen />
+				<p>
+					Your list is not the problem. Of the 231 bounces, 212 come from one receiving domain,
+					which began to reject mail that fails DMARC on Monday.
+				</p>
+				<ToolCall
+					name="query_database"
+					status="done"
+					duration={640}
+					summary="sends · Beta · EU · last 7 days"
+					input={{ table: "sends", campaign: "Beta · EU", range: "7d" }}
+					output="3,609 sends · 231 bounced"
+				/>
+			</ChatMessage>
+		</Column>
+	),
+};
+
+export const WithAction: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story:
+					"`action`: a control that belongs to the row, at its end and outside the toggle. It stays when the row is folded. Tab reaches the toggle, then the action.",
+			},
+		},
+	},
+	render: () => (
+		<Column wide>
+			<ToolCall
+				name="write_file"
+				status="done"
+				duration={420}
+				summary="reports/bounces-week-41.md"
+				input={{ path: "reports/bounces-week-41.md" }}
+				output="Wrote 38 lines"
+				action={
+					<Button size="sm" variant="ghost">
+						Open
+					</Button>
+				}
+			/>
+			<ToolCall
+				name="run_tests"
+				status="error"
+				duration={18_400}
+				summary="webapp · 3 of 212 failed"
+				input={{ suite: "webapp" }}
+				output="3 failed: composer.spec.ts, thread.spec.ts, log.spec.ts"
+				defaultOpen
+				action={
+					<Button size="sm" variant="ghost">
+						View log
+					</Button>
+				}
+			/>
+			<ToolCall
+				name="take_screenshot"
+				status="done"
+				duration={900}
+				action={
+					<Button size="sm" variant="ghost">
+						Open
+					</Button>
+				}
+			/>
+			<ToolCall
+				kind="thinking"
+				status="done"
+				duration={12_000}
+				output={REASONING}
+				action={
+					<Button size="sm" variant="ghost">
+						Open in log
+					</Button>
+				}
+			/>
+		</Column>
+	),
 };
 
 function Controlled() {

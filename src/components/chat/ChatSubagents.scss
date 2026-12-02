@@ -1,0 +1,283 @@
+// ChatSubagents — the subagents a turn started. BEM: .q-chat-subagents, __header, __marker, __dot,
+// __label, __summary, __count, __chevron, __list, __item, __row, __text, __title, __type, __meta;
+// --inline, --list, --running; __item--{waiting, running, completed, failed, interrupted}.
+// Inline it takes ToolCall's ground, radius, row height and type; the rows sit on the page ground.
+@use "../../styles/layers";
+
+@layer q.tokens {
+  :root,
+  [data-theme] {
+    --q-chat-subagents-bg: var(--q-bg-subtle);
+    --q-chat-subagents-bg-hover: var(--q-bg-subtle-hover);
+    --q-chat-subagents-radius: var(--q-radius-md);
+    --q-chat-subagents-px: var(--q-space-1-5);
+    --q-chat-subagents-height: var(--q-control-md);
+    --q-chat-subagents-label-fg: var(--q-fg);
+    --q-chat-subagents-label-size: var(--q-text-sm);
+    --q-chat-subagents-label-weight: var(--q-weight-medium);
+    --q-chat-subagents-summary-fg: var(--q-fg-muted);
+    --q-chat-subagents-meta-fg: var(--q-fg-muted);
+    --q-chat-subagents-meta-font: var(--q-font-label);
+    --q-chat-subagents-meta-size: var(--q-text-label);
+    --q-chat-subagents-list-bg: var(--q-bg);
+    --q-chat-subagents-list-radius: var(--q-radius-sm);
+    --q-chat-subagents-row-radius: var(--q-radius-xs);
+    --q-chat-subagents-row-bg-hover: var(--q-bg-hover);
+    --q-chat-subagents-row-bg-current: var(--q-bg-subtle);
+    --q-chat-subagents-row-list-radius: var(--q-radius-sm);
+    --q-chat-subagents-row-list-px: var(--q-space-1-25);
+    --q-chat-subagents-row-list-py: var(--q-space-1);
+    --q-chat-subagents-title-fg: var(--q-fg);
+    --q-chat-subagents-title-fg-waiting: var(--q-fg-muted);
+    --q-chat-subagents-type-fg: var(--q-fg-muted);
+    --q-chat-subagents-type-font: var(--q-font-mono);
+    --q-chat-subagents-type-size: var(--q-text-xs);
+    --q-chat-subagents-dot-size: var(--q-space-0-75);
+    --q-chat-subagents-dot-header: var(--q-fg);
+    --q-chat-subagents-dot-waiting: var(--q-border-strong);
+    --q-chat-subagents-dot-running: var(--q-accent);
+    --q-chat-subagents-dot-completed: var(--q-status-success-fg);
+    --q-chat-subagents-dot-failed: var(--q-status-error-fg);
+    --q-chat-subagents-dot-interrupted: var(--q-status-warning-fg);
+  }
+}
+
+@layer q.components {
+  .q-chat-subagents {
+    min-width: 0;
+    font-family: var(--q-font-sans);
+  }
+
+  .q-chat-subagents--inline {
+    border-radius: var(--q-chat-subagents-radius);
+    background: var(--q-chat-subagents-bg);
+    transition: background var(--q-dur-hover) var(--q-ease-soft);
+
+    &:has(.q-chat-subagents__header:not(:disabled):is(:hover, :focus-visible)) {
+      background: var(--q-chat-subagents-bg-hover);
+    }
+  }
+
+  .q-chat-subagents__header,
+  .q-chat-subagents__row {
+    display: flex;
+    align-items: center;
+    gap: var(--q-space-1);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--q-chat-subagents-height);
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+
+  .q-chat-subagents__header {
+    padding: 0 var(--q-chat-subagents-px);
+    border-radius: inherit;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  .q-chat-subagents__marker {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--q-space-1-5);
+  }
+
+  .q-chat-subagents__dot {
+    box-sizing: border-box;
+    width: var(--q-chat-subagents-dot-size);
+    height: var(--q-chat-subagents-dot-size);
+    border-radius: var(--q-radius-pill);
+    background: var(--q-chat-subagents-dot-header);
+    transition: background-color var(--q-dur-enter) var(--q-ease-soft);
+  }
+
+  // Folded, the header carries the running mark, so a reply never shows two.
+  .q-chat-subagents--running .q-chat-subagents__header[aria-expanded="false"] .q-chat-subagents__dot {
+    background: var(--q-chat-subagents-dot-running);
+  }
+
+  .q-chat-subagents__item--waiting .q-chat-subagents__dot {
+    background: var(--q-chat-subagents-dot-waiting);
+  }
+
+  // The one accent mark in the reply: the agent at work.
+  .q-chat-subagents__item--running .q-chat-subagents__dot {
+    background: var(--q-chat-subagents-dot-running);
+  }
+
+  .q-chat-subagents__item--completed .q-chat-subagents__dot {
+    background: var(--q-chat-subagents-dot-completed);
+  }
+
+  .q-chat-subagents__item--failed .q-chat-subagents__dot {
+    background: var(--q-chat-subagents-dot-failed);
+  }
+
+  // Stopped before it finished: a hollow mark, as in AgentRun.
+  .q-chat-subagents__item--interrupted .q-chat-subagents__dot {
+    border: var(--q-hairline) solid var(--q-chat-subagents-dot-interrupted);
+    background: transparent;
+  }
+
+  .q-chat-subagents__label {
+    flex: none;
+    color: var(--q-chat-subagents-label-fg);
+    font-size: var(--q-chat-subagents-label-size);
+    font-weight: var(--q-chat-subagents-label-weight);
+  }
+
+  .q-chat-subagents__summary {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--q-chat-subagents-summary-fg);
+    font-size: var(--q-chat-subagents-label-size);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .q-chat-subagents__count,
+  .q-chat-subagents__meta {
+    flex: none;
+    margin-left: auto;
+    padding-left: var(--q-space-1);
+    color: var(--q-chat-subagents-meta-fg);
+    font-family: var(--q-chat-subagents-meta-font);
+    font-size: var(--q-chat-subagents-meta-size);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--q-tracking-label);
+    white-space: nowrap;
+  }
+
+  .q-chat-subagents__chevron {
+    flex: none;
+    color: var(--q-chat-subagents-meta-fg);
+    transition: transform var(--q-dur-expand) var(--q-ease-soft);
+  }
+
+  .q-chat-subagents__header[aria-expanded="true"] .q-chat-subagents__chevron {
+    transform: rotate(90deg);
+  }
+
+  .q-chat-subagents__list {
+    display: grid;
+    gap: var(--q-space-0-25);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Indented under the label, on the page ground. The padding leaves room for a row's focus ring
+  // inside the collapse, which clips.
+  .q-chat-subagents--inline .q-chat-subagents__list {
+    margin: 0 var(--q-space-0-75) var(--q-space-0-75) var(--q-space-3);
+    padding: var(--q-space-0-5);
+    border-radius: var(--q-chat-subagents-list-radius);
+    background: var(--q-chat-subagents-list-bg);
+  }
+
+  .q-chat-subagents__item {
+    min-width: 0;
+  }
+
+  .q-chat-subagents__row {
+    padding: 0 var(--q-space-1) 0 var(--q-space-1);
+    border-radius: var(--q-chat-subagents-row-radius);
+    transition: background var(--q-dur-hover) var(--q-ease-soft);
+
+    &[aria-current="true"] {
+      background: var(--q-chat-subagents-row-bg-current);
+    }
+  }
+
+  button.q-chat-subagents__row {
+    cursor: pointer;
+
+    &:is(:hover, :focus-visible) {
+      background: var(--q-chat-subagents-row-bg-hover);
+    }
+  }
+
+  .q-chat-subagents__text {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: var(--q-space-1);
+    min-width: 0;
+  }
+
+  .q-chat-subagents__title {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--q-chat-subagents-title-fg);
+    font-size: var(--q-chat-subagents-label-size);
+    font-weight: var(--q-chat-subagents-label-weight);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .q-chat-subagents__item--waiting .q-chat-subagents__title {
+    color: var(--q-chat-subagents-title-fg-waiting);
+  }
+
+  // The type gives way first, so a long title keeps its room.
+  .q-chat-subagents__type {
+    flex: 0 1000 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--q-chat-subagents-type-fg);
+    font-family: var(--q-chat-subagents-type-font);
+    font-size: var(--q-chat-subagents-type-size);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  // In a pane: two lines a row, the title wraps, the dot and the meta stay on the first line.
+  .q-chat-subagents--list {
+    .q-chat-subagents__row {
+      align-items: flex-start;
+      padding: var(--q-chat-subagents-row-list-py) var(--q-chat-subagents-row-list-px);
+      border-radius: var(--q-chat-subagents-row-list-radius);
+    }
+
+    .q-chat-subagents__marker {
+      min-height: calc(var(--q-chat-subagents-label-size) * var(--q-leading-ui));
+    }
+
+    .q-chat-subagents__meta {
+      line-height: calc(var(--q-chat-subagents-label-size) * var(--q-leading-ui));
+    }
+
+    .q-chat-subagents__text {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--q-space-0-25);
+    }
+
+    .q-chat-subagents__title {
+      line-height: var(--q-leading-ui);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .q-chat-subagents__type {
+      flex: none;
+      line-height: var(--q-leading-ui);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q-chat-subagents__chevron,
+  .q-chat-subagents__dot {
+    transition: none;
+  }
+}

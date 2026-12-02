@@ -1,0 +1,387 @@
+// ChatProse — typography for rendered markdown in a message. BEM: .q-chat-prose (one block; its
+// descendants are plain HTML from the app's markdown renderer, so they are styled by element).
+// Element rules sit in :where() and skip anything carrying a q- class, so a quiet component nested
+// in the prose (CodeBlock, ToolCall) keeps its own styles.
+@use "../../styles/layers";
+
+// An element the markdown renderer made, not part of a quiet component.
+$plain: ':where(:not([class^="q-"], [class*=" q-"]))';
+
+@layer q.tokens {
+  :root,
+  [data-theme] {
+    --q-chat-prose-fg: var(--q-fg-body);
+    --q-chat-prose-size: var(--q-text-md);
+    --q-chat-prose-leading: var(--q-leading-body);
+    --q-chat-prose-gap: var(--q-space-1-5);
+    --q-chat-prose-gap-tight: var(--q-space-0-75);
+    --q-chat-prose-gap-section: var(--q-space-3);
+    --q-chat-prose-gap-subsection: var(--q-space-2-5);
+
+    --q-chat-prose-heading-fg: var(--q-fg);
+    --q-chat-prose-heading-weight: var(--q-weight-semibold);
+    --q-chat-prose-heading-leading: var(--q-leading-ui);
+    --q-chat-prose-h1-size: var(--q-text-xl);
+    --q-chat-prose-h2-size: var(--q-text-lg);
+    --q-chat-prose-h3-size: var(--q-text-md);
+    --q-chat-prose-h4-size: var(--q-text-sm);
+
+    --q-chat-prose-strong-fg: var(--q-fg);
+    --q-chat-prose-strong-weight: var(--q-weight-semibold);
+    --q-chat-prose-em-weight: var(--q-weight-medium);
+    --q-chat-prose-del-fg: var(--q-fg-muted);
+
+    --q-chat-prose-link-fg: var(--q-accent-fg);
+    --q-chat-prose-link-border: var(--q-accent-border);
+
+    --q-chat-prose-list-indent: var(--q-space-2-5);
+    --q-chat-prose-list-gap: var(--q-space-0-5);
+    --q-chat-prose-marker-fg: var(--q-fg-muted);
+    --q-chat-prose-task-size: 14px;
+    --q-chat-prose-task-radius: var(--q-radius-2xs);
+    --q-chat-prose-task-border: var(--q-border-strong);
+    --q-chat-prose-task-bg-checked: var(--q-fg);
+    --q-chat-prose-task-mark: var(--q-bg);
+
+    --q-chat-prose-code-bg: var(--q-bg-well);
+    --q-chat-prose-code-fg: var(--q-fg);
+    --q-chat-prose-code-font: var(--q-font-mono);
+    --q-chat-prose-code-size: 0.86em;
+    --q-chat-prose-code-radius: var(--q-radius-2xs);
+    --q-chat-prose-pre-size: var(--q-text-xs);
+    --q-chat-prose-pre-radius: var(--q-radius-md);
+    --q-chat-prose-pre-px: var(--q-space-2);
+    --q-chat-prose-pre-py: var(--q-space-1-5);
+
+    --q-chat-prose-quote-bg: var(--q-bg-well);
+    --q-chat-prose-quote-radius: var(--q-radius-md);
+    --q-chat-prose-quote-px: var(--q-space-2);
+    --q-chat-prose-quote-py: var(--q-space-1-5);
+
+    --q-chat-prose-table-size: var(--q-text-sm);
+    --q-chat-prose-table-border: var(--q-border);
+    --q-chat-prose-table-px: var(--q-space-1-5);
+    --q-chat-prose-table-py: var(--q-space-1);
+    --q-chat-prose-table-head-fg: var(--q-fg-muted);
+    --q-chat-prose-table-head-size: var(--q-text-label);
+
+    --q-chat-prose-rule: var(--q-border);
+    --q-chat-prose-image-radius: var(--q-radius-md);
+  }
+}
+
+@layer q.components {
+  .q-chat-prose {
+    min-width: 0;
+    color: var(--q-chat-prose-fg);
+    font-family: var(--q-font-sans);
+    font-size: var(--q-chat-prose-size);
+    line-height: var(--q-chat-prose-leading);
+    // A person's bubble keeps typed line breaks; rendered markdown has its own blocks.
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  // In a message the prose takes the turn's ink (a person's bubble is full ink).
+  .q-chat-message__body .q-chat-prose {
+    color: inherit;
+  }
+
+  // Rhythm ---------------------------------------------------------------------------------------
+  // Blocks carry a top margin only, so the first has none above and the last none below, and
+  // nothing doubles with the gap ChatMessage puts between its own children. --_gap is the space
+  // above a block: wider above a heading, tighter right under one.
+  :where(.q-chat-prose) :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, table, hr)#{$plain} {
+    margin: 0;
+  }
+
+  :where(.q-chat-prose) > :where(*) {
+    --_gap: var(--q-chat-prose-gap);
+  }
+
+  :where(.q-chat-prose) > :where(h1, h2) {
+    --_gap: var(--q-chat-prose-gap-section);
+  }
+
+  :where(.q-chat-prose) > :where(h3, h4, h5, h6) {
+    --_gap: var(--q-chat-prose-gap-subsection);
+  }
+
+  :where(.q-chat-prose) > :where(h1, h2, h3, h4, h5, h6) + :where(*) {
+    --_gap: var(--q-chat-prose-gap-tight);
+  }
+
+  // Not in :where(): a nested quiet component zeroes its own margin and still needs the gap.
+  .q-chat-prose > :not(:first-child) {
+    margin-top: var(--_gap);
+  }
+
+  :where(.q-chat-prose) :where(li, blockquote, td, th) > :where(p, pre, blockquote, table):where(:not(:first-child)) {
+    margin-top: var(--q-chat-prose-gap-tight);
+  }
+
+  // ChatMessage sets the margin of every paragraph in its body (it spaces plain <p> children with
+  // a grid gap, or a bottom margin in a bubble). Inside prose, prose owns the rhythm.
+  .q-chat-message .q-chat-message__body .q-chat-prose p {
+    margin: 0;
+  }
+
+  .q-chat-message .q-chat-message__body .q-chat-prose > p:not(:first-child) {
+    margin-top: var(--_gap);
+  }
+
+  .q-chat-message .q-chat-message__body .q-chat-prose :is(li, blockquote, td, th) > p:not(:first-child) {
+    margin-top: var(--q-chat-prose-gap-tight);
+  }
+
+  // Headings: stepped down for a chat column — an h1 in a reply is not a page title --------------
+  :where(.q-chat-prose) :where(h1, h2, h3, h4, h5, h6)#{$plain} {
+    color: var(--q-chat-prose-heading-fg);
+    font-size: var(--q-chat-prose-h4-size);
+    font-weight: var(--q-chat-prose-heading-weight);
+    letter-spacing: var(--q-tracking-none);
+    line-height: var(--q-chat-prose-heading-leading);
+  }
+
+  :where(.q-chat-prose) :where(h1)#{$plain} {
+    font-size: var(--q-chat-prose-h1-size);
+    letter-spacing: var(--q-tracking-tight);
+  }
+
+  :where(.q-chat-prose) :where(h2)#{$plain} {
+    font-size: var(--q-chat-prose-h2-size);
+    letter-spacing: var(--q-tracking-tight);
+  }
+
+  :where(.q-chat-prose) :where(h3)#{$plain} {
+    font-size: var(--q-chat-prose-h3-size);
+  }
+
+  // Inline ---------------------------------------------------------------------------------------
+  :where(.q-chat-prose) :where(strong, b)#{$plain} {
+    color: var(--q-chat-prose-strong-fg);
+    font-weight: var(--q-chat-prose-strong-weight);
+  }
+
+  // quiet has no italics: emphasis is weight and ink.
+  :where(.q-chat-prose) :where(em, i)#{$plain} {
+    color: var(--q-chat-prose-strong-fg);
+    font-style: normal;
+    font-weight: var(--q-chat-prose-em-weight);
+  }
+
+  :where(.q-chat-prose) :where(del, s)#{$plain} {
+    color: var(--q-chat-prose-del-fg);
+    text-decoration: line-through;
+  }
+
+  // As Link draws it: accent ink on a soft underline that inks up on hover and focus.
+  :where(.q-chat-prose) :where(a)#{$plain} {
+    border-bottom: var(--q-hairline) solid var(--q-chat-prose-link-border);
+    color: var(--q-chat-prose-link-fg);
+    text-decoration: none;
+    transition: border-color var(--q-dur-hover) var(--q-ease-soft);
+
+    &:is(:hover, :focus-visible) {
+      border-bottom-color: currentcolor;
+    }
+  }
+
+  :where(.q-chat-prose) :where(code, kbd, samp)#{$plain} {
+    padding: var(--q-space-0-25) var(--q-space-0-5);
+    border-radius: var(--q-chat-prose-code-radius);
+    background: var(--q-chat-prose-code-bg);
+    color: var(--q-chat-prose-code-fg);
+    font-family: var(--q-chat-prose-code-font);
+    font-size: var(--q-chat-prose-code-size);
+  }
+
+  // Lists ----------------------------------------------------------------------------------------
+  :where(.q-chat-prose) :where(ul, ol)#{$plain} {
+    padding: 0 0 0 var(--q-chat-prose-list-indent);
+  }
+
+  :where(.q-chat-prose) :where(ul)#{$plain} {
+    list-style: disc;
+  }
+
+  :where(.q-chat-prose) :where(ol)#{$plain} {
+    list-style: decimal;
+  }
+
+  :where(.q-chat-prose) :where(li)#{$plain} {
+    padding: 0;
+
+    &::marker {
+      color: var(--q-chat-prose-marker-fg);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  :where(.q-chat-prose) :where(li)#{$plain} + :where(li),
+  :where(.q-chat-prose) :where(li)#{$plain} > :where(ul, ol) {
+    margin-top: var(--q-chat-prose-list-gap);
+  }
+
+  // GFM task lists: the checkbox takes the marker's place. Read-only, so it is ink, not the accent.
+  :where(.q-chat-prose) :where(li)#{$plain}:where(:has(> input[type="checkbox"], > p > input[type="checkbox"])) {
+    list-style: none;
+  }
+
+  :where(.q-chat-prose) :where(li)#{$plain} :where(input[type="checkbox"]) {
+    position: relative;
+    top: var(--q-space-0-25);
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--q-chat-prose-task-size);
+    height: var(--q-chat-prose-task-size);
+    margin: 0 var(--q-space-0-75) 0 calc(-1 * var(--q-chat-prose-list-indent));
+    border: var(--q-hairline) solid var(--q-chat-prose-task-border);
+    border-radius: var(--q-chat-prose-task-radius);
+    background: transparent;
+    appearance: none;
+
+    &:checked {
+      border-color: var(--q-chat-prose-task-bg-checked);
+      background: var(--q-chat-prose-task-bg-checked);
+    }
+
+    &:checked::after {
+      width: 28%;
+      height: 55%;
+      border: solid var(--q-chat-prose-task-mark);
+      border-width: 0 var(--q-space-0-25) var(--q-space-0-25) 0;
+      transform: translateY(-12%) rotate(45deg);
+      content: "";
+    }
+  }
+
+  // Blocks ---------------------------------------------------------------------------------------
+  // A quote is a ground, not a rule down the side.
+  :where(.q-chat-prose) :where(blockquote)#{$plain} {
+    padding: var(--q-chat-prose-quote-py) var(--q-chat-prose-quote-px);
+    border-radius: var(--q-chat-prose-quote-radius);
+    background: var(--q-chat-prose-quote-bg);
+  }
+
+  // A bare <pre>, when the app doesn't swap in CodeBlock: the same ground, scrolling sideways.
+  :where(.q-chat-prose) :where(pre)#{$plain} {
+    padding: var(--q-chat-prose-pre-py) var(--q-chat-prose-pre-px);
+    overflow: auto;
+    border-radius: var(--q-chat-prose-pre-radius);
+    background: var(--q-chat-prose-code-bg);
+    color: var(--q-chat-prose-code-fg);
+    font-family: var(--q-chat-prose-code-font);
+    font-size: var(--q-chat-prose-pre-size);
+    line-height: var(--q-chat-prose-leading);
+    white-space: pre;
+    overflow-wrap: normal;
+    tab-size: 2;
+  }
+
+  :where(.q-chat-prose) :where(pre)#{$plain} > :where(code) {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font-size: inherit;
+  }
+
+  // A wide table scrolls inside itself and never widens the message. Hairlines between rows only.
+  :where(.q-chat-prose) :where(table)#{$plain} {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: var(--q-chat-prose-table-size);
+    line-height: var(--q-leading-ui);
+    // Cells wrap at words; `anywhere` would shrink a wide table to one letter per line.
+    overflow-wrap: break-word;
+  }
+
+  :where(.q-chat-prose) :where(table)#{$plain} :where(th, td) {
+    padding: var(--q-chat-prose-table-py) var(--q-chat-prose-table-px);
+    border: 0;
+    vertical-align: top;
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+
+  :where(.q-chat-prose) :where(table)#{$plain} :where(th) {
+    color: var(--q-chat-prose-table-head-fg);
+    font-family: var(--q-font-label);
+    font-size: var(--q-chat-prose-table-head-size);
+    font-weight: var(--q-weight-label);
+    letter-spacing: var(--q-tracking-label);
+    text-transform: var(--q-case-label);
+    white-space: nowrap;
+  }
+
+  // Figures stay on one line (a column the markdown aligned); the table scrolls before they break.
+  :where(.q-chat-prose) :where(table)#{$plain} :where(td[align], td[style*="text-align"]) {
+    white-space: nowrap;
+  }
+
+  // A column the markdown aligned (align, or an inline text-align) keeps its side.
+  :where(.q-chat-prose) :where(table)#{$plain} :where(th:not([align])) {
+    text-align: start;
+  }
+
+  :where(.q-chat-prose) :where(table)#{$plain} :where(tbody tr) > :where(th, td) {
+    border-top: var(--q-hairline) solid var(--q-chat-prose-table-border);
+  }
+
+  :where(.q-chat-prose) :where(hr)#{$plain} {
+    height: 0;
+    border: 0;
+    border-top: var(--q-hairline) solid var(--q-chat-prose-rule);
+  }
+
+  .q-chat-prose > hr:not(:first-child),
+  .q-chat-prose > hr + :not(:first-child) {
+    margin-top: var(--q-chat-prose-gap-section);
+  }
+
+  :where(.q-chat-prose) :where(img)#{$plain} {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--q-chat-prose-image-radius);
+  }
+
+  // Streaming: when the prose is the reply's last block and ends in a paragraph, ChatMessage's
+  // caret trails that paragraph's last word, as it does for a plain <p> child.
+  .q-chat-message__body:has(> .q-chat-prose:nth-last-child(2) > p:last-child) > .q-chat-message__caret {
+    display: none;
+  }
+
+  .q-chat-message--streaming .q-chat-message__body > .q-chat-prose:nth-last-child(2) > p:last-child::after {
+    display: inline-block;
+    width: var(--q-chat-message-caret-width);
+    height: 1em;
+    margin-left: var(--q-space-0-5);
+    border-radius: var(--q-radius-2xs);
+    background: var(--q-chat-message-caret);
+    vertical-align: text-bottom;
+    animation: q-chat-caret var(--q-dur-pulse) var(--q-ease-soft) infinite;
+    content: "";
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q-chat-message--streaming .q-chat-message__body > .q-chat-prose:nth-last-child(2) > p:last-child::after {
+    animation: none;
+  }
+
+  :where(.q-chat-prose) :where(a) {
+    transition: none;
+  }
+}
