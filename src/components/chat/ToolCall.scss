@@ -1,6 +1,6 @@
-// ToolCall — a tool use or thinking pass inside a reply. BEM: .q-tool-call, __header, __state, __dot,
-// __name, __summary, __meta, __chevron, __detail, __block, __label, __code; --running, --done,
-// --error, --thinking. Folded by default; opens with the shared .q-collapse motion.
+// ToolCall — a tool use or thinking pass inside a reply. BEM: .q-tool-call, __row, __header, __action,
+// __state, __dot, __name, __summary, __meta, __chevron, __detail, __block, __label, __code, __prose;
+// --running, --done, --error, --thinking. Folded by default; opens with the shared .q-collapse motion.
 @use "../../styles/layers";
 
 @layer q.tokens {
@@ -26,6 +26,13 @@
     --q-tool-call-code-font: var(--q-font-mono);
     --q-tool-call-code-size: var(--q-text-xs);
     --q-tool-call-code-radius: var(--q-radius-sm);
+    --q-tool-call-action-px: var(--q-space-0-75);
+    --q-tool-call-thinking-fg: var(--q-fg-muted);
+    --q-tool-call-thinking-fg-hover: var(--q-fg);
+    --q-tool-call-thinking-height: var(--q-space-3);
+    --q-tool-call-thinking-radius: var(--q-radius-xs);
+    --q-tool-call-thinking-prose-size: var(--q-text-sm);
+    --q-tool-call-thinking-prose-leading: var(--q-leading-body);
   }
 }
 
@@ -39,12 +46,27 @@
     font-family: var(--q-font-sans);
   }
 
+  // The toggle and the action sit side by side: the action is never inside the button.
+  .q-tool-call__row {
+    display: flex;
+    align-items: center;
+    border-radius: inherit;
+  }
+
+  .q-tool-call__action {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding-right: var(--q-tool-call-action-px);
+  }
+
   .q-tool-call__header {
     display: flex;
+    flex: 1;
     align-items: center;
     gap: var(--q-space-1);
     box-sizing: border-box;
-    width: 100%;
+    min-width: 0;
     min-height: var(--q-tool-call-height);
     padding: 0 var(--q-tool-call-px);
     border: 0;
@@ -119,6 +141,12 @@
     transition: transform var(--q-dur-expand) var(--q-ease-soft);
   }
 
+  // With no meta before it (a running row), the chevron still sits at the row's end. A thinking
+  // row keeps its chevron beside the label.
+  .q-tool-call:not(.q-tool-call--thinking) .q-tool-call__header:not(:has(.q-tool-call__meta)) .q-tool-call__chevron {
+    margin-left: auto;
+  }
+
   .q-tool-call__header[aria-expanded="true"] .q-tool-call__chevron {
     transform: rotate(90deg);
   }
@@ -154,10 +182,84 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
+
+  // Thinking: one muted line with no ground, so it stays behind the answer. The toggle is only as
+  // wide as its label, and the chevron follows the label.
+  .q-tool-call--thinking {
+    --q-tool-call-bg: transparent;
+    --q-tool-call-bg-hover: transparent;
+    --q-tool-call-height: var(--q-tool-call-thinking-height);
+    --q-tool-call-name-fg: currentcolor;
+    --q-tool-call-name-weight: var(--q-weight-regular);
+    --q-tool-call-summary-fg: currentcolor;
+    --q-tool-call-meta-fg: currentcolor;
+    --q-tool-call-dot-done: currentcolor;
+    --q-tool-call-dot-error: currentcolor;
+    --q-tool-call-px: 0;
+
+    color: var(--q-tool-call-thinking-fg);
+
+    .q-tool-call__row {
+      justify-content: space-between;
+      gap: var(--q-space-1);
+    }
+
+    .q-tool-call__header {
+      flex: 0 1 auto;
+      padding-right: var(--q-space-0-5);
+      border-radius: var(--q-tool-call-thinking-radius);
+      line-height: var(--q-leading-ui);
+      transition: color var(--q-dur-hover) var(--q-ease-soft);
+
+      &:not(:disabled):is(:hover, :focus-visible) {
+        color: var(--q-tool-call-thinking-fg-hover);
+      }
+    }
+
+    .q-tool-call__state {
+      width: auto;
+    }
+
+    .q-tool-call__dot {
+      box-sizing: border-box;
+    }
+
+    .q-tool-call__meta {
+      margin-left: 0;
+    }
+
+    .q-tool-call__chevron {
+      margin-left: calc(-1 * var(--q-space-0-5));
+    }
+
+    .q-tool-call__action {
+      padding-right: 0;
+    }
+
+    .q-tool-call__detail {
+      padding: var(--q-space-0-5) 0 var(--q-space-0-5)
+        calc(var(--q-tool-call-dot-size) + var(--q-space-1));
+    }
+  }
+
+  .q-tool-call__prose {
+    display: grid;
+    gap: var(--q-space-1);
+    color: var(--q-tool-call-thinking-fg);
+    font-size: var(--q-tool-call-thinking-prose-size);
+    line-height: var(--q-tool-call-thinking-prose-leading);
+    overflow-wrap: anywhere;
+
+    & p {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .q-tool-call__chevron {
+  .q-tool-call__chevron,
+  .q-tool-call--thinking .q-tool-call__header {
     transition: none;
   }
 }

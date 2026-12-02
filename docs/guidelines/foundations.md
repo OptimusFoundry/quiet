@@ -145,6 +145,12 @@ page layouts: [grid.md](grid.md), [layouts.md](layouts.md), [sections.md](sectio
 - Reduced motion is handled by the tokens (durations drop to 0). Don't add your own
   `transition: 0.3s` that bypasses them.
 - Use the shared motion utilities (`q-anim-*` with `data-state`, `q-collapse`) for open/close.
+- In React, use the components that drive those utilities: `Presence` (enter and exit; the content
+  stays mounted while it animates out), `Swap` (fades content in when its `swapKey` changes) and
+  `Collapse` (expands by height, unmounts when closed). Don't write your own wrappers.
+- For motion they don't cover, quiet exports the hooks: `usePresence(open, "--q-dur-exit")` keeps an
+  element mounted for a token's duration, and `motionToken(el, name)` reads a duration or easing
+  token for the Web Animations API.
 
 ## Density
 

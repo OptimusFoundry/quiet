@@ -240,6 +240,9 @@ StepIndicator ──●──○──○
 - **Story:** `patterns-assistant--default`.
 - **Rules:**
   - `ChatComposer onSubmit` sends to your API; stream into `<ChatMessage from="assistant" status="streaming">`, then `"done"`.
+  - Return the send's promise from `onSubmit`: the composer waits, and keeps the text if it resolves `false` or rejects. Don't clear or restore the text yourself.
+  - A message limit is `ChatComposer maxLength` (code points; counter from 90%, no send over it), not a counter of your own. A stop control with a confirm step goes in `stop`.
+  - Thinking is `<ToolCall kind="thinking">` with the reasoning in `output`; pass `status` and `duration` and it words its own label. A control for one step ("Open") goes in `ToolCall action`, not in a `Stack` under the row.
   - Render markdown and highlight code before passing them as children; quiet ships no parser.
   - The thread gets an h2 (visible or `q-sr-only`), with `ChatMessage headingLevel` one below it.
   - AI looks like the rest of the product: no sparkles, gradients or "magic" colour.

@@ -1,0 +1,9 @@
+/* A turn's artifacts as a wrapping row of cards (ChatArtifact stories). */
+.q-sb-chat-artifacts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--q-space-1);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}

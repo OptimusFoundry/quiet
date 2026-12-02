@@ -35,7 +35,7 @@ writeFileSync(
 		.map((f) => `export * from "./components/${f}";`)
 		.join(
 			"\n",
-		)}\nexport { QuietRoot, type QuietRootProps } from "./QuietRoot";\nexport { applyTheme, type BuiltInTheme, defaultTheme, defineThemes, getTheme, resolveTheme, type ThemeDefinition, type ThemeName, themeNames, themes } from "./styles/themes/themes";\nexport { ThemeProvider, useTheme } from "./styles/themes/ThemeProvider";\nexport { type LinkComponent, type LinkComponentProps, useLinkComponent } from "./lib/link";\nexport { cssVar, type TokenName } from "./styles/tokens.generated";\n`,
+		)}\nexport { QuietRoot, type QuietRootProps } from "./QuietRoot";\nexport { applyTheme, type BuiltInTheme, defaultTheme, defineThemes, getTheme, resolveTheme, type ThemeDefinition, type ThemeName, themeNames, themes } from "./styles/themes/themes";\nexport { ThemeProvider, useTheme } from "./styles/themes/ThemeProvider";\nexport { type LinkComponent, type LinkComponentProps, useLinkComponent } from "./lib/link";\nexport { motionToken, usePresence } from "./a11y/hooks";\nexport { cssVar, type TokenName } from "./styles/tokens.generated";\n`,
 );
 const tokenCount = genTokens();
 console.log(`index.ts: ${files.length} components; ${tokenCount} tokens`);

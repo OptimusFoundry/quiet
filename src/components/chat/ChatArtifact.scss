@@ -1,0 +1,186 @@
+// ChatArtifact — something a turn produced, under the reply. BEM: .q-chat-artifact, __thumb, __tile,
+// __text, __title, __name, __dot, __meta, __open; --row, --card. A ground, not an outline; an
+// openable card lifts on hover and focus. The open one (aria-current) sits on a deeper ground.
+@use "../../styles/layers";
+
+@layer q.tokens {
+  :root,
+  [data-theme] {
+    --q-chat-artifact-bg: var(--q-bg-subtle);
+    --q-chat-artifact-bg-hover: var(--q-bg);
+    --q-chat-artifact-shadow-hover: var(--q-shadow-2);
+    --q-chat-artifact-bg-current: var(--q-bg-subtle-hover);
+    --q-chat-artifact-radius: var(--q-radius-md);
+    --q-chat-artifact-pad: var(--q-space-1);
+    --q-chat-artifact-gap: var(--q-space-1-5);
+    --q-chat-artifact-row-max: 100%; // as wide as a ToolCall row in the same message
+    --q-chat-artifact-row-thumb-width: var(--q-space-7);
+    --q-chat-artifact-card-width: calc(var(--q-space-20) + var(--q-space-5));
+    --q-chat-artifact-thumb-bg: var(--q-bg);
+    --q-chat-artifact-thumb-radius: var(--q-radius-xs);
+    --q-chat-artifact-thumb-ratio: 4 / 3;
+    --q-chat-artifact-card-thumb-ratio: 16 / 10;
+    --q-chat-artifact-tile-fg: var(--q-fg-muted);
+    --q-chat-artifact-tile-font: var(--q-font-label);
+    --q-chat-artifact-tile-size: var(--q-text-3xs);
+    --q-chat-artifact-tile-weight: var(--q-weight-semibold);
+    --q-chat-artifact-name-fg: var(--q-fg);
+    --q-chat-artifact-name-size: var(--q-text-sm);
+    --q-chat-artifact-name-weight: var(--q-weight-medium);
+    --q-chat-artifact-meta-fg: var(--q-fg-muted);
+    --q-chat-artifact-meta-font: var(--q-font-label);
+    --q-chat-artifact-meta-size: var(--q-text-label);
+    --q-chat-artifact-dot: var(--q-accent);
+    --q-chat-artifact-dot-size: var(--q-space-0-75);
+  }
+}
+
+@layer q.components {
+  .q-chat-artifact {
+    display: flex;
+    align-items: center;
+    gap: var(--q-chat-artifact-gap);
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: var(--q-chat-artifact-pad);
+    border: 0;
+    border-radius: var(--q-chat-artifact-radius);
+    background: var(--q-chat-artifact-bg);
+    color: var(--q-chat-artifact-name-fg);
+    font: inherit;
+    font-family: var(--q-font-sans);
+    text-align: left;
+    text-decoration: none;
+    transition:
+      background-color var(--q-dur-hover) var(--q-ease-soft),
+      box-shadow var(--q-dur-hover) var(--q-ease-soft);
+
+    &--row {
+      width: 100%;
+      max-width: var(--q-chat-artifact-row-max);
+      padding-right: var(--q-space-1-5);
+    }
+
+    &--card {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--q-space-1);
+      width: var(--q-chat-artifact-card-width);
+      padding-bottom: var(--q-space-1-25);
+    }
+
+    &:is([aria-current="true"], :has(> .q-chat-artifact__open[aria-current="true"])) {
+      background: var(--q-chat-artifact-bg-current);
+    }
+  }
+
+  // The whole card is the control: it lifts off the ground to the page, with a soft shadow.
+  :is(a, button).q-chat-artifact {
+    cursor: pointer;
+
+    &:is(:hover, :focus-visible) {
+      background: var(--q-chat-artifact-bg-hover);
+      box-shadow: var(--q-chat-artifact-shadow-hover);
+    }
+  }
+
+  .q-chat-artifact__thumb {
+    display: grid;
+    flex: none;
+    width: var(--q-chat-artifact-row-thumb-width);
+    aspect-ratio: var(--q-chat-artifact-thumb-ratio);
+    overflow: hidden;
+    border-radius: var(--q-chat-artifact-thumb-radius);
+    background: var(--q-chat-artifact-thumb-bg);
+
+    > * {
+      min-width: 0;
+      min-height: 0;
+    }
+
+    > :where(img, video, canvas, svg) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+
+  .q-chat-artifact--card .q-chat-artifact__thumb {
+    width: auto;
+    aspect-ratio: var(--q-chat-artifact-card-thumb-ratio);
+  }
+
+  .q-chat-artifact__tile {
+    display: grid;
+    place-items: center;
+    color: var(--q-chat-artifact-tile-fg);
+    font-family: var(--q-chat-artifact-tile-font);
+    font-size: var(--q-chat-artifact-tile-size);
+    font-weight: var(--q-chat-artifact-tile-weight);
+    letter-spacing: var(--q-tracking-label);
+  }
+
+  .q-chat-artifact__text {
+    display: grid;
+    flex: 1;
+    gap: var(--q-space-0-25);
+    min-width: 0;
+  }
+
+  .q-chat-artifact--card .q-chat-artifact__text {
+    padding: 0 var(--q-space-0-5);
+  }
+
+  .q-chat-artifact__title {
+    display: flex;
+    align-items: center;
+    gap: var(--q-space-0-75);
+    min-width: 0;
+  }
+
+  .q-chat-artifact__name {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--q-chat-artifact-name-fg);
+    font-size: var(--q-chat-artifact-name-size);
+    font-weight: var(--q-chat-artifact-name-weight);
+    line-height: var(--q-leading-ui);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  // The one bit of heat: this artifact is the one open in the pane.
+  .q-chat-artifact__dot {
+    flex: none;
+    width: var(--q-chat-artifact-dot-size);
+    height: var(--q-chat-artifact-dot-size);
+    border-radius: var(--q-radius-pill);
+    background: var(--q-chat-artifact-dot);
+  }
+
+  .q-chat-artifact__meta {
+    overflow: hidden;
+    color: var(--q-chat-artifact-meta-fg);
+    font-family: var(--q-chat-artifact-meta-font);
+    font-size: var(--q-chat-artifact-meta-size);
+    letter-spacing: var(--q-tracking-label);
+    line-height: var(--q-leading-ui);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-transform: var(--q-case-label);
+  }
+
+  .q-chat-artifact__open {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q-chat-artifact {
+    transition: none;
+  }
+}

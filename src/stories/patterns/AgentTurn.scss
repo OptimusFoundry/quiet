@@ -1,0 +1,34 @@
+/* Agent turn: the conversation fills the main panel under the TopBar. The thread scrolls and the
+   composer stays at the bottom, on the thread's own measure. */
+
+.q-sb-agent-turn {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	gap: var(--q-space-stack);
+	box-sizing: border-box;
+	min-width: 0;
+	/* The panel's height (viewport less the canvas inset and its hairlines) less the TopBar. */
+	height: calc(100dvh - 2 * var(--q-app-shell-inset) - 2 * var(--q-hairline) - var(--q-top-bar-height));
+	padding: var(--q-space-stack) var(--q-space-page-x);
+
+	/* A phone: the panel is flush. */
+	.q-app-shell--narrow & {
+		height: calc(100dvh - var(--q-top-bar-height));
+	}
+
+	&__column {
+		width: 100%;
+		/* The thread's measure, so the composer lines up with the messages. */
+		max-width: calc(var(--q-w-form) + var(--q-space-10));
+		min-height: 0;
+		margin: 0 auto;
+	}
+
+	&__chat {
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) auto;
+		gap: var(--q-space-stack);
+		height: 100%;
+		min-height: 0;
+	}
+}

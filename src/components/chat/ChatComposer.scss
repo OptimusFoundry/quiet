@@ -1,5 +1,6 @@
 // ChatComposer — the message box. BEM: .q-chat-composer, __files, __file, __input, __toolbar,
-// __attach, __plus, __picker, __slot, __spacer, __hint, __send, __stop, __drop; --dragging, --disabled.
+// __attach, __plus, __picker, __slot, __spacer, __hint, __count, __action, __send, __stop, __drop;
+// --dragging, --disabled. The counter is [data-state="over"] past maxLength.
 // Max text height comes from --_rows (maxRows) × the line height.
 @use "../../styles/layers";
 
@@ -23,6 +24,8 @@
     --q-chat-composer-hint-fg: var(--q-fg-muted);
     --q-chat-composer-hint-font: var(--q-font-label);
     --q-chat-composer-hint-size: var(--q-text-label);
+    --q-chat-composer-count-fg: var(--q-fg-muted);
+    --q-chat-composer-count-fg-over: var(--q-status-error-fg);
     --q-chat-composer-plus-size: var(--q-text-xl);
     --q-chat-composer-stop-size: var(--q-space-1);
     --q-chat-composer-stop-bg: var(--q-fg);
@@ -136,6 +139,29 @@
     font-size: var(--q-chat-composer-hint-size);
     letter-spacing: var(--q-tracking-label);
     text-transform: var(--q-case-label);
+  }
+
+  .q-chat-composer__count {
+    flex: none;
+    color: var(--q-chat-composer-count-fg);
+    font-family: var(--q-chat-composer-hint-font);
+    font-size: var(--q-chat-composer-hint-size);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--q-tracking-label);
+    white-space: nowrap;
+    transition: color var(--q-dur-hover) var(--q-ease-soft);
+
+    &[data-state="over"] {
+      color: var(--q-chat-composer-count-fg-over);
+    }
+  }
+
+  // Send and Stop swap inside this slot (the composer tracks focus here).
+  .q-chat-composer__action {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--q-chat-composer-gap);
   }
 
   .q-chat-composer__stop {

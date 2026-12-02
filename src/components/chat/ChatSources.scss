@@ -1,0 +1,176 @@
+// ChatSources — the sources a reply cites, and ChatCitation, the numbered marker in its text.
+// BEM: .q-chat-sources, __label, __list, __entry, __item, __number, __title, __kind, __icon;
+// .q-chat-citation. Neutral on purpose: a source is not an alert.
+@use "../../styles/layers";
+
+@layer q.tokens {
+  :root,
+  [data-theme] {
+    --q-chat-sources-gap: var(--q-space-0-75);
+    --q-chat-sources-label-fg: var(--q-fg-muted);
+    --q-chat-sources-label-font: var(--q-font-label);
+    --q-chat-sources-label-size: var(--q-text-label);
+    --q-chat-sources-item-height: calc(var(--q-space-3) + var(--q-space-0-5));
+    --q-chat-sources-item-radius: var(--q-radius-pill);
+    --q-chat-sources-item-bg: var(--q-bg-subtle);
+    --q-chat-sources-item-bg-hover: var(--q-bg-subtle-hover);
+    --q-chat-sources-item-fg: var(--q-fg-body);
+    --q-chat-sources-item-size: var(--q-text-sm);
+    --q-chat-sources-title-max: 32ch;
+    --q-chat-sources-underline: var(--q-border-strong);
+    --q-chat-sources-number-size: var(--q-space-2);
+    --q-chat-sources-number-bg: var(--q-bg);
+    --q-chat-sources-number-fg: var(--q-fg-muted);
+    --q-chat-sources-number-font-size: var(--q-text-2xs);
+    --q-chat-sources-kind-fg: var(--q-fg-muted);
+    --q-chat-citation-bg: var(--q-bg-well);
+    --q-chat-citation-fg: var(--q-fg-muted);
+    --q-chat-citation-bg-hover: var(--q-bg-inverse);
+    --q-chat-citation-fg-hover: var(--q-fg-on-inverse);
+    --q-chat-citation-font-size: var(--q-text-2xs);
+    --q-chat-citation-px: var(--q-space-0-5);
+    --q-chat-citation-py: var(--q-space-0-25);
+  }
+}
+
+@layer q.components {
+  .q-chat-sources {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--q-space-1-5);
+    min-width: 0;
+    font-family: var(--q-font-sans);
+  }
+
+  // As tall as a source, so it centres on the first line when the sources wrap.
+  .q-chat-sources__label {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: var(--q-chat-sources-item-height);
+    color: var(--q-chat-sources-label-fg);
+    font-family: var(--q-chat-sources-label-font);
+    font-size: var(--q-chat-sources-label-size);
+    letter-spacing: var(--q-tracking-label);
+    text-transform: var(--q-case-label);
+  }
+
+  .q-chat-sources__list {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--q-chat-sources-gap);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .q-chat-sources__entry {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .q-chat-sources__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--q-space-0-75);
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--q-chat-sources-item-height);
+    padding: 0 var(--q-space-1-25) 0 var(--q-space-0-75);
+    border-radius: var(--q-chat-sources-item-radius);
+    background: var(--q-chat-sources-item-bg);
+    color: var(--q-chat-sources-item-fg);
+    font-size: var(--q-chat-sources-item-size);
+    line-height: var(--q-leading-ui);
+    text-decoration: none;
+    transition: background var(--q-dur-hover) var(--q-ease-soft);
+
+    // A citation jumped here.
+    &:target,
+    &:is(a):is(:hover, :focus-visible) {
+      background: var(--q-chat-sources-item-bg-hover);
+    }
+
+    &:is(a):is(:hover, :focus-visible) .q-chat-sources__title {
+      text-decoration: underline;
+      text-decoration-color: var(--q-chat-sources-underline);
+      text-underline-offset: var(--q-space-0-5);
+    }
+  }
+
+  .q-chat-sources__number {
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: var(--q-chat-sources-number-size);
+    height: var(--q-chat-sources-number-size);
+    padding: 0 var(--q-space-0-5);
+    border-radius: var(--q-radius-pill);
+    background: var(--q-chat-sources-number-bg);
+    color: var(--q-chat-sources-number-fg);
+    font-size: var(--q-chat-sources-number-font-size);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--q-weight-medium);
+    line-height: var(--q-leading-none);
+  }
+
+  .q-chat-sources__title {
+    min-width: 0;
+    max-width: var(--q-chat-sources-title-max);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .q-chat-sources__kind,
+  .q-chat-sources__icon {
+    flex: none;
+    color: var(--q-chat-sources-kind-fg);
+  }
+
+  .q-chat-sources__kind {
+    font-family: var(--q-chat-sources-label-font);
+    font-size: var(--q-chat-sources-label-size);
+    letter-spacing: var(--q-tracking-label);
+    text-transform: var(--q-case-label);
+  }
+
+  .q-chat-sources__icon {
+    margin-left: calc(-1 * var(--q-space-0-25));
+  }
+
+  // Plain inline text, not an inline-block: no line may break between a word and an inline box
+  // that follows it without a space, and with no line-height of its own it can't push lines apart.
+  .q-chat-citation {
+    margin-inline-start: var(--q-space-0-25);
+    padding: var(--q-chat-citation-py) var(--q-chat-citation-px);
+    border-radius: var(--q-radius-pill);
+    background: var(--q-chat-citation-bg);
+    color: var(--q-chat-citation-fg);
+    font-family: var(--q-font-sans);
+    font-size: var(--q-chat-citation-font-size);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--q-weight-medium);
+    line-height: var(--q-leading-none);
+    text-decoration: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    transition:
+      background var(--q-dur-hover) var(--q-ease-soft),
+      color var(--q-dur-hover) var(--q-ease-soft);
+
+    &:is(a, [role="button"]) {
+      cursor: pointer;
+
+      &:is(:hover, :focus-visible) {
+        background: var(--q-chat-citation-bg-hover);
+        color: var(--q-chat-citation-fg-hover);
+      }
+    }
+  }
+}

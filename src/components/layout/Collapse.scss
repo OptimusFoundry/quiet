@@ -1,0 +1,3 @@
+// Collapse — no styles of its own: it renders the .q-collapse and .q-collapse-inner utilities
+// (styles/utilities/_motion.scss). The @use keeps the layer order first.
+@use "../../styles/layers";
