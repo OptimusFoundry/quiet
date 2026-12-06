@@ -55,7 +55,7 @@ Each is a finding (`docs/guidelines/foundations.md`):
   `text-transform: uppercase`, letter-spaced labels, italics, a hard-coded font size or family
   instead of a role token.
 - **Glyphs:** a unicode arrow, cross, check or chevron where an `AppIcon` belongs.
-- **Shape and size:** a raw radius, a rounded corner, `--q-radius-round` on anything but a radio,
+- **Shape and size:** a raw radius, a rounded corner, `--q-radius-round` on anything but a radio
   or spinner; a control that isn't at the dense heights.
 - **Tier-3 leaks:** a story, JSDoc or doc that tells apps to use a component's `--q-<block>-*`
   tokens on their own markup.
