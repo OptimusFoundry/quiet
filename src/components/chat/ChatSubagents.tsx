@@ -42,7 +42,7 @@ export interface ChatSubagentsProps
 	/**
 	 * How a row shows its status. `dot`: a marker dot before the title and the status word at the end
 	 * (a completed row shows only its duration). `badge`: no dot; a small `Badge` with the status word
-	 * before the meta, on every row
+	 * before the meta, on every row. In `list` the badge and the meta sit on a line above the title
 	 */
 	statusDisplay?: "dot" | "badge";
 	className?: string;

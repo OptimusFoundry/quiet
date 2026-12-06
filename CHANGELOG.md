@@ -10,6 +10,7 @@ quiet follows [semver](https://semver.org). Releases are git tags `vX.Y.Z`; noth
   row has no status dot; it shows the status word in a small `Badge` before the duration, on a
   completed row too. Running is `primary`, completed `success`, failed `error`, interrupted
   `warning` and waiting `secondary`. The title wraps; the badge and the duration stay on one line.
+  In `variant="list"` that line sits above the title, so the title has the full width of a pane.
 
 ## 2.0.0
 

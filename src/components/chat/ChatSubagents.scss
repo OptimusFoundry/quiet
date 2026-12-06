@@ -275,7 +275,8 @@
   }
 
   // statusDisplay="badge": no marker; the status is a Badge at the start of the meta. The title
-  // wraps, the badge and the meta stay on one line.
+  // wraps, the badge and the meta stay on one line: at the row's end inline, above the title in a
+  // list.
   .q-chat-subagents--badge {
     .q-chat-subagents__meta {
       display: inline-flex;
@@ -299,8 +300,23 @@
       row-gap: var(--q-space-0-25);
     }
 
+    // A pane is narrow: the badge and the meta take their own line above the title, so the title
+    // has the full width. The DOM order stays; `order` moves the meta.
+    &.q-chat-subagents--list .q-chat-subagents__row {
+      flex-wrap: wrap;
+      row-gap: var(--q-space-0-5);
+    }
+
     &.q-chat-subagents--list .q-chat-subagents__meta {
-      min-height: calc(var(--q-chat-subagents-label-size) * var(--q-leading-ui));
+      flex: 0 0 100%;
+      order: -1;
+      min-width: 0;
+      margin-left: 0;
+      padding-left: 0;
+    }
+
+    &.q-chat-subagents--list .q-chat-subagents__text {
+      flex: 0 0 100%;
     }
   }
 }

@@ -147,7 +147,25 @@ export const InMessage: Story = {
 	render: () => <Opening />,
 };
 
-function Pane({ statusDisplay }: { statusDisplay?: "dot" | "badge" }) {
+const WITH_LONG_TITLE: ChatSubagent[] = [
+	{
+		id: "s0",
+		title: "Produce German telephone (Buchstabiertafel) alphabet",
+		type: "general-purpose",
+		status: "completed",
+	},
+	...EVERY_STATUS,
+];
+
+function Pane({
+	statusDisplay,
+	agents = EVERY_STATUS,
+	ago = "2m ago",
+}: {
+	statusDisplay?: "dot" | "badge";
+	agents?: ChatSubagent[];
+	ago?: string;
+}) {
 	const [current, setCurrent] = useState<string | null>("s2");
 	return (
 		<div className="q-sb-chat-subagents__pane">
@@ -155,9 +173,9 @@ function Pane({ statusDisplay }: { statusDisplay?: "dot" | "badge" }) {
 			<ChatSubagents
 				variant="list"
 				statusDisplay={statusDisplay}
-				agents={EVERY_STATUS.map((a) => ({
+				agents={agents.map((a) => ({
 					...a,
-					meta: a.status === "waiting" ? undefined : "2m ago",
+					meta: a.status === "waiting" ? undefined : ago,
 				}))}
 				current={current}
 				onOpen={setCurrent}
@@ -183,11 +201,11 @@ export const ListStatusBadges: Story = {
 		docs: {
 			description: {
 				story:
-					'The pane list with `statusDisplay="badge"`: the title wraps, the badge and the time stay on the first line.',
+					'The pane list with `statusDisplay="badge"`: each row is stacked. The badge and the time take the first line, the title wraps on its own line at the full width, and the type sits under it.',
 			},
 		},
 	},
-	render: () => <Pane statusDisplay="badge" />,
+	render: () => <Pane statusDisplay="badge" agents={WITH_LONG_TITLE} ago="32 minutes ago" />,
 };
 
 export const Static: Story = {
