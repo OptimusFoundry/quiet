@@ -1,4 +1,5 @@
 import React from "react";
+import { Badge, type BadgeProps } from "../core/Badge";
 import { Icon } from "../core/Icon";
 import "./ChatSubagents.scss";
 
@@ -38,6 +39,12 @@ export interface ChatSubagentsProps
 	onOpenChange?: (open: boolean) => void;
 	/** The word shown and read for each status; override to translate */
 	statusLabels?: Partial<Record<ChatSubagentStatus, string>>;
+	/**
+	 * How a row shows its status. `dot`: a marker dot before the title and the status word at the end
+	 * (a completed row shows only its duration). `badge`: no dot; a small `Badge` with the status word
+	 * before the meta, on every row. In `list` the badge and the meta sit on a line above the title
+	 */
+	statusDisplay?: "dot" | "badge";
 	className?: string;
 	style?: React.CSSProperties;
 }
@@ -50,12 +57,22 @@ const STATUS_LABELS: Record<ChatSubagentStatus, string> = {
 	interrupted: "Interrupted",
 };
 
+// Waiting is neutral, as its dot is: the subagent has not started and nothing asks a person yet.
+const BADGE_VARIANTS: Record<ChatSubagentStatus, NonNullable<BadgeProps["variant"]>> = {
+	waiting: "secondary",
+	running: "primary",
+	completed: "success",
+	failed: "error",
+	interrupted: "warning",
+};
+
 /**
  * The subagents a turn started: one compact row each, with a status dot, a title, the agent type and
  * a duration. Inside a message it is a ToolCall-shaped block that folds; in a pane, `variant="list"`
  * shows the same rows bare. A row does not expand: with `onOpen` it is a button that opens the
  * subagent's transcript elsewhere, and `current` marks the one that is open. The only accent mark is
- * a subagent that is running.
+ * a subagent that is running. `statusDisplay="badge"` drops the dot and shows each status, completed
+ * too, as a small `Badge` before the duration.
  */
 export function ChatSubagents({
 	agents,
@@ -68,6 +85,7 @@ export function ChatSubagents({
 	defaultOpen = true,
 	onOpenChange,
 	statusLabels,
+	statusDisplay = "dot",
 	className,
 	ref,
 	...rest
@@ -82,6 +100,7 @@ export function ChatSubagents({
 	};
 	const words = { ...STATUS_LABELS, ...statusLabels };
 	const inline = variant !== "list";
+	const badge = statusDisplay === "badge";
 	const completed = agents.filter((a) => a.status === "completed").length;
 	const running = agents.some((a) => a.status === "running");
 
@@ -89,14 +108,16 @@ export function ChatSubagents({
 		<ul className="q-chat-subagents__list" aria-label={label}>
 			{agents.map((agent) => {
 				const word = words[agent.status];
-				// A finished subagent shows only its duration; every other state is also said in words,
-				// so the dot's colour is never the only signal.
+				// With the dot, a finished subagent shows only its duration; every other state is also said
+				// in words, so the dot's colour is never the only signal. A badge always holds the word.
 				const showWord = agent.status !== "completed";
 				const body = (
 					<>
-						<span aria-hidden="true" className="q-chat-subagents__marker">
-							<span className="q-chat-subagents__dot" />
-						</span>
+						{!badge && (
+							<span aria-hidden="true" className="q-chat-subagents__marker">
+								<span className="q-chat-subagents__dot" />
+							</span>
+						)}
 						<span className="q-chat-subagents__text">
 							<span className="q-chat-subagents__title">{agent.title}</span>
 							{agent.type != null && agent.type !== "" && (
@@ -104,8 +125,16 @@ export function ChatSubagents({
 							)}
 						</span>
 						<span className="q-chat-subagents__meta">
-							{showWord ? word : <span className="q-sr-only">{word}</span>}
-							{showWord && agent.meta != null && <span aria-hidden="true"> · </span>}
+							{badge ? (
+								<Badge size="sm" variant={BADGE_VARIANTS[agent.status]}>
+									{word}
+								</Badge>
+							) : (
+								<>
+									{showWord ? word : <span className="q-sr-only">{word}</span>}
+									{showWord && agent.meta != null && <span aria-hidden="true"> · </span>}
+								</>
+							)}
 							{agent.meta}
 						</span>
 					</>
@@ -141,6 +170,7 @@ export function ChatSubagents({
 		"q-chat-subagents",
 		`q-chat-subagents--${inline ? "inline" : "list"}`,
 		running && "q-chat-subagents--running",
+		badge && "q-chat-subagents--badge",
 		className,
 	]
 		.filter(Boolean)
