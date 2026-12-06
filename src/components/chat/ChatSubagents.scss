@@ -1,6 +1,6 @@
 // ChatSubagents — the subagents a turn started. BEM: .q-chat-subagents, __header, __marker, __dot,
 // __label, __summary, __count, __chevron, __list, __item, __row, __text, __title, __type, __meta;
-// --inline, --list, --running; __item--{waiting, running, completed, failed, interrupted}.
+// --inline, --list, --running, --badge; __item--{waiting, running, completed, failed, interrupted}.
 // Inline it takes ToolCall's ground, radius, row height and type; the rows sit on the page ground.
 @use "../../styles/layers";
 
@@ -271,6 +271,36 @@
     .q-chat-subagents__type {
       flex: none;
       line-height: var(--q-leading-ui);
+    }
+  }
+
+  // statusDisplay="badge": no marker; the status is a Badge at the start of the meta. The title
+  // wraps, the badge and the meta stay on one line.
+  .q-chat-subagents--badge {
+    .q-chat-subagents__meta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--q-space-0-75);
+    }
+
+    .q-chat-subagents__title {
+      line-height: var(--q-leading-ui);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    &.q-chat-subagents--inline .q-chat-subagents__row {
+      padding-block: var(--q-space-0-5);
+    }
+
+    // The type drops under the title before the title has to wrap.
+    &.q-chat-subagents--inline .q-chat-subagents__text {
+      flex-wrap: wrap;
+      row-gap: var(--q-space-0-25);
+    }
+
+    &.q-chat-subagents--list .q-chat-subagents__meta {
+      min-height: calc(var(--q-chat-subagents-label-size) * var(--q-leading-ui));
     }
   }
 }

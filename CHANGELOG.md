@@ -2,6 +2,15 @@
 
 quiet follows [semver](https://semver.org). Releases are git tags `vX.Y.Z`; nothing is published to a registry.
 
+## Unreleased
+
+### Added
+
+- `ChatSubagents statusDisplay`: `"dot"` (the default, as before) or `"badge"`. With `"badge"` a
+  row has no status dot; it shows the status word in a small `Badge` before the duration, on a
+  completed row too. Running is `primary`, completed `success`, failed `error`, interrupted
+  `warning` and waiting `secondary`. The title wraps; the badge and the duration stay on one line.
+
 ## 2.0.0
 
 quiet takes the Signal brand, so an app looks like the Hinzel landing site: Paper and Ink, square

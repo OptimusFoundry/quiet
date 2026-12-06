@@ -98,7 +98,7 @@ Only one thing moves per surface.
 | suggested edits | `DraftDiff`: Ship stays blocked while a hunk is pending |
 | history and rollback | `Checkpoints`; a finished run → `RunScrubber` |
 | record of what was done | `Receipt` (`undoable` only on lines that really reverse), `UndoRiver` |
-| chat | `ChatThread` + `ChatMessage` + `ChatComposer`, with `ToolCall`, `CodeBlock`, `Attachment`, `PromptSuggestions`, `ChatSubagents` (the subagents a turn started; a row opens its transcript in the pane), `ChatSources` + `ChatCitation` (what a reply cites), `ChatProse` (wrap the HTML your markdown renderer makes for a message; quiet ships no parser), `ChatArtifact` (what a turn produced, under the reply: a `row` for one, `card`s for several; `FileCard` is for a file on a page) |
+| chat | `ChatThread` + `ChatMessage` + `ChatComposer`, with `ToolCall`, `CodeBlock`, `Attachment`, `PromptSuggestions`, `ChatSubagents` (the subagents a turn started; a row opens its transcript in the pane; `statusDisplay="badge"` shows each status as a `Badge` in place of the dot), `ChatSources` + `ChatCitation` (what a reply cites), `ChatProse` (wrap the HTML your markdown renderer makes for a message; quiet ships no parser), `ChatArtifact` (what a turn produced, under the reply: a `row` for one, `card`s for several; `FileCard` is for a file on a page) |
 
 Every agent action leaves a `Receipt` or `Checkpoint`.
 

@@ -95,6 +95,22 @@ export const Statuses: Story = {
 	args: { agents: EVERY_STATUS, summary: "Every status a subagent can have" },
 };
 
+export const StatusBadges: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'`statusDisplay="badge"`: no dot. Every row, a completed one too, shows its status as a small `Badge` before the duration. Waiting is neutral; interrupted is the warning.',
+			},
+		},
+	},
+	args: {
+		agents: EVERY_STATUS,
+		summary: "Every status a subagent can have",
+		statusDisplay: "badge",
+	},
+};
+
 function Opening() {
 	const [current, setCurrent] = useState<string | null>("a1");
 	return (
@@ -131,13 +147,14 @@ export const InMessage: Story = {
 	render: () => <Opening />,
 };
 
-function Pane() {
+function Pane({ statusDisplay }: { statusDisplay?: "dot" | "badge" }) {
 	const [current, setCurrent] = useState<string | null>("s2");
 	return (
 		<div className="q-sb-chat-subagents__pane">
 			<h3 className="q-sb-chat-subagents__pane-title">Subagents</h3>
 			<ChatSubagents
 				variant="list"
+				statusDisplay={statusDisplay}
 				agents={EVERY_STATUS.map((a) => ({
 					...a,
 					meta: a.status === "waiting" ? undefined : "2m ago",
@@ -159,6 +176,18 @@ export const List: Story = {
 		},
 	},
 	render: () => <Pane />,
+};
+
+export const ListStatusBadges: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'The pane list with `statusDisplay="badge"`: the title wraps, the badge and the time stay on the first line.',
+			},
+		},
+	},
+	render: () => <Pane statusDisplay="badge" />,
 };
 
 export const Static: Story = {
