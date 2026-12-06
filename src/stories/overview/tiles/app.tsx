@@ -220,7 +220,7 @@ export const tiles: Tile[] = [
 	},
 	{
 		name: "NoticeChip",
-		blurb: "A notice about this page, as a pill in the TopBar that opens the details.",
+		blurb: "A notice about this page, as a chip in the TopBar that opens the details.",
 		render: () => (
 			<div className="q-sb-tile-row">
 				<NoticeChip>Run paused</NoticeChip>

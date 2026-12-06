@@ -61,7 +61,7 @@ export const tiles: Tile[] = [
 	},
 	{
 		name: "Pagination",
-		blurb: "Page through long lists with round page pills.",
+		blurb: "Page through long lists with square page buttons.",
 		render: () => (
 			<Pagination
 				label="Pagination preview"

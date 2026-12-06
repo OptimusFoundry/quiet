@@ -2,6 +2,62 @@
 
 quiet follows [semver](https://semver.org). Releases are git tags `vX.Y.Z`; nothing is published to a registry.
 
+## 2.0.0
+
+quiet takes the Signal brand, so an app looks like the Hinzel landing site: Paper and Ink, square
+corners, Newsreader titles, Cobalt for what is allowed and Orange for what asks a person. The
+layout rules (the inset shell, panes over drawers, density, grounds instead of rules) do not change.
+
+### Migrating from 1.6
+
+Vendored apps: `node ../quiet/scripts/quiet.mjs sync --ref v2.0.0`, then look at your screens in
+a production build. Most apps need no code change; the look changes through the tokens.
+
+| If your app uses | Do this |
+|---|---|
+| A product theme that sets `--q-molten-500` as its accent | Set `--q-accent`. `--q-molten-500` is now Ember, the lantern in the logo, and nothing else reads it |
+| `--q-accent` or `--q-accent-fg` to mean a warning or an error | Use `--q-status-warning-fg`/`-mark` or `--q-status-error-fg`/`-mark`. The accent is Cobalt now and means allowed, a link, focus or selected |
+| `--q-accent-bg` for a primary fill in app CSS | Use `--q-bg-inverse` with `--q-fg-on-inverse`. Primary buttons are Ink |
+| `--q-radius-pill` or any radius step to draw a circle | Use `--q-radius-round`. Every other radius step is 0 |
+| Fonts loaded by hand | `fonts.css` also loads Newsreader now. A theme with its own fonts sets `--q-font-display` too |
+| A product theme with its own status colours | Set `--q-status-warning-mark` too if Orange does not suit it; the other marks follow your `-fg` |
+
+### Added
+
+- `Panel tint`: `lilac`, `peach`, `sky` or `mint` in place of the Stone ground. A tint tells
+  sections apart and carries no meaning.
+- Tokens: `--q-brand` (Ember), `--q-tint-stone|lilac|peach|sky|mint`, `--q-status-<status>-mark`
+  (the colour of a status square), `--q-font-display`, `--q-font-heading`, `--q-radius-round`, and
+  the palette steps `--q-cobalt-500`, `--q-orange-500`, `--q-orange-700`, `--q-red-600`,
+  `--q-lilac-100`, `--q-peach-100`, `--q-sky-100`, `--q-mint-100`.
+- A Foundations page, "Brand", that shows the palette, the tints, the verdict colours and the type.
+
+### Changed
+
+- **Colour.** The ground is Paper `#faf8f3`, text is Ink `#0b0b10`, panels are Stone `#ece9e3`.
+  The accent is Cobalt `#2f45d6`: links, focus, current, selected and checked states. Primary
+  buttons, the selected pill tab and the workspace mark are Ink.
+- **Status.** Success is Cobalt on Sky, warning is Orange on Peach, error is red `#b3261e`. Parts
+  that used the accent for a warning or an error (notices, cost and budget meters, failed tool
+  calls and steps, the destructive button's hover) read the status tokens now.
+- **Shape.** Every radius step is 0. Radios and spinners stay round. Status marks are squares and
+  bar charts have square ends.
+- **Type.** Page, panel, card, dialog and chart titles and metrics are Newsreader at weight 400.
+  Labels are Geist Mono in sentence case. Weights are 400, 500 and 600. The page title is 28,
+  section headings 22 and 18, panel and card titles 16; body stays 14.
+- **Surfaces.** `--q-shadow-1` and `--q-shadow-2` are hairline edges. Floating layers take an Ink
+  hairline and one soft shadow. Field edges are `--q-border-strong`. Tables have an Ink rule under
+  the head and dotted row dividers.
+- **Dark.** `foundry-dark` is Ink ground, Paper text and a lifted Cobalt `#9fb1ff`. The landing site
+  has no dark mode, so this theme is quiet's own derivation.
+- Storybook's own chrome uses the Signal colours.
+
+### Removed
+
+- The oklch "lava" steps for `--q-accent-fg`, `--q-accent-bg` and `--q-accent-bg-hover`. They are
+  the accent itself now (hover is a darker mix), so a product accent must pass AA on its own.
+- The foundry-only soft ink (`--q-fg` `#3b3b42`, `--q-fg-body` `#5b5b63`) and its near-white panel ground.
+
 ## 1.6.0
 
 Chat parts and motion that apps were building for themselves, taken from how agentworks uses quiet.

@@ -1,30 +1,29 @@
-// Theme: foundry — the Optimus Foundry "Soft" reference, exactly. The default.
-// Tier 1 palette: themes are the only place raw colour values live.
+// Theme: foundry — the Signal brand (the Hinzel press kit): Paper ground, Ink text and buttons,
+// Cobalt for what is allowed, Orange for what asks a person, Ember for the lantern only.
+// The default. Tier 1 palette: themes are the only place raw colour values live.
 :root,
 [data-theme="foundry"] {
-  --q-gray-0: #fff;
-  --q-gray-25: #fcfcfc; // panel ground: barely off white, no edge needed beside it
-  --q-gray-50: #f6f6f7;
-  --q-gray-100: #eaeaed;
-  --q-gray-200: #d3d3d9;
-  --q-gray-400: #95959c;
-  --q-gray-500: #6e6e75;
-  --q-gray-600: #5b5b63; // body ink, softer than the reference's 800 (6.7:1)
-  --q-gray-700: #3b3b42; // heading ink, softer than the reference's 900
-  --q-gray-800: #36363c;
-  --q-gray-900: #1b1b1f;
-  --q-molten-500: #e0531a;
-  --q-shadow-rgb: 27 27 31;
+  --q-gray-0: #faf8f3; // Paper: the ground
+  --q-gray-25: #f4f1eb;
+  --q-gray-50: #ece9e3; // Stone: panels
+  --q-gray-100: #e4e1da; // hairlines
+  --q-gray-200: #cfccc4; // control edges
+  --q-gray-400: #8f8a80; // dotted edges, quiet marks
+  --q-gray-500: #55545c; // Mute: secondary text
+  --q-gray-600: #3b3a42;
+  --q-gray-700: #2c2b33;
+  --q-gray-800: #26262e; // Ink, hovered
+  --q-gray-900: #0b0b10; // Ink
+  --q-molten-500: #e0531a; // Ember
+  --q-cobalt-500: #2f45d6;
+  --q-orange-500: #ff6a1f;
+  --q-orange-700: #a8410c; // Orange as text (5.9:1 on Paper)
+  --q-red-600: #b3261e;
+  --q-lilac-100: #ebe6fb;
+  --q-peach-100: #fde8da;
+  --q-sky-100: #e2e9f9;
+  --q-mint-100: #e0f2e8;
+  --q-shadow-rgb: 11 11 16;
 
   color-scheme: light;
-}
-
-// Softer ink than the reference (headings 700, body 600) and a lighter panel ground.
-// Scoped to foundry and an unthemed root, never plain :root, so foundry-dark or a product theme on
-// <html> keeps its own 900/800.
-:is(:root:not([data-theme]), [data-theme="foundry"]) {
-  --q-fg: var(--q-gray-700);
-  --q-fg-body: var(--q-gray-600);
-  // Panels: barely off white (#fcfbfb), lighter than the 50 step other themes use.
-  --q-bg-subtle: color-mix(in srgb, var(--q-accent) 0.5%, var(--q-gray-25));
 }

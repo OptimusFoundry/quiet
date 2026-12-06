@@ -1,6 +1,7 @@
 # quiet
 
-A React design system with one look: soft ink, a lava accent, dense pill controls. It began as a
+A React design system with one look, the Signal brand: Paper and Ink, square corners, Newsreader
+titles, dense controls. It began as a
 port of the Optimus Foundry "Soft" design system from Claude Design and has since become its own
 (the git tag `reference-archive` keeps the original). Components ship with keyboard operation, ARIA and soft
 motion, `ref` and rest props throughout, form widgets that work with native forms and form
@@ -63,10 +64,10 @@ import "@optimusfoundry/quiet/fonts.css";
 | Import | What it loads |
 |---|---|
 | `@optimusfoundry/quiet/style.css` | Tokens, themes, base and component styles. No fonts |
-| `@optimusfoundry/quiet/fonts.css` | Geist and Geist Mono, from Google Fonts |
+| `@optimusfoundry/quiet/fonts.css` | Newsreader, Geist and Geist Mono, from Google Fonts |
 
 Import `fonts.css` when you use the `foundry` themes. A product whose theme sets other fonts
-(`--q-font-sans`, `--q-font-mono`) skips it and loads its own.
+(`--q-font-display`, `--q-font-sans`, `--q-font-mono`) skips it and loads its own.
 
 ## Router links
 

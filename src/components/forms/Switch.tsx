@@ -36,8 +36,8 @@ export interface SwitchProps
 const SIZES = ["sm", "md", "lg"];
 
 /**
- * Pill switch for immediate settings. Accent-filled when on.
- * @startingPoint section="Forms" subtitle="Pill toggles" viewport="600x200"
+ * Square switch for immediate settings. Accent-filled when on.
+ * @startingPoint section="Forms" subtitle="Toggles" viewport="600x200"
  */
 export function Switch({
 	label,

@@ -30,7 +30,7 @@ the wrong option it prevents.
 | one of a long or plain list | `Select size="sm"` | `Dropdown` |
 | options with descriptions or icons | `Dropdown` | `Select` |
 | switch views in place | `Tabs panels`, or `Tabs` + `TabPanel` | buttons toggling `display` |
-| a status word | `Badge` with its status `variant` (tinted) or `StatusDot` | coloured text, a row tint, every status in the same grey pill |
+| a status word | `Badge` with its status `variant` (tinted) or `StatusDot` | coloured text, a row tint, every status in the same grey badge |
 | read-mostly rows | `Table` | `DataGrid` with every feature off |
 | search, select and page | `DataGrid` | `Table` + a hand-built toolbar |
 | an openable object in a grid | `Card` | `Card` as a generic box; use `Panel` (see [sections.md](sections.md)) |

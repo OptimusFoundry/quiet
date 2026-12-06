@@ -26,7 +26,7 @@ export interface PopoverProps {
 }
 
 /**
- * Click-triggered floating panel for rich content. Rounded (--q-radius-lg), floats on --q-shadow-float.
+ * Click-triggered floating panel for rich content. Floats on --q-shadow-float: an Ink edge and one soft shadow.
  * @startingPoint section="Overlays" subtitle="Floating panels" viewport="600x360"
  */
 export function Popover({

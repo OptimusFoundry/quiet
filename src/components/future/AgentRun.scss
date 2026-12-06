@@ -9,7 +9,7 @@
   [data-theme] {
     --q-agent-run-gap: var(--q-space-2);
     --q-agent-run-title-size: var(--q-text-md);
-    --q-agent-run-title-weight: var(--q-weight-semibold);
+    --q-agent-run-title-weight: var(--q-weight-heading);
     --q-agent-run-title-fg: var(--q-fg);
     --q-agent-run-meta-font: var(--q-font-label);
     --q-agent-run-meta-size: var(--q-text-label);
@@ -27,8 +27,8 @@
     --q-agent-run-dot-done: var(--q-fg);
     --q-agent-run-dot-queued: var(--q-border-strong);
     --q-agent-run-dot-paused: var(--q-fg);
-    --q-agent-run-dot-human: var(--q-accent);
-    --q-agent-run-dot-stopped: var(--q-accent);
+    --q-agent-run-dot-human: var(--q-status-warning-mark);
+    --q-agent-run-dot-stopped: var(--q-status-error-mark);
   }
 }
 
@@ -55,6 +55,7 @@
   .q-agent-run__title {
     margin: 0;
     font-size: var(--q-agent-run-title-size);
+    font-family: var(--q-font-heading);
     font-weight: var(--q-agent-run-title-weight);
     letter-spacing: var(--q-tracking-tight);
     line-height: var(--q-leading-snug);

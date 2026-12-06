@@ -36,8 +36,8 @@
     --q-step-indicator-marker-complete-border: var(--q-accent-bg);
     --q-step-indicator-marker-upcoming-fg: var(--q-fg-muted);
     --q-step-indicator-marker-upcoming-border: var(--q-border);
-    --q-step-indicator-marker-error-fg: var(--q-accent);
-    --q-step-indicator-marker-error-border: var(--q-accent);
+    --q-step-indicator-marker-error-fg: var(--q-status-error-fg);
+    --q-step-indicator-marker-error-border: var(--q-status-error-mark);
     --q-step-indicator-line: var(--q-border);
     --q-step-indicator-line-done: var(--q-accent);
 
@@ -46,7 +46,7 @@
     --q-step-indicator-label-weight-current: var(--q-weight-semibold);
     --q-step-indicator-label-fg: var(--q-fg);
     --q-step-indicator-label-upcoming-fg: var(--q-fg-muted);
-    --q-step-indicator-label-error-fg: var(--q-accent-fg);
+    --q-step-indicator-label-error-fg: var(--q-status-error-fg);
     --q-step-indicator-description-font-size: var(--q-text-sm);
     --q-step-indicator-description-leading: var(--q-leading-compact);
     --q-step-indicator-description-fg: var(--q-fg-muted);

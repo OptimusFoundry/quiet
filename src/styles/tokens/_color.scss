@@ -5,11 +5,9 @@
 // so a themed subtree must re-resolve these against its own palette.
 :root,
 [data-theme] {
-  --q-bg: var(--q-gray-0);                    // page and card ground
-  // Panels and hover fills: the theme's 50 step, warmed by 0.5% of the accent. Foundry sets a
-  // lighter ground of its own (themes/_foundry.scss); a fallback to a 25 step here would inherit
-  // foundry's from :root into every other theme.
-  --q-bg-subtle: color-mix(in srgb, var(--q-accent) 0.5%, var(--q-gray-50));
+  --q-bg: var(--q-gray-0);                    // page and card ground (Paper)
+  // Panels and resting fills: the theme's 50 step (Stone).
+  --q-bg-subtle: var(--q-gray-50);
   // The app's canvas: behind the Sidebar and around the inset panel (AppShell), and behind pages
   // built on the same frame (a sign-in). A breath darker than --q-bg; a dark theme sets it darker
   // still, so the panel reads as the lifted one.
@@ -18,8 +16,8 @@
   --q-bg-hover: color-mix(in srgb, var(--q-fg) 5%, transparent); // hover and pressed on any ground
   --q-bg-subtle-hover: color-mix(in srgb, var(--q-fg) 4%, var(--q-bg-subtle)); // a warm ground, hovered
   --q-bg-well: color-mix(in srgb, var(--q-fg) 4%, transparent); // a resting track or chip ground
-  // Strong fills (tooltips, dark strips) in the soft ink, never near-black. Resolved where declared,
-  // so a dark theme's inverse is its own light ink.
+  // Strong fills (primary buttons, tags, tooltips, code) in the Ink. Resolved where declared, so a
+  // dark theme's inverse is its own light ink.
   --q-bg-inverse: var(--q-fg);
   --q-bg-inverse-hover: color-mix(in srgb, var(--q-fg) 88%, var(--q-bg));
 
@@ -37,18 +35,28 @@
   --q-border-on-inverse-strong: color-mix(in srgb, var(--q-fg-on-inverse) 40%, transparent);
   --q-track-on-inverse: color-mix(in srgb, var(--q-fg-on-inverse) 28%, transparent);
 
-  // The one accent, the brand colour: links, primary actions, current and selected states.
-  // --q-accent itself is ≈3.87:1, so it marks graphics, rings and dots; text and fills use the
-  // darker -fg/-bg steps (lava, below). Derived from --q-accent so QuietRoot accent follows;
-  // a dark theme lifts them instead (themes/_foundry-dark.scss).
-  --q-accent: var(--q-molten-500);
-  --q-accent-fg: color-mix(in oklab, var(--q-accent) 85%, black);       // accent text, links
-  --q-accent-bg: color-mix(in oklab, var(--q-accent) 90%, black);       // accent fills
-  --q-accent-bg-hover: color-mix(in oklab, var(--q-accent) 80%, black);
+  // The accent is Cobalt, the colour of what is allowed: links, focus, current, selected and
+  // checked states. Primary actions are Ink (--q-bg-inverse), not the accent. Cobalt is 7.1:1 on
+  // Paper, so text and fills use it as it is. Derived from --q-accent so QuietRoot accent follows;
+  // a dark theme lifts it (themes/_foundry-dark.scss).
+  --q-accent: var(--q-cobalt-500);
+  --q-accent-fg: var(--q-accent);                                        // accent text, links
+  --q-accent-bg: var(--q-accent);                                        // accent fills
+  --q-accent-bg-hover: color-mix(in oklab, var(--q-accent) 85%, black);
   --q-fg-on-accent: var(--q-bg);                                         // text on an accent fill
-  --q-accent-subtle: color-mix(in srgb, var(--q-accent) 6%, var(--q-bg)); // selected; muted text on it stays AA
-  --q-accent-subtle-hover: color-mix(in srgb, var(--q-accent) 10%, var(--q-bg));
+  --q-accent-subtle: color-mix(in srgb, var(--q-accent) 9%, var(--q-bg)); // selected; muted text on it stays AA
+  --q-accent-subtle-hover: color-mix(in srgb, var(--q-accent) 14%, var(--q-bg));
   --q-accent-border: color-mix(in srgb, var(--q-accent) 40%, var(--q-bg));
+
+  // Ember: the lantern in the logo and the helper. Nothing else.
+  --q-brand: var(--q-molten-500);
+
+  // Panel tints, to tell sections apart. They carry no meaning; status has its own tokens.
+  --q-tint-lilac: var(--q-lilac-100);
+  --q-tint-peach: var(--q-peach-100);
+  --q-tint-sky: var(--q-sky-100);
+  --q-tint-mint: var(--q-mint-100);
+  --q-tint-stone: var(--q-gray-50);
 
   --q-scrim: rgb(var(--q-shadow-rgb) / 24%);
   --q-glow: radial-gradient(closest-side, color-mix(in srgb, var(--q-accent) 18%, transparent), transparent 100%);
@@ -57,32 +65,23 @@
   --q-selection-bg: var(--q-accent-subtle);
   --q-selection-fg: var(--q-fg);
 
-  // Status: fg = glyphs, icons, fills and status text · bg = a status surface · border = its edge.
-  // The defaults are the brand's: no status hues. Info and success sit on the panel grey; warning
-  // and error on a 3% accent tint. A product theme sets real hues here (q.themes).
+  // Status: fg = status text and icons · mark = the square mark · bg = a status surface ·
+  // border = its edge. The brand's verdicts: allowed is Cobalt, asks a person is Orange, blocked or
+  // failed is red; info stays in the mute ink. A product theme may set other hues (q.themes).
   --q-status-info-fg: var(--q-fg-muted);
+  --q-status-info-mark: var(--q-fg-subtle);
   --q-status-info-bg: var(--q-bg-subtle);
   --q-status-info-border: var(--q-bg-subtle);
-  --q-status-success-fg: var(--q-fg);
-  --q-status-success-bg: var(--q-bg-subtle);
-  --q-status-success-border: var(--q-bg-subtle);
-  --q-status-warning-fg: var(--q-accent-fg); // status text: AA, unlike the raw accent
-  --q-status-warning-bg: color-mix(in srgb, var(--q-accent) 3%, var(--q-bg));
-  --q-status-warning-border: var(--q-status-warning-bg);
-  --q-status-error-fg: var(--q-accent-fg);
-  --q-status-error-bg: color-mix(in srgb, var(--q-accent) 3%, var(--q-bg));
-  --q-status-error-border: var(--q-accent-border);
-}
-
-// Lava, not rust: mixing the accent with black greys it toward brown. Where relative colour works,
-// the text and fill steps keep it saturated instead: a little darker, more chroma, nudged toward
-// red. For molten: fill #db3a00 (white label 4.6:1), text #d23300 (5.0:1 on paper). Older browsers
-// keep the mixes above, which also pass.
-@supports (color: oklch(from red l c h)) {
-  :root,
-  [data-theme] {
-    --q-accent-fg: oklch(from var(--q-accent) calc(l - 0.058) calc(c + 0.014) calc(h - 4.7));
-    --q-accent-bg: oklch(from var(--q-accent) calc(l - 0.036) calc(c + 0.0175) calc(h - 3.8));
-    --q-accent-bg-hover: oklch(from var(--q-accent) calc(l - 0.07) calc(c + 0.015) calc(h - 5));
-  }
+  --q-status-success-fg: var(--q-cobalt-500);
+  --q-status-success-mark: var(--q-status-success-fg);
+  --q-status-success-bg: var(--q-tint-sky);
+  --q-status-success-border: var(--q-tint-sky);
+  --q-status-warning-fg: var(--q-orange-700); // status text: AA, unlike Orange itself
+  --q-status-warning-mark: var(--q-orange-500);
+  --q-status-warning-bg: var(--q-tint-peach);
+  --q-status-warning-border: var(--q-tint-peach);
+  --q-status-error-fg: var(--q-red-600);
+  --q-status-error-mark: var(--q-status-error-fg);
+  --q-status-error-bg: color-mix(in srgb, var(--q-red-600) 9%, var(--q-bg));
+  --q-status-error-border: color-mix(in srgb, var(--q-red-600) 40%, var(--q-bg));
 }

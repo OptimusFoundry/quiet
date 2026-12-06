@@ -11,57 +11,67 @@ production. If you're writing a raw colour, size or duration, there is a token f
 
 ### The ladder
 
+The colours and their names come from the Hinzel press kit (the Signal brand).
+
 | Job | Token | foundry | Use |
 |---|---|---|---|
-| Canvas | `--q-bg-canvas` | a breath darker than white (darker than the panel in dark themes) | behind the Sidebar and around the panel (AppShell reads it), and behind a sign-in page on the same frame |
-| Ground | `--q-bg` | white | the panel, fields, tables, overlays |
-| Warm ground | `--q-bg-subtle` | #fcfcfc warmed 0.5% toward the accent | `Panel` surfaces, wells, user chat bubbles, ghost hovers |
-| Inverse | `--q-bg-inverse` | soft ink | tooltips |
-| Heading ink | `--q-fg` | #3b3b42 | titles, values, emphasis |
-| Body ink | `--q-fg-body` | #5b5b63 | paragraphs and default text |
-| Secondary text | `--q-fg-muted` | | metadata, help, table secondary lines |
+| Canvas | `--q-bg-canvas` | a breath darker than Paper (darker than the panel in dark themes) | behind the Sidebar and around the panel (AppShell reads it), and behind a sign-in page on the same frame |
+| Ground | `--q-bg` | Paper #faf8f3 | the panel, fields, tables, overlays |
+| Panel ground | `--q-bg-subtle` | Stone #ece9e3 | `Panel` surfaces, wells, user chat bubbles, ghost hovers |
+| Inverse | `--q-bg-inverse` | Ink | primary buttons, tooltips, the selected pill tab |
+| Heading ink | `--q-fg` | Ink #0b0b10 | titles, values, emphasis |
+| Body ink | `--q-fg-body` | #26262e | paragraphs and default text |
+| Secondary text | `--q-fg-muted` | Mute #55545c | metadata, help, labels, table secondary lines |
 | Quiet text | `--q-fg-subtle` | | decoration only (fails AA, by design) |
-| Divider | `--q-border` | | faint row dividers, pane edges |
-| Accent | `--q-accent` | lava | marks only (below) |
+| Divider | `--q-border` | | pane edges, the frame's hairline |
+| Control edge | `--q-border-strong` | | field edges, dotted table row dividers |
+| Accent | `--q-accent` | Cobalt #2f45d6 | links, focus, current, selected (below) |
+| Brand | `--q-brand` | Ember #e0531a | the lantern in the logo and the helper, nothing else |
 
-Grounds group; lines don't. The warm ground needs no edge beside white, and an overlay floats on its
-shadow, not a border.
+Grounds group; lines don't. A Stone panel needs no edge on Paper.
 
-### Lava: the accent
+### Panel tints
 
-The accent says "you can act here" and "this is where you are". It's a saturated orange ("lava",
-never mixed toward black into rust), derived in oklch from `--q-accent`. Components apply it;
-screens never pick an accent token by hand except through the roles below.
+`--q-tint-stone`, `--q-tint-lilac`, `--q-tint-peach`, `--q-tint-sky` and `--q-tint-mint` tell
+sections apart. Set one with `Panel tint="lilac"`. A tint carries no meaning: status has its own
+tokens. Don't use Peach or Sky to say "warning" or "allowed" by hand.
+
+### Ink and Cobalt
+
+Ink does the work: text, and the one primary button per view (`Button variant="primary"` is
+`--q-bg-inverse` with `--q-fg-on-inverse`). The accent is Cobalt. It says "this is a link",
+"this is where you are" and "this is selected". Components apply it; screens never pick an accent
+token by hand except through the roles below.
 
 | Role | What takes the accent | Token | Built into |
 |---|---|---|---|
 | Links | link text and its resting underline (solid on hover) | `--q-accent-fg`, `--q-accent-border` | `Link`, `EntityLink`, bare `<a>` in prose |
-| Primary action | the one primary button per view | `--q-accent-bg`, `--q-accent-bg-hover`, `--q-fg-on-accent` | `Button variant="primary"` |
-| Current place | the current nav item's icon (its pill is white), the current page and step | `--q-accent-fg`, `--q-accent` | `Sidebar`, `Pagination`, `StepIndicator` |
+| Current place | the current nav item's icon, the current page and step | `--q-accent-fg`, `--q-accent` | `Sidebar`, `Pagination`, `StepIndicator` |
 | Selected / checked | selected rows, checked controls, slider fill | `--q-accent-subtle`, `--q-accent-bg` | `Table`, `List`, `Checkbox`, `Radio`, `Switch`, `Slider` |
 | Focus | the keyboard focus ring, focused field edges, text selection | `--q-focus-ring-color`, `--q-accent`, `--q-selection-bg` | every control |
 | Progress | the filled part of a bar | `--q-accent` | `Progress` |
-| Attention | warning and error surfaces (a 3% tint) and marks | `--q-status-warning-*`, `--q-status-error-*` | `Badge`, `Alert`, `Banner`, `toast()` |
-| Tinted surface | one highlighted thing: the file-type tile, a "primary" badge | `--q-accent-subtle` | `FileCard`, `Badge variant="primary"` |
+| Tinted surface | one highlighted thing: a "primary" badge | `--q-accent-subtle` | `Badge variant="primary"` |
 
-- **Never** a section, panel, page or banner background; never body text or a paragraph; never a
-  second accent hue. Ink carries the text; white and the warm grey carry the surfaces.
-- **One primary per view.** If three buttons are orange, two of them are secondary or ghost.
-- **Contrast:** `--q-accent` itself is ≈3.87:1 on white, so it is for marks, dots, rings and
-  graphics only. Text uses `--q-accent-fg` and fills `--q-accent-bg`, both AA on white and the warm
-  ground (foundry-dark uses the accent itself on its dark grounds).
+- **Never** a primary button, a section, panel, page or banner background, or body text; never a
+  second accent hue. Ink carries the text and the primary action; Paper, Stone and the tints carry
+  the surfaces.
+- **One primary per view.** If three buttons are Ink, two of them are secondary or ghost.
+- **Contrast:** Cobalt is about 7:1 on Paper, so `--q-accent`, `--q-accent-fg` and `--q-accent-bg`
+  are the same colour in foundry and all pass AA. foundry-dark lifts it to stay readable on Ink.
+- **Ember is not an accent.** `--q-brand` colours the lantern only. Never use it for a link, a
+  button or a status.
 
 | Tier-2 accent token | Job |
 |---|---|
-| `--q-accent` | marks, dots, rings, chart series 1 |
+| `--q-accent` | marks, rings, chart series 1 |
 | `--q-accent-fg` | accent text and links |
-| `--q-accent-bg` / `--q-accent-bg-hover` | accent fills (primary button, checked controls) |
+| `--q-accent-bg` / `--q-accent-bg-hover` | accent fills (checked controls, slider fill) |
 | `--q-fg-on-accent` | text on an accent fill |
 | `--q-accent-subtle` / `--q-accent-subtle-hover` | tinted surface: selected, highlighted |
 | `--q-accent-border` | tinted edge; the resting underline of a link |
 
-They derive from `--q-accent`, so `QuietRoot accent` and a product theme's `--q-molten-500` carry
-through.
+They derive from `--q-accent`, so `QuietRoot accent` and a product theme that sets `--q-accent`
+carry through.
 
 **Charts are the exception.** In `Sparkline`, `LineChart`, `BarChart`, `DonutChart` and
 `NarratedChart`, the accent is series 1, the data the user cares about. Comparison series step
@@ -69,23 +79,25 @@ through ink then greys (`--q-chart-series-1…5`). Labels, values and axes never
 
 ### Status: tokens, not hues
 
-Status colour comes from the theme through `--q-status-{info,success,warning,error}-{fg,bg,border}`
-(`fg` = glyphs, dots, fills and status text · `bg` = a status surface · `border` = its edge).
-Components read them through their own tier-3 tokens; see
-[DESIGN.md](../../DESIGN.md#status-colour).
+Status colour comes from the theme through
+`--q-status-{info,success,warning,error}-{fg,mark,bg,border}` (`fg` = status text and icons ·
+`mark` = the square mark · `bg` = a status surface · `border` = its edge). Components read them
+through their own tier-3 tokens; see [DESIGN.md](../../DESIGN.md#status-colour).
 
-In `foundry` and `foundry-dark` the brand has no green or red, so the tokens resolve to ink and the
-accent, and every status has a surface so it reads without its dot: info and success on the warm
-ground, warning and error on a 3% accent tint (error with an accent edge).
+In `foundry` the statuses are the brand's verdicts. Every status has a surface, so it reads without
+its mark.
 
 | Status | Look | Components |
 |---|---|---|
-| Info | warm ground, muted icon | `Alert variant="info"`, `Banner status="info"` |
-| Success / done | ink + check icon, solid ink dot | `Alert variant="success"`, `Badge variant="success"`, `toast({ status: "success" })` |
-| Warning | accent tint, accent icon | `Alert variant="warning"`, `Badge variant="warning"` |
-| Error | accent tint and edge, accent icon | `Alert variant="error"`, `Badge variant="error"`, `toast({ status: "error" })` (announced assertively), field `error` props |
+| Info | Stone ground, muted icon and mark | `Alert variant="info"`, `Banner status="info"` |
+| Success / allowed | Cobalt text and mark on Sky | `Alert variant="success"`, `Badge variant="success"`, `toast({ status: "success" })` |
+| Warning / asks a person | Orange mark (`--q-status-warning-mark`), dark orange text on Peach | `Alert variant="warning"`, `Badge variant="warning"` |
+| Error / blocked | red text and mark on a red tint with a red edge | `Alert variant="error"`, `Badge variant="error"`, `toast({ status: "error" })` (announced assertively), field `error` props |
 
-A **product theme may give them real hues** (a green success, a red error) in its own
+Orange itself fails AA as text, so text uses `--q-status-warning-fg` and only marks use
+`--q-status-warning-mark`.
+
+A **product theme may give them other hues** (a green success) in its own
 `@layer q.themes` block; that is the only place a status hue is ever set. Use the components'
 `variant`/`status` props, style any custom status surface with `--q-status-*`, and never write a raw
 `#16a34a`-style colour in a component or screen, even "just for this badge".
@@ -106,9 +118,9 @@ A **product theme may give them real hues** (a green success, a red error) in it
 
 ### Contrast exceptions (kept on purpose)
 
-`--q-fg-subtle` (≈2.98:1) and `--q-accent` (≈3.87:1) are below AA and are kept as designed: the
-first for text nobody needs to read (decorative serials, dimmed future items), the second for marks.
-Anything a user must read uses `--q-fg-muted` or darker; accent text uses `--q-accent-fg`.
+`--q-fg-subtle` is below AA and is kept as designed, for text nobody needs to read (decorative
+serials, dimmed future items). `--q-status-warning-mark` (Orange) is below AA as text and is for
+marks only. Anything a user must read uses `--q-fg-muted` or darker.
 
 ## Type and spacing
 
@@ -118,23 +130,26 @@ page layouts: [grid.md](grid.md), [layouts.md](layouts.md), [sections.md](sectio
 
 ## Shape and size
 
-- **Controls are dense pills.** Buttons, tags, badges, switches and segmented tabs are
-  `--q-radius-pill`, 32 high (`--q-control-sm`, `size="sm"`). Fields (`TextField`, `Select` …) are
-  36 (`--q-field-md`).
-- **Radius by surface:** `--q-radius-sm` 10 menu and nav items, tooltips · `md` 14 fields, alerts,
-  the app panel · `lg` 20 `Panel`s, cards, popovers, toasts · `xl` 28 dialogs, the command palette ·
-  `pill` controls. Never 0 on a container.
-- **Grounds, not rules:** sections group with `Panel` surfaces (`--q-bg-subtle`, `--q-radius-lg`, no
-  edge) and spacing. Lines only as faint dividers between table rows and as the edge between
-  two panes. No ink rules, no hairline between sections, no border round a surface.
+- **Everything is square.** Every `--q-radius-*` step is 0 in foundry, so a button, a field, a
+  `Panel` and a dialog share one corner. Use the step that names the surface (`--q-radius-md` for a
+  field, `--q-radius-lg` for a panel) so a product theme can round it. Never write a raw radius.
+- **Round only to be read:** a radio and a spinner take `--q-radius-round`.
+  Status marks are squares.
+- **Controls are dense.** Buttons, tags, badges, switches and segmented tabs are 32 high
+  (`--q-control-sm`, `size="sm"`). Fields (`TextField`, `Select` …) are 36 (`--q-field-md`) with a
+  `--q-border-strong` edge.
+- **Grounds, not rules:** sections group with `Panel` surfaces (`--q-bg-subtle` or a tint, no
+  edge) and spacing. Lines only in tables (an Ink rule under the head, dotted dividers between
+  rows) and as the edge between two panes. No hairline between sections.
 
 ## Depth
 
-- **The frame:** the panel and the third pane sit on the canvas with `--q-shadow-1` and an inset
-  of 8; nothing else in a screen has a shadow at rest.
-- **Shadows only float:** the Sidebar's current pill and a selected segment take `--q-shadow-1`;
-  menus, popovers, dialogs, the palette and toasts float on `--q-shadow-float`, with no edge.
-  Never on text. No glassmorphism. The only transparency is the dialog scrim (`--q-scrim`).
+- **Flat.** `--q-shadow-1` and `--q-shadow-2` are hairline edges, not blurs. The panel and the
+  third pane sit on the canvas with `--q-shadow-1` and an inset of 8; the Sidebar's current item
+  and a selected segment take the same edge.
+- **Floating layers** (menus, popovers, dialogs, the palette, toasts) take `--q-shadow-float`: an
+  Ink hairline and one soft shadow. Never on text. No glassmorphism. The only transparency is the
+  dialog scrim (`--q-scrim`).
 
 ## Motion
 

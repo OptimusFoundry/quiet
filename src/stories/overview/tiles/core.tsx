@@ -15,7 +15,7 @@ import type { Tile } from "./types";
 export const tiles: Tile[] = [
 	{
 		name: "Button",
-		blurb: "Dense pill actions: one accent primary per view, quiet secondaries.",
+		blurb: "Dense square actions: one Ink primary per view, quiet secondaries.",
 		render: () => (
 			<div className="q-sb-tile-row">
 				<Button size="sm">Save</Button>
@@ -53,7 +53,7 @@ export const tiles: Tile[] = [
 	},
 	{
 		name: "Badge",
-		blurb: "Counts and statuses in a sans pill; status reads through the dot.",
+		blurb: "Counts and statuses in a square chip; status reads through its mark.",
 		render: () => (
 			<div className="q-sb-tile-row">
 				<Badge variant="success">Passed</Badge>
@@ -64,7 +64,7 @@ export const tiles: Tile[] = [
 	},
 	{
 		name: "Tag",
-		blurb: "Small pills for categories and filters, selectable and removable.",
+		blurb: "Small chips for categories and filters, selectable and removable.",
 		render: () => (
 			<div className="q-sb-tile-row">
 				<Tag size="sm" selectable defaultSelected>
@@ -109,7 +109,7 @@ export const tiles: Tile[] = [
 	},
 	{
 		name: "ButtonGroup",
-		blurb: "Buttons spaced as a set, or attached into one segmented pill.",
+		blurb: "Buttons spaced as a set, or attached into one segmented control.",
 		render: () => (
 			<ButtonGroup attached label="Range">
 				<Button variant="secondary" size="sm">

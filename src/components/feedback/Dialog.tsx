@@ -51,7 +51,7 @@ function useModalBackground(ref: React.RefObject<HTMLElement | null>, active: bo
 }
 
 /**
- * Modal dialog. Rounded (--q-radius-xl), floats on --q-shadow-float over the scrim. Sizes, status icon, non-dismissible.
+ * Modal dialog. Floats on --q-shadow-float over the scrim. Sizes, status icon, non-dismissible.
  * @startingPoint section="Overlays" subtitle="Modal dialogs" viewport="700x480"
  */
 export function Dialog({

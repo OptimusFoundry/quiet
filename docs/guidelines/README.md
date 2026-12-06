@@ -1,9 +1,9 @@
 # Building SaaS apps with quiet
 
 These guidelines cover how to put quiet's components together into product screens that look like
-one product. quiet has one look ([the one-look plan](../plans/2026-10-12-one-look.md)): **an inset
-three-pane shell with a push inspector**, soft ink, the lava accent, grounds instead of rules, Geist
-in sentence case, dense pill controls, panes over drawers.
+one product. quiet has one look, the Signal brand: **an inset three-pane shell with a push
+inspector**, Paper and Ink, a Cobalt accent, square corners, Newsreader titles on a Geist body,
+grounds instead of rules, dense controls, panes over drawers.
 
 | Page | Read it when |
 |---|---|
@@ -36,7 +36,7 @@ Measured specimens live under **Foundations**: `foundations-spacing--default`,
 ## Setup in one breath
 
 Vendor a tagged release (`node ../quiet/scripts/quiet.mjs sync --ref vX.Y.Z`, never a branch) and
-import `@optimusfoundry/quiet/style.css` and `fonts.css` (Geist). Wrap the app in `ThemeProvider`
+import `@optimusfoundry/quiet/style.css` and `fonts.css` (Newsreader, Geist, Geist Mono). Wrap the app in `ThemeProvider`
 (theme on `<html>`, `linkComponent` for your router) and `QuietRoot`, mount one `Toaster`, and
 register a product theme with `defineThemes` if the product has one. Every signed-in screen sits in
 one `AppShell`. Details: the package [README](../../README.md) and the `quiet-app` skill.
@@ -44,7 +44,7 @@ one `AppShell`. Details: the package [README](../../README.md) and the `quiet-ap
 ## quiet in ten rules
 
 1. **One frame.** Every signed-in screen sits in `AppShell`: the `Sidebar` on a grey canvas, the
-   screen an inset white panel with quiet's `TopBar` pinned inside it, and a third pane that pushes
+   screen an inset Paper panel with quiet's `TopBar` pinned inside it, and a third pane that pushes
    the screen aside. A page never builds its own header, nav or drawer ([layouts.md](layouts.md#app-shell)).
 2. **Pick a layout, don't compose one.** Use one of the eleven in [layouts.md](layouts.md). The
    panel's column pads 32 top, 32 at the sides and 48 at the bottom, and caps at 1280.
@@ -52,19 +52,19 @@ one `AppShell`. Details: the package [README](../../README.md) and the `quiet-ap
    Blocks use the 12-column grid with spans 3 · 4 · 6 · 8 · 9 · 12, always with `rowGap` = `gap`.
 4. **Every gap is a job.** inline 8 · stack 16 · field 24 · card-pad 24 · block 32 · section 48
    (comfortable). Never 12, 20 or 28 between blocks, and never margins on components.
-5. **Eight type roles, soft ink.** One `h1` per screen: the `PageHeader` title (24, the only display
-   size). Then section · card · metric · body · small · label ([typography.md](typography.md)).
-   Everything is sentence case. No mono caps and no italics; mono is only for code, IDs and keys.
-   Text is soft ink, never black.
-6. **Grounds, not rules.** Sections group with `Panel` surfaces (a warm grey, no edge) and spacing.
-   The only lines are the faint dividers between table rows, and the edge between two panes. No card-in-card. A table lies
-   on the panel's white under its filters. At most 3 levels.
+5. **Eight type roles, Ink.** One `h1` per screen: the `PageHeader` title (28, in Newsreader). Then section · card · metric · body · small · label ([typography.md](typography.md)).
+   Titles and metrics are Newsreader; labels are Geist Mono. Everything is sentence case. No mono
+   caps and no italics. Text is Ink and its steps, never a raw grey.
+6. **Grounds, not rules.** Sections group with `Panel` surfaces (Stone or a tint, no edge) and spacing.
+   The only lines are in tables (an Ink rule under the head, dotted row dividers) and the edge between two panes. No card-in-card. A table lies
+   on the panel's Paper under its filters. At most 3 levels.
 7. **One lead per page.** Status goes under the title, the main block comes first and widest, and
    destructive actions come last. Equal-weight sections are a bug, and an empty section collapses (`Panel empty`).
-8. **Lava is punctuation.** The accent marks what you can act on and where you are: links, the one
-   primary action, the current nav icon, selected and checked states, focus and attention. Components
-   do this for you. Never a section background or body text. Status comes from `--q-status-*` and props.
-9. **Dense pill controls.** Buttons, tags, badges and segmented tabs are pills, 32 high
+8. **Ink acts, Cobalt points.** The one primary action is an Ink button. The accent (Cobalt) marks
+   links, the current nav icon, selected and checked states and focus. Components do this for you.
+   Never a section background or body text. Status comes from `--q-status-*` and props: Cobalt is
+   allowed, Orange asks a person, red is blocked. Ember is the lantern only.
+9. **Dense square controls.** Buttons, tags, badges and segmented tabs are square, 32 high
    (`size="sm"`); fields are 36. Toolbar and in-panel actions are padded ghost buttons, with one
    primary per view. Anything that navigates is a `Link`, `EntityLink` or `Button href`, and a
    record named on a page is an `EntityLink`.

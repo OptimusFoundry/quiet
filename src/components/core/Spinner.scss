@@ -72,7 +72,7 @@
     height: var(--_size);
     border: var(--_ring-width) solid var(--_track);
     border-top-color: var(--_tone);
-    border-radius: var(--q-radius-pill);
+    border-radius: var(--q-radius-round);
     animation: of-spin var(--q-dur-spin) var(--q-ease-linear) infinite;
   }
 

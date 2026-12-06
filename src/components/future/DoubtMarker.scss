@@ -6,7 +6,7 @@
 @layer q.tokens {
   :root,
   [data-theme] {
-    --q-doubt-marker-underline: var(--q-accent);
+    --q-doubt-marker-underline: var(--q-status-warning-mark);
     --q-doubt-marker-underline-checking: var(--q-fg-muted);
     --q-doubt-marker-underline-revised: var(--q-fg);
     --q-doubt-marker-underline-thickness: var(--q-hairline);

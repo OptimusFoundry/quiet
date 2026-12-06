@@ -10,9 +10,9 @@ lines don't.** Specimen: Storybook `foundations-sections--default`; the componen
 | Container | Looks like | Use when | Build |
 |---|---|---|---|
 | **Plain** | title + content, no ground | the page's lead block, in the page's flow | `Panel variant="plain"` |
-| **Surface** (default) | the warm `--q-bg-subtle` ground, radius `--q-radius-lg`, no edge | any titled section of a detail, settings or dashboard page | `Panel` (`title`, `actions`, `count`, `empty`) |
+| **Surface** (default) | the Stone `--q-bg-subtle` ground, or a tint (`tint="lilac"`, `peach`, `sky`, `mint`), no edge | any titled section of a detail, settings or dashboard page | `Panel` (`title`, `actions`, `count`, `empty`) |
 | **Outlined** | `--q-bg` with a 1px `--q-border` edge | a self-contained module beside peers in a grid (a chart cell, a plan summary) | `Panel variant="outlined"` |
-| **Rows** | table rows on faint `--q-border` dividers; list rows set apart by space and a hover ground, no lines | repeated rows of one kind, **inside** a container | `Table`, `List`, `DescriptionList` (no lines at all) |
+| **Rows** | table rows on dotted dividers under an Ink head rule; list rows set apart by space and a hover ground, no lines | repeated rows of one kind, **inside** a container | `Table`, `List`, `DescriptionList` (no lines at all) |
 
 Two more surfaces are components, not containers:
 
@@ -23,7 +23,7 @@ Two more surfaces are components, not containers:
 **Decision rule:** a titled section is a surface `Panel`. Use `plain` for the one block that leads
 the page, `outlined` only for a module in a grid. Use a line only to separate rows of a table or list.
 
-- **Tables:** a table lies on the panel's white, never on a grey surface or in a frame: its head row
+- **Tables:** a table lies on the panel's Paper, never on a Stone or tinted surface or in a frame: its head row
   and faint row dividers are structure enough. A list page puts it straight under its filters; a table
   that is one section of a page takes `Panel variant="plain" padding="none"` for its title, count
   and footer (pagination).
@@ -105,10 +105,10 @@ point, so give one block the lead.
 | Slop | Fix |
 |---|---|
 | Sections separated by ink or hairline rules | surface `Panel`s and `--q-space-block` |
-| A border round a surface `Panel`, or a ground under a table | the warm ground alone; the table on white |
+| A border round a surface `Panel`, or a ground under a table | the Stone ground alone; the table on Paper |
 | Seven sections with the same small heading and no ground | one lead (`plain`), the rest surface `Panel`s, empty ones collapsed |
 | Label at the far left, value at the far right | `DescriptionList` |
-| Card in a card, a table on a surface or in a frame | one container level; a table on the panel's white (`Panel variant="plain"`) |
+| Card in a card, a table on a surface or in a frame | one container level; a table on the panel's Paper (`Panel variant="plain"`) |
 | Two `Alert`s stacked, or a `Banner` repeated on every page | one status, the highest severity; workspace conditions go in the frame (`ShellNotice`) |
 | Section actions in the page header (or the reverse) | actions sit with what they act on |
 | Equal-weight blocks in a 4 + 4 + 4 with no lead | 8 + 4, or put the lead first |

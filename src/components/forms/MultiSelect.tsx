@@ -73,7 +73,7 @@ const reduced = () =>
 	typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * Multi-value select. Chosen values show as removable mono pills; menu has checkboxes, filter, and clear.
+ * Multi-value select. Chosen values show as removable chips; menu has checkboxes, filter, and clear.
  * @startingPoint section="Forms" subtitle="Multi-value select" viewport="600x460"
  */
 export function MultiSelect({

@@ -1,25 +1,25 @@
 # Typography
 
-An app screen uses **eight roles** and nothing else, set in Geist (Geist Mono for code, IDs and
-keys), in sentence case, on soft ink. Every role is reached through a component prop, never a
+An app screen uses **eight roles** and nothing else, set in Newsreader (titles and metrics), Geist (body and UI) and
+Geist Mono (labels, code, IDs and keys), in sentence case, in Ink. Every role is reached through a component prop, never a
 hand-set `font-size`. Specimen: Storybook `foundations-typography--default`.
 
 ## Roles
 
-The roles are tokens (`--q-text-heading-1…4`, `--q-text-metric`, `--q-text-intro`, `--q-weight-heading`,
+The roles are tokens (`--q-font-heading`, `--q-text-heading-1…4`, `--q-text-metric`, `--q-text-intro`, `--q-weight-heading`,
 `--q-font-label`, `--q-text-label`, `--q-weight-label`, `--q-case-label`), in
 `src/styles/tokens/_typography.scss`. A product theme may retune them; screens never set them.
 
 | Role | Size · weight | Render it with | One per… |
 |---|---|---|---|
-| page-title | 24 · 650, no period | `PageHeader` (`h1`) | screen, exactly one |
-| section-title | 14 · 620 | `Panel title` (`h2`); bare: `Text as="h2" heading={4}` | block |
-| card-title | 14 · 620 | `Text as="h3" size="md" weight="semibold" color="heading"` | panel or list group |
-| metric | 20 · 650 tabular | `StatCard` value | stat |
-| intro | 14 · 450 | `PageHeader description` | page intro only |
-| body | 14 · 450, line 22 | `Text` (or `size="md"`), inputs, lists, menus | default |
-| small | 12 · 450 | `Text size="sm"`; table cells; help | secondary line |
-| label | 11 · 550 sans, sentence case | `Label`, table headers, tabs, `StatCard` label | field, column |
+| page-title | 28 · 400 Newsreader, no period | `PageHeader` (`h1`) | screen, exactly one |
+| section-title | 16 · 400 Newsreader | `Panel title` (`h2`); bare: `Text as="h2" heading={4}` | block |
+| card-title | 14 · 600 | `Text as="h3" size="md" weight="semibold" color="heading"` | panel or list group |
+| metric | 28 · 400 Newsreader, tabular | `StatCard` value | stat |
+| intro | 14 · 400 | `PageHeader description` | page intro only |
+| body | 14 · 400, line 22 | `Text` (or `size="md"`), inputs, lists, menus | default |
+| small | 12 · 400 | `Text size="sm"`; table cells; help | secondary line |
+| label | 11 · 400 Geist Mono, sentence case | `Label`, table headers, tabs, `StatCard` label | field, column |
 
 - `Card`'s built-in `title` is larger than card-title. Use `Card` for clickable objects in a grid;
   for a module's heading inside a panel, use the card-title recipe above.
@@ -27,25 +27,24 @@ The roles are tokens (`--q-text-heading-1…4`, `--q-text-metric`, `--q-text-int
 
 ## The scale
 
-`--q-text-*`: 2xs 10.5 · xs 11 · sm 12 · md 14 · lg 15 · xl 17 · 2xl 20 · 3xl 24. Screens use
-**11, 12, 14, 17, 20 and 24**, each only through a role. The steps above 24 exist for a product's
+`--q-text-*`: 2xs 10.5 · xs 11 · sm 12 · md 14 · lg 16 · xl 18 · 2xl 22 · 3xl 28. Screens use
+**11, 12, 14, 16, 18, 22 and 28**, each only through a role. The steps above 28 exist for a product's
 own marketing pages, never an app screen.
 
-Weights by role: body 450, names, labels and nav 550, strong 620, titles 650 (Geist is a variable
-font, `fonts.css`). Line heights are ratios (`--q-leading-body` 1.55, `--q-leading-ui` 1.4,
+Weights by role: body 400, names and nav 500, strong 600. Titles and metrics are Newsreader at
+400: the serif and the size carry the rank, not weight. Line heights are ratios (`--q-leading-body` 1.55, `--q-leading-ui` 1.4,
 `--q-leading-heading` 1.05); never override them.
 
 ## Ink
 
 | Text | Token |
 |---|---|
-| titles, values, emphasis | `--q-fg` (soft ink, #3b3b42 in foundry) |
-| paragraphs and body | `--q-fg-body` (#5b5b63) |
-| metadata, help, secondary lines | `--q-fg-muted` |
+| titles, values, emphasis | `--q-fg` (Ink, #0b0b10 in foundry) |
+| paragraphs and body | `--q-fg-body` (#26262e) |
+| metadata, help, labels, secondary lines | `--q-fg-muted` (Mute, #55545c) |
 | links | `--q-accent-fg` (through `Link` and `EntityLink`) |
 
-Never black, near-black or a raw grey: dense text on white reads harsh, and the soft ink is what
-makes quiet calm.
+Never a raw grey or a palette step: text takes one of these tokens.
 
 ## Hierarchy
 
@@ -53,7 +52,7 @@ makes quiet calm.
   The page title is `h1`; blocks are `h2`; a module inside a block is `h3`. Pass `as` to keep the
   order unbroken: `Panel as="h3"` for a nested section.
 - One step down per level of nesting. Never two headings of the same size stacked with nothing between.
-- Emphasis is weight (`<strong>`, 620) or ink (`--q-fg` against body's `--q-fg-body`). No italics,
+- Emphasis is weight (`<strong>`, 600) or ink (`--q-fg` against body's `--q-fg-body`). No italics,
   no accent text for emphasis: accent text means "link".
 - A kicker above a title is `PageHeader eyebrow` (sentence case: "Artifact · Spreadsheet"); status
   or counts go in a `Badge` or the description.

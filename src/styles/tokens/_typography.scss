@@ -1,7 +1,7 @@
-// Tier 2 — typography. Values from the Optimus Foundry reference (tokens/typography.css and the
-// sizes its components actually use). Components never use a size outside these scales; a size
-// unique to one component lives in tokens/_components.scss.
+// Tier 2 — typography. Signal sets headlines in Newsreader, body and UI in Geist, and labels, runs,
+// traces and logs in Geist Mono. Components never use a size outside these scales.
 :root {
+  --q-font-display: "Newsreader", georgia, serif;
   --q-font-sans: "Geist", -apple-system, "Helvetica Neue", arial, sans-serif;
   --q-font-mono: "Geist Mono", ui-monospace, "SF Mono", menlo, monospace;
 
@@ -34,54 +34,57 @@
   --q-leading-compact: 1.45;
   --q-leading-body: 1.55;
 
-  --q-tracking-mono: 0.08em;
+  --q-tracking-mono: 0.06em;
   --q-tracking-wide: 0.04em;
   --q-tracking-none: 0;
   --q-tracking-tight: -0.01em;
   --q-tracking-display: -0.045em;
 }
 
-// Type roles: one scale for product screens (Geist, sentence-case sans labels and hints).
-// Declared on every [data-theme] too, so a scoped product theme that sets --q-font-sans or the
+// Type roles for product screens: a dense Geist body, Newsreader titles a step larger than the
+// body so the serif reads at regular weight, and mono labels in sentence case.
+// Declared on every [data-theme] too, so a scoped product theme that sets a font or the
 // --q-text-* scale gets its own labels, hints, headings and body font.
 :root,
 [data-theme] {
   --q-font-body: var(--q-weight-regular) var(--q-text-md) / 22px var(--q-font-sans);
-  // Product screens are text-heavy: the whole body range steps down a notch (body 15 → 14,
-  // small 13 → 12, labels 11 → 10.5), so every component that sizes from the scale follows.
+  // Product screens are text-heavy: the body range steps down a notch (body 15 → 14, small
+  // 13 → 12), so every component that sizes from the scale follows.
   --q-text-2xs: 10.5px;
   --q-text-xs: 11px;
   --q-text-sm: 12px;
   --q-text-md: 14px;
-  --q-text-lg: 15px;
-  --q-text-xl: 17px;
-  --q-text-2xl: 20px;
-  --q-text-3xl: 24px; // the page title (PageHeader); 30 and up stay marketing steps
+  --q-text-lg: 16px;
+  --q-text-xl: 18px;
+  --q-text-2xl: 22px;
+  --q-text-3xl: 28px; // the page title (PageHeader); 40 and up stay marketing steps
 
-  // Product screens set in Geist and Geist Mono: wider and clearer than Inter Tight at 11–14px,
-  // with a mono drawn to match. Small text on a soft ink gets a little more weight (variable fonts).
+  --q-font-display: "Newsreader", georgia, serif;
   --q-font-sans: "Geist", -apple-system, "Helvetica Neue", arial, sans-serif;
   --q-font-mono: "Geist Mono", ui-monospace, "SF Mono", menlo, monospace;
-  // Weight by role: body 450, names/labels/nav 550, strong 620, titles 650.
-  --q-weight-regular: 450;
-  --q-weight-medium: 550;
-  --q-weight-semibold: 620;
+  // Ink is near-black, so the weights are the plain ones: body 400, names and nav 500, strong 600.
+  --q-weight-regular: 400;
+  --q-weight-medium: 500;
+  --q-weight-semibold: 600;
 
-  --q-text-heading-1: var(--q-text-2xl);
-  --q-text-heading-2: var(--q-text-xl);
-  --q-text-heading-3: var(--q-text-lg);
-  --q-text-heading-4: var(--q-text-md);
-  --q-text-metric: var(--q-text-2xl);
+  // Headings are Newsreader at regular weight: size and the serif carry the rank, not weight.
+  --q-font-heading: var(--q-font-display);
+  --q-text-heading-1: var(--q-text-3xl);
+  --q-text-heading-2: var(--q-text-2xl);
+  --q-text-heading-3: var(--q-text-xl);
+  --q-text-heading-4: var(--q-text-lg);
+  --q-text-metric: var(--q-text-3xl);
   --q-text-intro: var(--q-text-md);
-  --q-weight-heading: 650;
-  --q-tracking-h4: var(--q-tracking-tight);
+  --q-weight-heading: 400;
+  --q-tracking-h4: var(--q-tracking-none);
   --q-tracking-h3: var(--q-tracking-tight);
   --q-tracking-h2: var(--q-tracking-tight);
   --q-period-display: none;
 
-  --q-font-label: var(--q-font-sans);
+  // Labels are Geist Mono in the mute ink, sentence case.
+  --q-font-label: var(--q-font-mono);
   --q-text-label: var(--q-text-xs);
-  --q-weight-label: var(--q-weight-medium);
+  --q-weight-label: var(--q-weight-regular);
   --q-tracking-label: var(--q-tracking-none);
   --q-case-label: none;
 

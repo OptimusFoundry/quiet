@@ -13,7 +13,7 @@ already exported.
 A concept fits quiet only if it is all of the following:
 - **reusable:** any product could use it; it's not a one-off demo;
 - **keyboard-operable:** it has a real keyboard equivalent, not a pointer-only gesture;
-- **calm:** it works in soft ink and grounds with the accent as punctuation, with no ambient or looping motion;
+- **calm:** it works in Ink and grounds with the accent as punctuation, with no ambient or looping motion;
 - **hardware-free:** no gaze, posture, voice, haptics or sensors.
 
 Rejected before, for these reasons:

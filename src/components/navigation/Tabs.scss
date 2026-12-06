@@ -51,8 +51,8 @@
     --q-tabs-pill-radius: var(--q-radius-pill);
     --q-tabs-pill-fg: var(--q-fg);
     --q-tabs-pill-bg-hover: var(--q-bg-subtle);
-    --q-tabs-pill-fg-selected: var(--q-fg-on-accent);
-    --q-tabs-pill-bg-selected: var(--q-accent-bg);
+    --q-tabs-pill-fg-selected: var(--q-fg-on-inverse);
+    --q-tabs-pill-bg-selected: var(--q-bg-inverse);
 
     --q-tab-panel-pt: var(--q-space-3);
   }

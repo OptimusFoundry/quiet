@@ -11,7 +11,7 @@
     --q-cost-meter-label-size: var(--q-text-label);
     --q-cost-meter-label-fg: var(--q-fg-muted);
     --q-cost-meter-total-size: var(--q-text-3xl);
-    --q-cost-meter-total-weight: var(--q-weight-semibold);
+    --q-cost-meter-total-weight: var(--q-weight-heading);
     --q-cost-meter-total-tracking: var(--q-tracking-h2);
     --q-cost-meter-total-fg: var(--q-fg);
     --q-cost-meter-item-gap: var(--q-space-0-75);
@@ -19,7 +19,7 @@
     --q-cost-meter-value-size: var(--q-text-xs);
     --q-cost-meter-value-fg: var(--q-fg-muted);
     --q-cost-meter-warn-fg: var(--q-fg);
-    --q-cost-meter-warn-mark: var(--q-accent);
+    --q-cost-meter-warn-mark: var(--q-status-warning-mark);
   }
 }
 
@@ -58,6 +58,7 @@
   }
 
   .q-cost-meter__total {
+    font-family: var(--q-font-heading);
     font-size: var(--q-cost-meter-total-size);
     font-variant-numeric: tabular-nums;
     font-weight: var(--q-cost-meter-total-weight);

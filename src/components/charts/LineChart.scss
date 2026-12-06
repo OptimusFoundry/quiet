@@ -8,7 +8,7 @@
   [data-theme] {
     --q-line-chart-title-fg: var(--q-fg);
     --q-line-chart-title-font-size: var(--q-text-sm);
-    --q-line-chart-title-weight: var(--q-weight-semibold);
+    --q-line-chart-title-weight: var(--q-weight-heading);
     --q-line-chart-dot-ring: var(--q-chart-gap);
     --q-line-chart-mark: var(--q-fg);
   }
@@ -18,6 +18,7 @@
   .q-line-chart__title {
     color: var(--q-line-chart-title-fg);
     font-size: var(--q-line-chart-title-font-size);
+    font-family: var(--q-font-heading);
     font-weight: var(--q-line-chart-title-weight);
   }
 

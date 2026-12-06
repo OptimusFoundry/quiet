@@ -15,6 +15,8 @@ export interface PanelProps
 	actions?: React.ReactNode;
 	/** surface (default): subtle ground; outlined: hairline on the page ground; plain: no ground */
 	variant?: "surface" | "outlined" | "plain";
+	/** A brand tint for a surface panel, to tell sections apart. It carries no meaning; default "stone" */
+	tint?: "stone" | "lilac" | "peach" | "sky" | "mint";
 	/** Inner padding; "none" lets a table or list sit edge to edge (the header keeps its inset). Default "md" */
 	padding?: "none" | "sm" | "md";
 	/** Shown as one muted line, in place of the body, when children are empty */
@@ -27,6 +29,7 @@ export interface PanelProps
 }
 
 const VARIANTS: string[] = ["surface", "outlined", "plain"];
+const TINTS: string[] = ["lilac", "peach", "sky", "mint"];
 const PADDINGS: string[] = ["none", "sm", "md"];
 
 const isEmptyChildren = (children: React.ReactNode) =>
@@ -44,6 +47,7 @@ export function Panel({
 	description,
 	actions,
 	variant = "surface",
+	tint,
 	padding = "md",
 	empty,
 	footer,
@@ -60,6 +64,7 @@ export function Panel({
 	const cls = [
 		"q-panel",
 		`q-panel--${VARIANTS.includes(variant) ? variant : "surface"}`,
+		tint && TINTS.includes(tint) && `q-panel--tint-${tint}`,
 		`q-panel--pad-${PADDINGS.includes(padding) ? padding : "md"}`,
 		className,
 	]

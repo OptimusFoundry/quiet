@@ -138,7 +138,7 @@ function TypographyPage() {
 		<GuidePage
 			title="Typography"
 			doc="typography.md"
-			intro="Eight roles, six sizes, in Geist and sentence case on soft ink. Each role comes from a component prop. The numbers are read from the rendered text."
+			intro="Eight roles, six sizes, in Newsreader, Geist and Geist Mono, sentence case, on Ink. Each role comes from a component prop. The numbers are read from the rendered text."
 		>
 			<Part
 				title="Roles"

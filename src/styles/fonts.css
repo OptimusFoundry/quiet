@@ -1,3 +1,3 @@
 /* Shipped apart from quiet.css so a product whose theme sets other fonts can skip it.
-   Geist + Geist Mono, variable, so the type roles can set in-between weights (450, 550, 620). */
-@import "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap";
+   Newsreader (headlines), Geist (body and UI) and Geist Mono (labels, runs, traces, logs). */
+@import "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap";

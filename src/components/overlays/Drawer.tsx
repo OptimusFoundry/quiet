@@ -21,7 +21,7 @@ export interface DrawerProps {
 const SIZES: string[] = ["sm", "md", "lg"];
 
 /**
- * Side sheet. Full height, rounded inner corners (--q-radius-xl), floats on its shadow, slow ease-in-out slide.
+ * Side sheet. Full height, floats on --q-shadow-float, slow ease-in-out slide.
  * @startingPoint section="Overlays" subtitle="Side sheets" viewport="900x560"
  */
 export function Drawer({

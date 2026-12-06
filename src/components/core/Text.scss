@@ -51,6 +51,7 @@ $colors: default, heading, muted, quiet, primary, success, warning, error;
     // Heading levels size through the type roles, so a product theme can retune them.
     @each $level in 1, 2, 3, 4 {
       &--size-heading-#{$level} {
+        font-family: var(--q-font-heading);
         font-size: var(--q-text-heading-#{$level});
       }
     }

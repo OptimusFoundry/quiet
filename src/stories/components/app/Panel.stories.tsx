@@ -136,6 +136,18 @@ export const Variants: Story = {
 	),
 };
 
+/** Brand tints tell sections apart. They carry no meaning; status has its own colours. */
+export const Tints: Story = {
+	render: () => (
+		<div className="q-sb-panel__stack">
+			<Panel tint="lilac" as="h3" title="Rules" description="What each project may do." />
+			<Panel tint="peach" as="h3" title="Approvals" description="Calls that wait for a person." />
+			<Panel tint="sky" as="h3" title="Runs" description="Every call, on record." />
+			<Panel tint="mint" as="h3" title="Usage" description="Spend against each cap." />
+		</div>
+	),
+};
+
 export const Empty: Story = {
 	parameters: {
 		docs: {

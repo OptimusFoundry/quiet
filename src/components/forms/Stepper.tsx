@@ -79,7 +79,7 @@ function StepBtn({
 }
 
 /**
- * Numeric stepper: minus, value, plus in one pill field.
+ * Numeric stepper: minus, value, plus in one field.
  * @startingPoint section="Forms" subtitle="Number stepper" viewport="500x140"
  */
 export function Stepper({

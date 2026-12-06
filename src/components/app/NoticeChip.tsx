@@ -13,7 +13,7 @@ export interface NoticeChipProps
 }
 
 /**
- * A notice about this page, as a small pill in the `TopBar`'s actions: "Campaign paused",
+ * A notice about this page, as a small chip in the `TopBar`'s actions: "Campaign paused",
  * "Domain not verified". It opens the details in AppShell's third pane (pass `aria-expanded` and
  * `aria-controls` like the other pane toggles). In a narrow TopBar only its mark shows.
  * Workspace-wide conditions are a `ShellNotice`; account nudges a `SidebarNotice`.

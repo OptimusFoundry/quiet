@@ -16,7 +16,7 @@
     --q-lineage-chip-weight: var(--q-weight-medium);
     --q-lineage-chip-dot-size: var(--q-space-0-75);
     --q-lineage-chip-dot: var(--q-fg);
-    --q-lineage-chip-dot-stale: var(--q-accent);
+    --q-lineage-chip-dot-stale: var(--q-status-warning-mark);
     --q-lineage-chip-chevron-fg: var(--q-fg-muted);
 
     --q-lineage-chip-sm-height: var(--q-space-2-5);
@@ -37,7 +37,7 @@
     --q-lineage-chip-node-size: var(--q-text-label);
     --q-lineage-chip-node-fg: var(--q-fg);
     --q-lineage-chip-node-detail-fg: var(--q-fg-muted);
-    --q-lineage-chip-node-border-stale: var(--q-accent);
+    --q-lineage-chip-node-border-stale: var(--q-status-warning-mark);
   }
 }
 

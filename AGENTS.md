@@ -34,16 +34,27 @@ TypeScript (strict), formatted and linted by Biome; only SCSS goes through Style
 
 ## One look
 
-quiet has a single look (docs/plans/2026-10-12-one-look.md): soft ink, the lava accent (fills
-`--q-accent-bg`, text `--q-accent-fg`, raw `--q-accent` for marks only, 3.87:1), grounds instead of
-rules, Geist with sentence-case sans labels, dense pill controls, panes over drawers.
+quiet has a single look: the Signal brand, as the Hinzel press kit defines it (the landing site's
+`/presskit/` page). Paper ground and Ink text, square corners, Newsreader titles on a Geist body
+with Geist Mono labels, grounds instead of rules, dense controls, panes over drawers.
+docs/plans/2026-10-12-one-look.md records why there is one look; its colours and shapes are history.
 
 - `data-density` is spacing only: `comfortable` (default) or `compact`.
-- Accent steps: `--q-accent-fg` (text, links), `--q-accent-bg`/`-bg-hover` + `--q-fg-on-accent`
-  (fills), `--q-accent-subtle`/`-subtle-hover` (tints), `--q-accent-border`.
+- Ink is the primary action: `Button variant="primary"` is `--q-bg-inverse` + `--q-fg-on-inverse`.
+- The accent is Cobalt (`--q-accent`, 7:1 on Paper): links, focus, current, selected, checked.
+  Steps: `--q-accent-fg` (text), `--q-accent-bg`/`-bg-hover` + `--q-fg-on-accent` (fills),
+  `--q-accent-subtle`/`-subtle-hover` (tints), `--q-accent-border`.
+- Ember is `--q-brand`: the lantern in the logo and the helper, nothing else.
+- Square: every `--q-radius-*` step is 0. `--q-radius-round` is for a radio or a spinner.
+- Titles and metrics use `--q-font-heading` (Newsreader, weight 400); labels use `--q-font-label`
+  (Geist Mono, sentence case).
+- Flat: `--q-shadow-1`/`-2` are hairline edges; floating layers take `--q-shadow-float` (an Ink
+  hairline and one soft shadow).
 - `scripts/check-one-look.mjs` (in `npm run lint`) fails on any return of the old two-look plumbing.
-- Shared grounds: `--q-bg-subtle` (warm, Panels), `--q-bg-hover` (a hover wash on any ground),
-  `--q-bg-subtle-hover`, `--q-bg-well` (a resting track or chip). Don't hand-mix new ones.
+- Shared grounds: `--q-bg-subtle` (Stone, Panels), `--q-bg-hover` (a hover wash on any ground),
+  `--q-bg-subtle-hover`, `--q-bg-well` (a resting track or chip), and the panel tints
+  `--q-tint-stone`, `--q-tint-lilac`, `--q-tint-peach`, `--q-tint-sky`, `--q-tint-mint` (`Panel tint`;
+  they carry no meaning). Don't hand-mix new ones.
 
 ## The a11y + motion layer
 
@@ -68,7 +79,7 @@ Canonical example: `src/components/core/Button.tsx` + `Button.scss`.
   `[aria-selected="true"]`, `[data-state="open"]`) — no `is-*` classes, no JS hover state.
   Hover affordances apply to keyboard focus too: `:is(:hover, :focus-visible)`.
 - **Tokens, three tiers** (all `--q-*`):
-  1. palette — `--q-gray-*`, `--q-molten-*` … only in `src/styles/themes/_<theme>.scss`;
+  1. palette — `--q-gray-*`, `--q-cobalt-*`, `--q-orange-*` … only in `src/styles/themes/_<theme>.scss`;
   2. semantic — `--q-bg*`, `--q-fg*`, `--q-border*`, `--q-accent`, `--q-status-*`, `--q-text-*`, `--q-leading-*`,
      `--q-tracking-*`, `--q-space-*`, `--q-control-*`, `--q-radius-*`, `--q-shadow-*`,
      `--q-ease-*`, `--q-dur-*`, `--q-z-*` in `src/styles/tokens/`;
@@ -83,7 +94,7 @@ Canonical example: `src/components/core/Button.tsx` + `Button.scss`.
   `defineThemes()` and style them in `@layer q.themes` (DESIGN.md, "Product themes").
   `QuietRoot theme` scopes a subtree, `ThemeProvider` themes the app.
 - **Status colour**: components never hard-code a status grey or the accent; they read
-  `--q-status-<status>-{fg,bg,border}` through their own tier-3 tokens (DESIGN.md, "Status colour").
+  `--q-status-<status>-{fg,mark,bg,border}` through their own tier-3 tokens (DESIGN.md, "Status colour").
 - **Token names are checked, never guessed.** In TS a token is its real name, spelled whole:
   `motionToken(el, "--q-dur-expand")`, `cssVar("--q-space-stack")`, `{ "--q-accent": c }`. A
   parameter that takes a name is `TokenName` (generated from the compiled SCSS), so tsc rejects a
@@ -115,7 +126,7 @@ Canonical example: `src/components/core/Button.tsx` + `Button.scss`.
 
 `src/components/future/` holds agent and trust components: concepts from the
 Claude Design project "Protoapp Design System" (Future Components I–IV), picked for fit and rebuilt
-on quiet tokens + BEM with full keyboard/ARIA. Status colour comes from `--q-status-*` (foundry: success = ink, warning/error = the accent).
+on quiet tokens + BEM with full keyboard/ARIA. Status colour comes from `--q-status-*` (foundry: success = Cobalt on Sky, warning = Orange on Peach, error = red; square marks read `--q-status-<status>-mark`).
 
 Also quiet's own: `src/components/charts/` (hand-rolled SVG; **in charts the accent is the primary data
 colour** — series 1 accent, then ink and greys via `--q-chart-series-*`) and `src/components/chat/`

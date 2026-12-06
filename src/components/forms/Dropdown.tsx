@@ -77,7 +77,7 @@ const text = (o: DropdownItem) =>
 		: String(o.value ?? "");
 
 /**
- * Custom select with a rounded, softly shadowed listbox. Icons, descriptions, dividers, disabled items, keyboard.
+ * Custom select with an Ink-edged listbox. Icons, descriptions, dividers, disabled items, keyboard.
  * @startingPoint section="Forms" subtitle="Custom select menu" viewport="600x420"
  */
 export function Dropdown({

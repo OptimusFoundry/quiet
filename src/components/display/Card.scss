@@ -15,7 +15,7 @@
     --q-card-label-tracking: var(--q-tracking-label);
     --q-card-label-color: var(--q-fg-muted);
     --q-card-title-font-size: var(--q-text-heading-4);
-    --q-card-title-weight: var(--q-weight-semibold);
+    --q-card-title-weight: var(--q-weight-heading);
     --q-card-title-leading: var(--q-leading-ui);
     --q-card-title-color: var(--q-fg);
     --q-card-body-font-size: var(--q-text-md);
@@ -62,6 +62,7 @@
   .q-card__title {
     color: var(--q-card-title-color);
     font-size: var(--q-card-title-font-size);
+    font-family: var(--q-font-heading);
     font-weight: var(--q-card-title-weight);
     line-height: var(--q-card-title-leading);
   }

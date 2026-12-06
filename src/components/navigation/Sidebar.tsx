@@ -287,7 +287,7 @@ function SideItem({
 
 // quiet: without a SidebarProvider the Sidebar scopes its own, so useSidebar() works in its slots.
 /**
- * App side navigation. Groups with sentence-case labels; the current item is a raised white pill with an accent icon. Collapsible to a 64px rail, auto-collapse below a breakpoint (or, in a SidebarProvider, an off-canvas drawer).
+ * App side navigation. Groups with sentence-case labels; the current item is a raised Paper chip with an accent icon. Collapsible to a 64px rail, auto-collapse below a breakpoint (or, in a SidebarProvider, an off-canvas drawer).
  * @startingPoint section="Navigation" subtitle="App side navigation" viewport="900x560"
  */
 export function Sidebar(props: SidebarProps) {

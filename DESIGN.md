@@ -1,9 +1,9 @@
 # quiet — DESIGN.md
 
-quiet is its own design system with one look
-([docs/plans/2026-10-12-one-look.md](docs/plans/2026-10-12-one-look.md)): an inset three-pane shell
-with a push inspector, soft ink, the lava accent, grounds instead of rules, Geist in sentence case,
-dense pill controls, panes over drawers. How to build screens with it is in
+quiet is its own design system with one look: an inset three-pane shell
+with a push inspector, in the Signal brand (the Hinzel press kit): Paper and Ink, a Cobalt accent,
+square corners, Newsreader titles on a Geist body, grounds instead of rules, dense controls, panes
+over drawers. How to build screens with it is in
 [docs/guidelines/](docs/guidelines/README.md).
 
 It began as a port of the Optimus Foundry "Soft" design system from Claude Design. That mirror was
@@ -24,19 +24,21 @@ removed in 1.0; the git tag `reference-archive` keeps it for history.
 
 ## Status colour
 
-Status is a tier-2 role, like `--q-fg` or `--q-border`: three tokens per status, declared in
+Status is a tier-2 role, like `--q-fg` or `--q-border`: four tokens per status, declared in
 `src/styles/tokens/_color.scss` on `:root, [data-theme]`.
 
-| Token | Job | foundry / foundry-dark |
+| Token | Job | foundry |
 |---|---|---|
-| `--q-status-info-fg` / `-bg` / `-border` | neutral notices | `--q-fg-muted` / `--q-bg-subtle` / `--q-bg-subtle` |
-| `--q-status-success-fg` / `-bg` / `-border` | done, healthy | `--q-fg` / `--q-bg-subtle` / `--q-bg-subtle` |
-| `--q-status-warning-fg` / `-bg` / `-border` | needs attention | `--q-accent-fg` / a 3% accent tint / the same tint |
-| `--q-status-error-fg` / `-bg` / `-border` | failed, blocking | `--q-accent-fg` / a 3% accent tint / `--q-accent-border` |
+| `--q-status-info-fg` / `-mark` / `-bg` / `-border` | neutral notices | `--q-fg-muted` / `--q-fg-subtle` / `--q-bg-subtle` / `--q-bg-subtle` |
+| `--q-status-success-fg` / `-mark` / `-bg` / `-border` | done, healthy, allowed | Cobalt / the same / `--q-tint-sky` / the same |
+| `--q-status-warning-fg` / `-mark` / `-bg` / `-border` | needs attention, asks a person | dark orange / Orange / `--q-tint-peach` / the same |
+| `--q-status-error-fg` / `-mark` / `-bg` / `-border` | failed, blocking | red / the same / a 9% red tint / a 40% red edge |
 
-`fg` colours glyphs, icons, fills and status text (AA as text); `bg` is a status surface; `border`
-is its edge. A product theme's own status hues (in `q.themes`) win. The brand has no status hues, so the defaults are greys and the accent: info and success stay
-neutral, warning and error are hot. A product theme sets real hues here.
+`fg` colours status text and icons (AA as text); `mark` colours the square mark, a dot or a bar
+fill; `bg` is a status surface; `border` is its edge. The defaults are the brand's verdicts:
+allowed is Cobalt, asks a person is Orange, blocked or failed is red. A product theme's own status
+hues (in `q.themes`) win. `-mark` follows `-fg` for success and error, so a theme that sets `fg`
+needs to set `--q-status-warning-mark` only.
 
 Components read status through their own tier-3 tokens, which default to these:
 
@@ -83,7 +85,7 @@ component and utility rules, the same as the built-in themes:
 @layer q.themes {
   [data-theme="acme"] {
     --q-gray-0: #fff;          // …through --q-gray-900: all eight stops
-    --q-molten-500: #4f46e5;   // the accent
+    --q-accent: #4f46e5;       // the accent
     --q-shadow-rgb: 17 24 39;
     --q-status-success-fg: #15803d;
     --q-status-success-bg: #f0fdf4;
@@ -103,9 +105,9 @@ create `q.themes` first and end up below `q.tokens`, so the defaults would win.
 
 | | Tokens |
 |---|---|
-| **Must** | The palette: `--q-gray-0`, `-50`, `-100`, `-200`, `-400`, `-500`, `-800`, `-900`, `--q-molten-500`, `--q-shadow-rgb`, plus `color-scheme`. foundry's palette sits on `:root`, so any stop a theme on `<html>` leaves out is foundry's |
-| **Should** | `--q-status-{info,success,warning,error}-{fg,bg,border}`. Without them the theme gets the brand's grey-and-accent status mapping |
-| **May** | Identity (tier 2): `--q-font-sans`/`--q-font-mono`, the `--q-text-*` scale, `--q-radius-*`, `--q-shadow-1..3`, `--q-scrim`, `--q-ring-soft`, `--q-dur-*`/`--q-ease-*`, the density job tokens. Component (tier 3): `--q-button-radius`, `--q-badge-success-bg` and the like, only where the identity needs it |
+| **Must** | The palette: `--q-gray-0`, `-50`, `-100`, `-200`, `-400`, `-500`, `-800`, `-900`, `--q-accent`, `--q-shadow-rgb`, plus `color-scheme`. foundry's palette sits on `:root`, so any stop a theme on `<html>` leaves out is foundry's. That includes the brand hues `--q-cobalt-500`, `--q-orange-500`, `--q-orange-700`, `--q-red-600`, `--q-molten-500` (Ember, `--q-brand`) and the tints `--q-lilac-100`, `--q-peach-100`, `--q-sky-100`, `--q-mint-100` |
+| **Should** | `--q-status-{info,success,warning,error}-{fg,mark,bg,border}`. Without them the theme gets the brand's verdicts: Cobalt success, Orange warning, red error |
+| **May** | Identity (tier 2): `--q-font-display`/`--q-font-sans`/`--q-font-mono`, the `--q-text-*` scale, `--q-radius-*`, `--q-shadow-1..3`, `--q-scrim`, `--q-ring-soft`, `--q-dur-*`/`--q-ease-*`, the density job tokens. Component (tier 3): `--q-button-radius`, `--q-badge-success-bg` and the like, only where the identity needs it |
 
 A dark theme should also restate the shadows, scrim and soft ring, as `_foundry-dark.scss` does:
 the light defaults vanish on a dark ground.
@@ -118,6 +120,6 @@ the light defaults vanish on a dark ground.
 - **Density.** The density job tokens (`--q-space-card-pad`, `--q-space-section`…) switch on
   `data-density`. A theme that sets them wins over `data-density` on the same element, and
   `QuietRoot` puts both attributes on one element. Prefer setting density per surface.
-- **Fonts.** `fonts.css` loads Geist and Geist Mono from Google Fonts. A theme that sets
+- **Fonts.** `fonts.css` loads Newsreader, Geist and Geist Mono from Google Fonts. A theme that sets
   `--q-font-*` loads its own font files and can skip `fonts.css`.
 - **Contrast.** Check every theme for contrast: APCA for body text, with WCAG AA as the floor.

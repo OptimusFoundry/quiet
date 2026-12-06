@@ -19,7 +19,7 @@ export interface TabsProps {
 	value?: string;
 	defaultValue?: string;
 	onChange?: (value: string) => void;
-	/** enclosed (default) = segmented surface · line = underline · pill = accent-filled selected tab */
+	/** enclosed (default) = segmented surface · line = underline · pill = Ink-filled selected tab */
 	variant?: "line" | "enclosed" | "pill";
 	size?: "sm" | "md" | "lg";
 	fullWidth?: boolean;
@@ -113,7 +113,7 @@ export function TabPanel({ id, tabId, hidden, children, className, style }: TabP
 
 /**
  * Sentence-case tabs. Enclosed (default: a segmented control, the selected tab a raised chip on a
- * --q-bg-subtle track), line (underline) or pill (accent-filled selected tab).
+ * --q-bg-subtle track), line (underline) or pill (Ink-filled selected tab).
  * @startingPoint section="Navigation" subtitle="Segmented, line, pill" viewport="700x220"
  */
 export function Tabs({
