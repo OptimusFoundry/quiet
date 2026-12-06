@@ -5,7 +5,7 @@
 @layer q.tokens {
   :root,
   [data-theme] {
-    --q-hold-button-heat: var(--q-accent);
+    --q-hold-button-heat: var(--q-status-warning-mark);
     --q-hold-button-heat-height: var(--q-space-0-25);
     --q-hold-button-hint-fg: var(--q-fg-on-inverse-muted);
     --q-hold-button-hint-fg-plain: var(--q-fg-muted);

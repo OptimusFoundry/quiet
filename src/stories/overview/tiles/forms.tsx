@@ -35,7 +35,7 @@ export const tiles: Tile[] = [
 	},
 	{
 		name: "Select",
-		blurb: "The native select in a pill field, for short fixed lists.",
+		blurb: "The native select in a dense field, for short fixed lists.",
 		render: () => (
 			<div className="q-sb-tile-stack">
 				<Select
@@ -63,7 +63,7 @@ export const tiles: Tile[] = [
 	},
 	{
 		name: "Switch",
-		blurb: "A pill toggle for settings that apply at once.",
+		blurb: "A square toggle for settings that apply at once.",
 		render: () => (
 			<div className="q-sb-tile-stack">
 				<Switch size="sm" label="Email approvals" defaultChecked />
@@ -115,7 +115,7 @@ export const tiles: Tile[] = [
 	},
 	{
 		name: "MultiSelect",
-		blurb: "Pick several values; they show as removable pills.",
+		blurb: "Pick several values; they show as removable chips.",
 		render: () => (
 			<div className="q-sb-tile-stack">
 				<MultiSelect

@@ -26,7 +26,8 @@
 		line-height: var(--q-leading-display);
 		letter-spacing: var(--q-tracking-display);
 		color: var(--q-fg);
-		font-weight: 600;
+		font-family: var(--q-font-heading);
+		font-weight: var(--q-weight-heading);
 	}
 
 	&__intro {
@@ -90,7 +91,8 @@
 		line-height: var(--q-text-h2-leading);
 		letter-spacing: var(--q-tracking-h2);
 		color: var(--q-fg);
-		font-weight: 600;
+		font-family: var(--q-font-heading);
+		font-weight: var(--q-weight-heading);
 	}
 
 	&__group-blurb {

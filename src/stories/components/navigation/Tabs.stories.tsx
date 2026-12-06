@@ -34,7 +34,7 @@ export const Variants: Story = {
 		docs: {
 			description: {
 				story:
-					"Enclosed (the default) is a segmented control. Line underlines the selected tab; pill fills it with the accent.",
+					"Enclosed (the default) is a segmented control. Line underlines the selected tab; pill fills it with Ink.",
 			},
 		},
 	},

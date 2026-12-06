@@ -56,7 +56,7 @@ export const Spacing: Story = {
 export const Attached: Story = {
 	parameters: {
 		docs: {
-			description: { story: "`attached` joins secondaries into one segmented pill." },
+			description: { story: "`attached` joins secondaries into one segmented control." },
 		},
 	},
 	render: () => (

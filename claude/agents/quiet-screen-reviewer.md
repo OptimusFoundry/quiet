@@ -31,12 +31,13 @@ the guideline file it breaks.
      components it doesn't import; each is a finding (`foundations.md`).
    - **Layout:** the screen's job is clear from the page; the layout is one from `layouts.md`; the
      lead block is the widest and comes first; splits are the allowed ones in `grid.md`.
-   - **Sections:** grounds, not rules (`sections.md`): titled `Panel`s on the warm ground with no
+   - **Sections:** grounds, not rules (`sections.md`): titled `Panel`s on the Stone ground or a tint with no
      edge, no rules between sections, no card-in-card, no ground under a table, empty sections
      collapsed, one lead.
-   - **Look:** soft ink (no black text), sentence case with no mono caps or italics, dense pill
-     controls at one size, ghost toolbar actions, segmented filter tabs, `AppIcon`s rather than
-     glyphs, overlays on shadow.
+   - **Look:** Ink text on Paper (no raw greys), an Ink primary button, Cobalt only for links,
+     focus, current and selected, square corners, Newsreader titles and Geist Mono labels in
+     sentence case with no mono caps or italics, dense controls at one size, ghost toolbar
+     actions, segmented filter tabs, `AppIcon`s rather than glyphs, overlays with an Ink hairline.
    - **Links:** anything that navigates reads as a link at rest; records named on the page are
      `EntityLink`s; no table row is clickable without a link in its name cell.
    - **Components:** each chosen by `components.md`; nothing hand-rolled that quiet has; states

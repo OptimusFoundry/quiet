@@ -9,7 +9,7 @@
     --q-data-grid-gap: var(--q-space-2);
     --q-data-grid-toolbar-gap: var(--q-space-2);
     --q-data-grid-title-font-size: var(--q-text-heading-4);
-    --q-data-grid-title-weight: var(--q-weight-semibold);
+    --q-data-grid-title-weight: var(--q-weight-heading);
     --q-data-grid-title-color: var(--q-fg);
     --q-data-grid-search-height: var(--q-field-md);
     --q-data-grid-search-min-width: 220px;
@@ -51,6 +51,7 @@
     margin-right: auto;
     color: var(--q-data-grid-title-color);
     font-size: var(--q-data-grid-title-font-size);
+    font-family: var(--q-font-heading);
     font-weight: var(--q-data-grid-title-weight);
   }
 

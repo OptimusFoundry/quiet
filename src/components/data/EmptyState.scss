@@ -31,7 +31,7 @@
     --q-empty-state-eyebrow-font-size: var(--q-text-label);
     --q-empty-state-eyebrow-tracking: var(--q-tracking-label);
     --q-empty-state-eyebrow-color: var(--q-fg-muted);
-    --q-empty-state-title-weight: var(--q-weight-semibold);
+    --q-empty-state-title-weight: var(--q-weight-heading);
     --q-empty-state-title-leading: var(--q-leading-ui);
     --q-empty-state-title-color: var(--q-fg);
     --q-empty-state-dot-color: var(--q-accent);
@@ -118,6 +118,7 @@
     margin: 0;
     color: var(--q-empty-state-title-color);
     font-size: var(--_title-size);
+    font-family: var(--q-font-heading);
     font-weight: var(--q-empty-state-title-weight);
     line-height: var(--q-empty-state-title-leading);
     text-wrap: balance;

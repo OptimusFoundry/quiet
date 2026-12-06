@@ -5,10 +5,11 @@ description: Use when building, changing or reviewing UI in an app that uses the
 
 # Building with quiet
 
-quiet has one look: **an inset three-pane shell with a push inspector**: the Sidebar on a grey
-canvas, the screen an inset white panel with a TopBar, and a third pane that pushes the screen
-aside. Soft ink, the lava accent as punctuation, grounds instead of rules, Geist in sentence case,
-dense pill controls, panes over drawers.
+quiet has one look: **an inset three-pane shell with a push inspector**: the Sidebar on a Stone
+canvas, the screen an inset Paper panel with a TopBar, and a third pane that pushes the screen
+aside. It is the Signal brand: Ink text and primary buttons, a Cobalt accent as punctuation, square
+corners, Newsreader titles on a Geist body, grounds instead of rules, dense controls, panes over
+drawers.
 
 ## Start here
 
@@ -40,7 +41,7 @@ dense pill controls, panes over drawers.
 
 ```tsx
 import "@optimusfoundry/quiet/style.css";
-import "@optimusfoundry/quiet/fonts.css"; // Geist; skip if your theme loads its own fonts
+import "@optimusfoundry/quiet/fonts.css"; // Newsreader, Geist, Geist Mono; skip if your theme loads its own fonts
 import { QuietRoot, ThemeProvider, Toaster } from "@optimusfoundry/quiet";
 
 <ThemeProvider defaultValue="foundry" linkComponent={RouterLink}>
@@ -125,7 +126,7 @@ Decide on paper before writing JSX.
    status, lead block, supporting blocks, destructive last (`sections.md`). One block leads.
 4. Place: panes and spans from `grid.md`'s allowed splits; the lead gets the widest.
 5. Contain: grounds, not rules. `PageHeader` on top (title, status, meta, actions; `back` on a
-   detail page), titled `Panel`s for sections (warm ground, no edge), a `DescriptionList` for
+   detail page), titled `Panel`s for sections (Stone ground or a tint, no edge), a `DescriptionList` for
    properties, empty sections collapsed (`Panel empty`). No rules between sections, no
    card-in-card, no frame or ground under a table.
 6. Components: choose each with `components.md`. Every record named on the page is an `EntityLink`
@@ -142,10 +143,10 @@ Decide on paper before writing JSX.
 - Raw colours, px or durations. Status colour only from `--q-status-*` and component props.
 - Guessed or invented `--q-*` names. Look them up in `dist/tokens.json`; `TokenName` + `cssVar()` in TS;
   the `quiet/known-tokens` Stylelint rule (README). Your own custom properties are `--app-*`.
-- Black or near-black text, mono caps labels, italics for emphasis, title case.
-- The accent by hand. Components put it on links, the one primary action, the current nav icon,
-  selected and checked states and focus; never a section background or body text, and never
-  `--q-accent` for text (it's 3.87:1; components use `--q-accent-fg`).
+- Raw grey text, mono caps labels, italics for emphasis, title case, a raw `border-radius`.
+- The accent by hand. Components put Cobalt on links, the current nav icon, selected and checked
+  states and focus; the one primary action is Ink. Never a section background or body text.
+  Ember (`--q-brand`) is for the lantern only. A panel tint never stands for a status.
 - Text that navigates but doesn't look like a link, or a clickable table row with no link in it.
 - Banned words (`content.md`), exclamation marks or emoji.
 

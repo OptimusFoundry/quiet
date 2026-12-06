@@ -38,14 +38,15 @@ wrong, and the likely cause (token, scss rule or story markup).
      sections that all have equal weight, nothing boxed for decoration.
    - **Slop:** elements without a job, filler copy, decorative alerts or badges, a component used because it
      exists, everything centred, crowded rows.
-   - **Frame** (pattern screens): the Sidebar on the canvas with the raised current pill, the inset
+   - **Frame** (pattern screens): the Sidebar on the canvas with the raised current item, the inset
      panel, the TopBar pinned with its rule only once scrolled, secondary content in the third pane;
      at 390 a flush panel, the drawer and a full-screen pane.
-   - **The one look:** soft ink (no black text), grounds instead of rules (lines only between table
-     rows), no border on overlays, sentence case with no mono caps or italics, dense pill
-     controls, `AppIcon`s rather than glyphs.
-   - **Accent:** punctuation (primary, links, current, selected, focus, attention), lava not rust;
-     only charts use it as a series.
+   - **The one look:** Ink text on Paper, square corners, Newsreader titles and Geist Mono labels
+     in sentence case with no mono caps or italics, grounds instead of rules (lines only in
+     tables), an Ink hairline on overlays, dense controls, `AppIcon`s rather than glyphs.
+   - **Colour:** the primary action is Ink; Cobalt is punctuation (links, current, selected,
+     focus) and only charts use it as a series; Orange only where something asks a person or
+     warns; Ember only on the lantern.
    - **foundry-dark:** as legible as light.
    - **390px:** a deliberate mobile layout, not a squeezed desktop one.
 5. **Report** per story: audit findings (counted, grouped), then judgement findings, blocking first. If

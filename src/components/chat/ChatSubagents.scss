@@ -36,9 +36,9 @@
     --q-chat-subagents-dot-header: var(--q-fg);
     --q-chat-subagents-dot-waiting: var(--q-border-strong);
     --q-chat-subagents-dot-running: var(--q-accent);
-    --q-chat-subagents-dot-completed: var(--q-status-success-fg);
-    --q-chat-subagents-dot-failed: var(--q-status-error-fg);
-    --q-chat-subagents-dot-interrupted: var(--q-status-warning-fg);
+    --q-chat-subagents-dot-completed: var(--q-status-success-mark);
+    --q-chat-subagents-dot-failed: var(--q-status-error-mark);
+    --q-chat-subagents-dot-interrupted: var(--q-status-warning-mark);
   }
 }
 

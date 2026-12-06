@@ -6,8 +6,8 @@ quiet stylesheet, production only the ones the app imports. The `visual-reviewer
 the `quiet:quiet-screen-reviewer` agent (apps) use this list. Every item should be a yes.
 
 ## Frame
-- [ ] The screen sits in `AppShell`: the Sidebar on the grey canvas, the screen an inset white panel, nothing built by the page around it.
-- [ ] The Sidebar header is `WorkspaceSwitcher` then Search ⌘K; its footer is `AccountMenu`; nav items carry an `AppIcon`; the current item is the raised white pill.
+- [ ] The screen sits in `AppShell`: the Sidebar on the Stone canvas, the screen an inset Paper panel, nothing built by the page around it.
+- [ ] The Sidebar header is `WorkspaceSwitcher` then Search ⌘K; its footer is `AccountMenu`; nav items carry an `AppIcon`; the current item is the raised Paper chip with a hairline edge.
 - [ ] The TopBar is quiet's `TopBar` (not a copy on its tokens): Sidebar toggle, breadcrumb ending at this page, ghost `sm` actions. It is 44 high, opaque, padded, and its rule shows only after scrolling.
 - [ ] Secondary content (notifications, an inspector, the assistant) opens in the third pane, pushing the screen; one pane at a time; Escape closes it and focus returns to its opener.
 - [ ] At 390: the panel is flush, the Sidebar opens as a drawer from the TopBar toggle, the pane opens as a full-screen sheet with the same title and close button, and nothing scrolls sideways.
@@ -27,25 +27,25 @@ the `quiet:quiet-screen-reviewer` agent (apps) use this list. Every item should 
 
 ## Colour
 - [ ] There are no raw colours. Everything is a tier-2 `--q-*` token (no `--q-<component>-*` token in app CSS).
-- [ ] Text is soft ink (`--q-fg`, `--q-fg-body`, `--q-fg-muted`): no black or near-black.
-- [ ] The accent is present where it should be (the primary action, the current nav icon, links, selected and checked states, focus) and nowhere else: never a section, panel or page background, never body text, no second accent. At most one primary button per view.
-- [ ] Accent text is `--q-accent-fg` (via components), never `--q-accent`; the accent reads as lava, not rust.
+- [ ] Text is Ink and its steps (`--q-fg`, `--q-fg-body`, `--q-fg-muted`): no raw grey or palette step.
+- [ ] The accent (Cobalt) is present where it should be (the current nav icon, links, selected and checked states, focus) and nowhere else: never a primary button, a section, panel or page background, or body text. The primary button is Ink, at most one per view.
+- [ ] Ember (`--q-brand`) appears only on the lantern. Orange appears only where something asks a person or warns.
 - [ ] Every status reads without its dot: it has a word and a tinted `Badge` variant; statuses that mean different things look different.
-- [ ] There's no green or red unless the product theme sets status hues.
+- [ ] Status hues come from `--q-status-*` through component props: Cobalt allowed, Orange asks a person, red blocked. A panel tint (`Panel tint`) never stands for a status.
 - [ ] Text people must read is `--q-fg-muted` or darker; `--q-fg-subtle` is decoration only.
 - [ ] It looks right in dark mode, with no light-only values.
 
 ## Type, controls and spacing
-- [ ] The only sizes are 11 / 12 / 14 / 17 / 20 / 24, each through a component prop, with no `font-size` in screen code.
-- [ ] Sentence case everywhere; no mono caps and no italics. Mono only for code, IDs and keys; numbers compared in columns are tabular and right-aligned.
-- [ ] Controls are dense pills at one size (`size="sm"`, 32; fields 36). Toolbar and in-panel actions are ghost buttons.
+- [ ] The only sizes are 11 / 12 / 14 / 16 / 18 / 22 / 28, each through a component prop, with no `font-size` in screen code.
+- [ ] Titles and metrics are Newsreader, labels Geist Mono, both through components. Sentence case everywhere; no mono caps and no italics; numbers compared in columns are tabular and right-aligned.
+- [ ] Controls are dense and square at one size (`size="sm"`, 32; fields 36). Toolbar and in-panel actions are ghost buttons.
 - [ ] Filters and view switches are segmented `Tabs variant="enclosed"`.
 - [ ] Every gap is a job token: inline 8, stack 16, field 24, card-pad 24, block 32, section 48 (comfortable). No 12 / 20 / 28 between blocks and no margins on quiet components.
 - [ ] Gaps step up with structure (inline < stack < field < block < section), so the page doesn't read as one even list.
 
 ## Surfaces and motion
-- [ ] Shadows only on the frame (panel, pane, current nav pill) and on floating layers (menus, popovers, dialogs, toasts); floating layers have no border.
-- [ ] Radii follow the surface (fields 14, Panels and tables 20, dialogs 28, controls pill), with no square containers.
+- [ ] Nothing has a blurred shadow at rest: the frame (panel, pane, current nav item) has a hairline edge. Floating layers (menus, popovers, dialogs, toasts) have an Ink hairline and one soft shadow.
+- [ ] Corners are square, through the `--q-radius-*` step that names the surface, with no raw radius. Only a radio or a spinner is round.
 - [ ] One moving thing per surface: no bounce, no ambient loops, no scroll-triggered motion.
 
 ## Links and icons

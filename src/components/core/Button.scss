@@ -7,8 +7,8 @@
   [data-theme] {
     --q-button-gap: var(--q-space-1);
     --q-button-radius: var(--q-radius-pill);
-    --q-button-weight: var(--q-weight-semibold);
-    --q-button-tracking: var(--q-tracking-tight);
+    --q-button-weight: var(--q-weight-medium);
+    --q-button-tracking: var(--q-tracking-none);
     --q-button-disabled-opacity: 0.4;
     --q-button-arrow-nudge: var(--q-space-0-5);
     --q-button-icon-size: 1.1em; // the arrow icon, against the label
@@ -23,10 +23,10 @@
     --q-button-lg-px: var(--q-space-4);
     --q-button-lg-font-size: var(--q-text-lg);
 
-    --q-button-primary-bg: var(--q-accent-bg);
-    --q-button-primary-bg-hover: var(--q-accent-bg-hover);
-    --q-button-primary-fg: var(--q-fg-on-accent);
-    --q-button-primary-border: var(--q-accent-bg);
+    --q-button-primary-bg: var(--q-bg-inverse);
+    --q-button-primary-bg-hover: var(--q-bg-inverse-hover);
+    --q-button-primary-fg: var(--q-fg-on-inverse);
+    --q-button-primary-border: var(--q-bg-inverse);
     --q-button-secondary-fg: var(--q-fg);
     --q-button-secondary-border: var(--q-border-strong);
     --q-button-secondary-bg-hover: var(--q-bg-subtle);
@@ -39,7 +39,7 @@
     --q-button-ghost-bg-hover: var(--q-bg-hover);
     --q-button-destructive-fg: var(--q-fg);
     --q-button-destructive-border: var(--q-border-strong);
-    --q-button-destructive-hover: var(--q-accent-fg);
+    --q-button-destructive-hover: var(--q-status-error-fg);
   }
 
 }

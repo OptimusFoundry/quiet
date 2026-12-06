@@ -61,7 +61,7 @@ function PageBtn({
 }
 
 /**
- * Page navigation: round page pills with tabular numbers; the current page takes the accent tint.
+ * Page navigation: square page buttons with tabular numbers; the current page takes the accent tint.
  * @startingPoint section="Navigation" subtitle="Page controls" viewport="700x180"
  */
 export function Pagination({

@@ -25,7 +25,7 @@ const TAGS: Record<string, "h1" | "h2" | "h3" | "h4"> = {
 };
 
 /**
- * Headline in Geist at the display and heading steps, with an optional accent full stop (off in
+ * Headline in Newsreader at the display and heading steps, with an optional accent full stop (off in
  * the default themes, `--q-period-display`).
  * @startingPoint section="Typography" subtitle="Display and heading steps" viewport="700x320"
  */

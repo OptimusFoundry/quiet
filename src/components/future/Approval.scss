@@ -11,7 +11,7 @@
     --q-approval-bg: var(--q-bg-subtle);
     --q-approval-radius: var(--q-radius-lg);
     --q-approval-title-size: var(--q-text-lg);
-    --q-approval-title-weight: var(--q-weight-semibold);
+    --q-approval-title-weight: var(--q-weight-heading);
     --q-approval-title-tracking: var(--q-tracking-h4);
     --q-approval-title-fg: var(--q-fg);
     --q-approval-description-size: var(--q-text-sm);
@@ -48,6 +48,7 @@
   .q-approval__title {
     margin: 0;
     font-size: var(--q-approval-title-size);
+    font-family: var(--q-font-heading);
     font-weight: var(--q-approval-title-weight);
     letter-spacing: var(--q-approval-title-tracking);
     line-height: var(--q-leading-snug);

@@ -8,7 +8,7 @@
   [data-theme] {
     --q-scope-grant-gap: var(--q-space-2);
     --q-scope-grant-title-size: var(--q-text-md);
-    --q-scope-grant-title-weight: var(--q-weight-semibold);
+    --q-scope-grant-title-weight: var(--q-weight-heading);
     --q-scope-grant-caption-font: var(--q-font-label);
     --q-scope-grant-caption-size: var(--q-text-label);
     --q-scope-grant-caption-fg: var(--q-fg-muted);
@@ -58,6 +58,7 @@
   .q-scope-grant__title {
     margin: 0;
     font-size: var(--q-scope-grant-title-size);
+    font-family: var(--q-font-heading);
     font-weight: var(--q-scope-grant-title-weight);
     line-height: var(--q-leading-snug);
     color: var(--q-fg);

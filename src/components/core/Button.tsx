@@ -41,9 +41,9 @@ export interface ButtonProps extends ButtonHostAttributes {
 const SPIN = { sm: 12, md: 14, lg: 16 };
 
 /**
- * Dense pill button. Accent-filled primary (one per view), hairline secondary/outline, padded ghost
- * with a soft grey hover, ink→accent destructive.
- * @startingPoint section="Actions" subtitle="Pill buttons — variants, sizes, states" viewport="700x200"
+ * Dense square button. Ink-filled primary (one per view), hairline secondary/outline, padded ghost
+ * with a soft grey hover, ink→red destructive.
+ * @startingPoint section="Actions" subtitle="Buttons — variants, sizes, states" viewport="700x200"
  */
 export function Button({
 	variant = "primary",

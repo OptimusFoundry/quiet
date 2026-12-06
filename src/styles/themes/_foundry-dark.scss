@@ -1,37 +1,35 @@
-// Theme: foundry-dark — the brand's dark mode, as on optimusfoundry.com ([data-theme="dark"]):
-// near-black paper, a lifted molten, light ink. Ladder → site name: 0 paper, 50 paper-2,
-// 100 rule-soft, 400 muted-2, 500 muted, 800 ink-2, 900 ink. 200 (hover edges) has no site
-// equivalent and sits between rule-soft and rule.
+// Theme: foundry-dark — Signal on Ink. The landing site is light only, so this is derived from
+// the same palette: Ink ground (the site's code panel), Paper text, a lifted Cobalt (the code
+// panel's key colour), the same Orange and Ember.
 [data-theme="foundry-dark"] {
-  --q-gray-0: #0e0f11;
-  --q-gray-25: #16171a; // dark keeps paper-2 for panels: lighter would mean less contrast
-  --q-gray-50: #16171a;
-  --q-gray-100: #26272b;
-  --q-gray-200: #3a3b40;
-  --q-gray-400: #75757b;
-  --q-gray-500: #9a9aa0;
-  --q-gray-800: #c8c8cd;
-  --q-gray-900: #f4f4f5;
-  --q-molten-500: #ff7a3d;
+  --q-gray-0: #0b0b10;
+  --q-gray-25: #121218;
+  --q-gray-50: #17171e;
+  --q-gray-100: #26262e;
+  --q-gray-200: #3b3a42;
+  --q-gray-400: #6f6d78;
+  --q-gray-500: #a09ea9;
+  --q-gray-600: #c9c7d0;
+  --q-gray-700: #dcdae2;
+  --q-gray-800: #e9e7f0;
+  --q-gray-900: #faf8f3;
+  --q-molten-500: #e0531a;
+  --q-cobalt-500: #9fb1ff;
+  --q-orange-500: #ff6a1f;
+  --q-orange-700: #ff9a66;
+  --q-red-600: #ff8a80;
+  --q-lilac-100: #1c1930;
+  --q-peach-100: #2a1a12;
+  --q-sky-100: #141b33;
+  --q-mint-100: #10231a;
   --q-shadow-rgb: 0 0 0;
 
-  // On the dark ground the accent itself is ≈7.4:1, so text and fills use it and lighten on hover.
-  --q-accent-fg: var(--q-accent);
-  --q-accent-bg: var(--q-accent);
   --q-accent-bg-hover: color-mix(in oklab, var(--q-accent) 85%, white);
 
-  // Dark surfaces need heavier shadows and a hairline to separate floating panels.
-  --q-scrim: rgb(0 0 0 / 50%);
-  --q-shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
-  --q-shadow-2: 0 0 0 1px var(--q-border), 0 12px 32px rgb(0 0 0 / 45%);
-  --q-shadow-3: 0 0 0 1px var(--q-border), 0 24px 64px rgb(0 0 0 / 60%);
-  --q-shadow-float: 0 0 0 1px rgb(255 255 255 / 4%), 0 16px 40px rgb(0 0 0 / 55%);
-  --q-ring-soft: 0 0 0 4px color-mix(in srgb, var(--q-fg) 12%, transparent);
+  --q-scrim: rgb(0 0 0 / 60%);
 
-  // The canvas sits darker than the page ground, so the panel reads as the lifted one; shadows
-  // don't show on dark, the panel's hairline does the work.
+  // The canvas sits darker than the page ground, so the panel reads as the lifted one.
   --q-bg-canvas: color-mix(in srgb, black 45%, var(--q-bg));
-  --q-app-shell-panel-shadow: none;
 
   color-scheme: dark;
 }

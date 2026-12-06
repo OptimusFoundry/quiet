@@ -110,7 +110,7 @@ function NavBtn({
 }
 
 /**
- * Date field with a rounded month calendar. Today = an accent dot, selected = an accent fill.
+ * Date field with a month calendar. Today = an accent dot, selected = an accent fill.
  * @startingPoint section="Forms" subtitle="Calendar date picker" viewport="600x500"
  */
 export function DatePicker({

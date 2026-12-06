@@ -31,7 +31,7 @@ Story: `patterns-app-shell--default`; the wiring is `src/stories/patterns/AppFra
 
 ```
 canvas (grey) ───────────────────────────────────────────────────────────────────────
-│ ◉ Sjocamp ⌄    │ ┌ panel (white, inset 8, radius 14) ───────────┐ ┌ pane 360 ───┐ │
+│ ◉ Sjocamp ⌄    │ ┌ panel (Paper, inset 8, square) ──────────────┐ ┌ pane 360 ───┐ │
 │ ⌕ Search    ⌘K │ │ ☰  Workspace › Overview          [⋯] [🔔]    │ │ Notifications ✕│
 │                │ │ ──────────── TopBar 44 (rule once scrolled) ─│ │              │ │
 │ Workspace      │ │  PageHeader  title · status · meta  [actions]│ │  list …      │ │
@@ -45,11 +45,11 @@ canvas (grey) ──────────────────────
 | Part | Use | Rule |
 |---|---|---|
 | Root | `ThemeProvider` (`linkComponent`) › `QuietRoot` › `AppShell` | one `AppShell` for every signed-in route, around the router's outlet; it brings its own `SidebarProvider` (`breakpoint` 720) and owns the one `<main>` and the skip link |
-| Canvas | AppShell's ground (`--q-bg-canvas`, a breath darker than white) | the Sidebar sits on it with no ground or edge of its own |
-| Sidebar | `Sidebar compact` with `header` and `footer` as functions of `collapsed` | 240, collapses to the 64 icon rail from the TopBar toggle. Nav items carry an `AppIcon`; the current item is a raised white pill with an accent icon. Groups are labelled in sentence case. Counts that need action go in the item's `badge` |
+| Canvas | AppShell's ground (`--q-bg-canvas`, a breath darker than Paper) | the Sidebar sits on it with no ground or edge of its own |
+| Sidebar | `Sidebar compact` with `header` and `footer` as functions of `collapsed` | 240, collapses to the 64 icon rail from the TopBar toggle. Nav items carry an `AppIcon`; the current item is a raised Paper chip with an accent icon. Groups are labelled in sentence case. Counts that need action go in the item's `badge` |
 | Sidebar header | `WorkspaceSwitcher` (mark, name, plan; menu to switch or manage), then a full-width **Search ⌘K** button | Search comes right after the switcher: the drawer focuses it on open. In the rail both become icons |
 | Sidebar footer | `AccountMenu` (avatar, name, email; profile, shortcuts, sign out) | the only place the account lives |
-| Panel | AppShell `children`: the inset white panel, radius 14, a soft shadow, scrolls on its own | the screen. No second ground: Panels inside it take the warm grey |
+| Panel | AppShell `children`: the inset Paper panel, square, a hairline edge, scrolls on its own | the screen. No second ground: Panels inside it take Stone or a tint |
 | TopBar | quiet's `TopBar` in AppShell `topBar`: the Sidebar toggle, `crumbs` (the last is the current page), global `actions` | 44 high, pinned to the panel's top; its rule shows only once the panel scrolls. Actions are `size="sm"` ghost buttons (icon-only ones named): pane toggles with `aria-expanded` and `aria-controls="app-aside"`, then at most one screen-wide action. Render the component, never copy its tokens onto your own header |
 | Third pane | AppShell `aside`, `asideTitle`, `asideOpen`, `onAsideClose` for one pane; `panes` for more | 360 wide (`width="wide"`, for a document or a preview: 2/3 of the room beside the Sidebar, giving width back to a pane beside it down to 600), **pushes** the panel narrower (never overlays it); notifications, an inspector, the assistant's changes; a title (or its own `head`) and a close button; Escape closes the newest pane and focus returns to its opener. Two panes sit side by side while the screen keeps 400 (`mainMinWidth`); below that, opening one closes the older. A wide pane may hold the Sidebar at its rail (`railSidebar`). A pane the screen opens on its own (on page load) sets `focusOnOpen={false}`, so focus stays on the page |
 | Search | one `CommandPalette` with `hotkey` ⌘K | it mirrors every nav destination and page action; it's the only search UI |
@@ -60,7 +60,7 @@ canvas (grey) ──────────────────────
 - **Where you are** is the TopBar's breadcrumb. The `PageHeader` below it names the page; add
   `back` on a detail page reached from a list (on a phone the TopBar keeps only the current crumb,
   so `back` is the way up) and `eyebrow` for the record's kind. Never a second breadcrumb bar.
-- **Collapses:** under 720 the panel goes flush (no inset, radius or shadow), the Sidebar becomes a
+- **Collapses:** under 720 the panel goes flush (no inset or edge), the Sidebar becomes a
   drawer opened by the TopBar toggle, page-x becomes 16, and the third pane opens as a full-screen
   sheet with the same title and close button (modal: the background is inert), one at a time.
 - **Never:** a header, nav or notification drawer built by the page; a `Drawer` around a copy of the
@@ -250,7 +250,7 @@ StepIndicator ──●──○──○
 ## Sign-in
 
 ```
-┌──────── canvas (--q-bg-canvas) ────────┬┌──── inset panel (white) ─────┐
+┌──────── canvas (--q-bg-canvas) ────────┬┌──── inset panel (Paper) ─────┐
 │ ◼ Product                               ││                               │
 │                                         ││   Welcome back                 │
 │   ┌ glimpse of the product ┐            ││   Sign in to Product           │
@@ -262,7 +262,7 @@ StepIndicator ──●──○──○
 └─────────────────────────────────────────┘└───────────────────────────────┘
 ```
 - **Choose for** sign-in, sign-up, magic-link sent, password reset. No app shell, but the same frame: the canvas and an inset panel, so the first screen looks like every screen after it.
-- **Dimensions:** two equal halves. The left is `--q-bg-canvas` with the product's lockup at the top, a decorative glimpse of the product (`aria-hidden`), and the pitch at the foot. The right is an inset white panel (`--q-space-1` inset, `--q-radius-md`, `--q-shadow-1`) holding the form, capped at `--q-w-detail-panel` (400), centred, fields `--q-space-field` apart.
+- **Dimensions:** two equal halves. The left is `--q-bg-canvas` with the product's lockup at the top, a decorative glimpse of the product (`aria-hidden`), and the pitch at the foot. The right is an inset Paper panel (`--q-space-1` inset, `--q-radius-md`, `--q-shadow-1`) holding the form, capped at `--q-w-detail-panel` (400), centred, fields `--q-space-field` apart.
 - **Collapses:** < 768 the left shrinks to the lockup row; the panel goes flush and the form starts at the top.
 - **Rules:**
   - Never a form stretched across half the screen, or an empty brand panel: the left half carries the product (its name, a glimpse, the pitch).

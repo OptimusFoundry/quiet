@@ -23,7 +23,7 @@
     --q-chat-message-time-fg: var(--q-fg-muted);
     --q-chat-message-time-font: var(--q-font-label);
     --q-chat-message-time-size: var(--q-text-label);
-    --q-chat-message-mark-fg: var(--q-accent);
+    --q-chat-message-mark-fg: var(--q-brand);
     --q-chat-message-mark-bg: var(--q-bg-subtle);
     --q-chat-message-mark-radius: var(--q-radius-xs);
     --q-chat-message-mark-md: var(--q-space-3);
@@ -32,7 +32,7 @@
     --q-chat-message-caret: var(--q-accent);
     --q-chat-message-caret-width: var(--q-space-0-75);
     --q-chat-message-error-fg: var(--q-fg-body);
-    --q-chat-message-error-dot: var(--q-accent);
+    --q-chat-message-error-dot: var(--q-status-error-mark);
     --q-chat-message-system-fg: var(--q-fg-muted);
     --q-chat-message-system-font: var(--q-font-label);
     --q-chat-message-system-size: var(--q-text-label);

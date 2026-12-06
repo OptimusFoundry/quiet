@@ -37,15 +37,15 @@
     --q-badge-success-bg: var(--q-status-success-bg);
     --q-badge-success-fg: var(--q-fg);
     --q-badge-success-border: var(--q-status-success-border);
-    --q-badge-success-dot: var(--q-status-success-fg);
+    --q-badge-success-dot: var(--q-status-success-mark);
     --q-badge-warning-bg: var(--q-status-warning-bg);
     --q-badge-warning-fg: var(--q-fg);
     --q-badge-warning-border: var(--q-status-warning-border);
-    --q-badge-warning-dot: var(--q-status-warning-fg);
+    --q-badge-warning-dot: var(--q-status-warning-mark);
     --q-badge-error-bg: var(--q-status-error-bg);
     --q-badge-error-fg: var(--q-fg);
     --q-badge-error-border: var(--q-status-error-border);
-    --q-badge-error-dot: var(--q-status-error-fg);
+    --q-badge-error-dot: var(--q-status-error-mark);
 
     --q-badge-dot-solid-ink: var(--q-fg);
     --q-badge-dot-on-accent: var(--q-bg);

@@ -103,7 +103,7 @@
     height: var(--_size);
     margin-top: var(--q-radio-control-offset);
     border: var(--q-hairline) solid var(--q-radio-control-border);
-    border-radius: var(--q-radius-pill);
+    border-radius: var(--q-radius-round);
     transition: border-color var(--q-dur-hover) var(--q-ease-soft);
 
     &[aria-checked="true"] {
@@ -118,7 +118,7 @@
   .q-radio__dot {
     width: calc(var(--_size) / 2);
     height: calc(var(--_size) / 2);
-    border-radius: var(--q-radius-pill);
+    border-radius: var(--q-radius-round);
     background: var(--q-radio-dot-bg);
     opacity: 0;
     transform: scale(var(--q-radio-dot-scale-off));

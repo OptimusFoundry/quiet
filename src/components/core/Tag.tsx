@@ -32,8 +32,8 @@ export interface TagProps extends Omit<React.HTMLAttributes<HTMLElement>, "child
 const STATUSES: unknown[] = ["info", "success", "warning", "error"];
 
 /**
- * Small sans pill for stacks, categories and filters. Removable and selectable (selected = accent tint).
- * @startingPoint section="Primitives" subtitle="Pills — removable, selectable" viewport="700x180"
+ * Small sans chip for stacks, categories and filters. Removable and selectable (selected = accent tint).
+ * @startingPoint section="Primitives" subtitle="Chips — removable, selectable" viewport="700x180"
  */
 export function Tag({
 	children,

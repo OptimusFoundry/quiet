@@ -30,7 +30,7 @@
     --q-app-shell-aside-px: var(--q-space-2);
     --q-app-shell-aside-title-fg: var(--q-fg);
     --q-app-shell-aside-title-font-size: var(--q-text-sm);
-    --q-app-shell-aside-title-weight: var(--q-weight-semibold);
+    --q-app-shell-aside-title-weight: var(--q-weight-heading);
     --q-app-shell-aside-close-size: var(--q-control-sm);
     --q-app-shell-aside-close-font-size: var(--q-text-sm); // not the UA default; its icon is px-sized
     --q-app-shell-aside-close-fg: var(--q-fg-muted);
@@ -246,6 +246,7 @@
     margin: 0;
     color: var(--q-app-shell-aside-title-fg);
     font-size: var(--q-app-shell-aside-title-font-size);
+    font-family: var(--q-font-heading);
     font-weight: var(--q-app-shell-aside-title-weight);
   }
 

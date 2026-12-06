@@ -30,8 +30,8 @@ const VARIANTS: string[] = [
 ];
 
 /**
- * Sans pill for counts and statuses. Status reads through the dot, not a color fill.
- * @startingPoint section="Primitives" subtitle="Counts and status pills" viewport="700x180"
+ * Square chip for counts and statuses. Status reads through its square mark and a tint.
+ * @startingPoint section="Primitives" subtitle="Counts and statuses" viewport="700x180"
  */
 export function Badge({
 	variant = "default",

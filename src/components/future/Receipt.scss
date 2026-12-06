@@ -14,7 +14,7 @@
     --q-receipt-radius: var(--q-radius-sm);
     --q-receipt-tear: var(--q-space-0-75); // depth of the perforated bottom edge
     --q-receipt-title-size: var(--q-text-sm);
-    --q-receipt-title-weight: var(--q-weight-semibold);
+    --q-receipt-title-weight: var(--q-weight-heading);
     --q-receipt-title-fg: var(--q-fg);
     --q-receipt-meta-font: var(--q-font-label);
     --q-receipt-meta-size: var(--q-text-label);
@@ -60,6 +60,7 @@
   .q-receipt__title {
     margin: 0;
     font-size: var(--q-receipt-title-size);
+    font-family: var(--q-font-heading);
     font-weight: var(--q-receipt-title-weight);
     line-height: var(--q-leading-snug);
     color: var(--q-receipt-title-fg);

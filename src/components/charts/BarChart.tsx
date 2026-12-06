@@ -46,7 +46,7 @@ interface Bar {
 }
 
 const GAP = 2; // surface gap between adjacent fills
-const R = 4; // rounded data end, anchored square to the baseline
+const R = 0; // square ends: quiet has no rounded corners
 
 // Rect with only its data end rounded: dir = 'up' | 'down' | 'right' | 'left'.
 function barPath(
@@ -69,7 +69,7 @@ function barPath(
 
 /**
  * Bars by category, grouped or stacked, vertical or horizontal. Series 1 is the accent, then ink and
- * greys; 2px surface gaps between fills; rounded data ends, square to the baseline. Every bar is a
+ * greys; 2px surface gaps between fills; square ends. Every bar is a
  * focusable mark (one tab stop, arrows move between bars) with a tooltip.
  * @startingPoint section="Charts" subtitle="Compare categories" viewport="800x320"
  */

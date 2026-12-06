@@ -63,9 +63,9 @@ function Kit() {
 			<header className="q-sb-kit__hero">
 				<h1 className="q-sb-kit__title">quiet</h1>
 				<p className="q-sb-kit__intro">
-					A design system for calm, dense product screens: soft ink, one lava accent, grounds
-					instead of rules. React and TypeScript on <code>--q-*</code> tokens, with keyboard
-					operation, ARIA and soft motion built in.
+					A design system for calm, dense product screens: Paper and Ink, square corners, Newsreader
+					titles, grounds instead of rules. React and TypeScript on <code>--q-*</code> tokens, with
+					keyboard operation, ARIA and soft motion built in.
 				</p>
 				<div className="q-sb-kit__facts">
 					<Badge>{total} components</Badge>

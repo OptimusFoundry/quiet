@@ -9,21 +9,21 @@
     --q-headline-period-fg: var(--q-accent);
 
     --q-headline-display-font-size: var(--q-text-4xl);
-    --q-headline-display-leading: var(--q-leading-display);
-    --q-headline-display-tracking: var(--q-tracking-display);
-    --q-headline-display-weight: var(--q-weight-bold);
+    --q-headline-display-leading: 0.94;
+    --q-headline-display-tracking: -0.03em;
+    --q-headline-display-weight: var(--q-weight-heading);
     --q-headline-h2-font-size: var(--q-text-3xl);
     --q-headline-h2-leading: var(--q-leading-none);
     --q-headline-h2-tracking: var(--q-tracking-h2);
-    --q-headline-h2-weight: var(--q-weight-bold);
+    --q-headline-h2-weight: var(--q-weight-heading);
     --q-headline-h3-font-size: var(--q-text-heading-3);
     --q-headline-h3-leading: var(--q-leading-tight);
     --q-headline-h3-tracking: var(--q-tracking-h3);
-    --q-headline-h3-weight: var(--q-weight-semibold);
+    --q-headline-h3-weight: var(--q-weight-heading);
     --q-headline-h4-font-size: var(--q-text-heading-4);
     --q-headline-h4-leading: var(--q-leading-snug);
     --q-headline-h4-tracking: var(--q-tracking-h4);
-    --q-headline-h4-weight: var(--q-weight-semibold);
+    --q-headline-h4-weight: var(--q-weight-heading);
   }
 
 }
@@ -32,7 +32,7 @@
   .q-headline {
     margin: 0;
     color: var(--q-headline-fg);
-    font-family: var(--q-font-sans);
+    font-family: var(--q-font-heading);
     text-wrap: balance;
 
     @each $size in display, h2, h3, h4 {

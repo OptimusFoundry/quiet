@@ -41,17 +41,22 @@ Each check is written as the bug it prevents:
 
 ## 3. The one look
 
-Each is a finding (`docs/plans/2026-10-12-one-look.md`, `docs/guidelines/foundations.md`):
+Each is a finding (`docs/guidelines/foundations.md`):
 
-- **Ink:** text from a gray palette step, black or near-black; `--q-accent` (raw) as text instead of
-  `--q-accent-fg`; an accent mixed toward black.
+- **Ink and colour:** text from a gray palette step; a primary action filled with the accent
+  instead of `--q-bg-inverse`; the accent standing in for a warning or error instead of
+  `--q-status-*`; `--q-brand` (Ember) on anything but the lantern; a status mark that reads
+  `--q-status-<status>-fg` instead of `-mark`.
 - **Rules:** a border or divider that groups (a card edge, a section rule, a ruled footer). Only
   table rows, and pane edges, get lines; grouping is a `--q-bg-subtle` ground.
-- **Overlays:** a menu, popover, dialog or toast with a border; it floats on `--q-shadow-float`.
-- **Type:** mono caps, `text-transform: uppercase`, letter-spaced labels, italics, a hard-coded font
-  size or family instead of a role token.
+- **Depth:** a blurred shadow at rest, or a menu, popover, dialog or toast with its own border;
+  floating layers take `--q-shadow-float` (an Ink hairline and one soft shadow).
+- **Type:** a title or metric not in `--q-font-heading` at `--q-weight-heading`; mono caps,
+  `text-transform: uppercase`, letter-spaced labels, italics, a hard-coded font size or family
+  instead of a role token.
 - **Glyphs:** a unicode arrow, cross, check or chevron where an `AppIcon` belongs.
-- **Shape and size:** a control that isn't a pill or isn't at the dense heights.
+- **Shape and size:** a raw radius, a rounded corner, `--q-radius-round` on anything but a radio
+  or spinner; a control that isn't at the dense heights.
 - **Tier-3 leaks:** a story, JSDoc or doc that tells apps to use a component's `--q-<block>-*`
   tokens on their own markup.
 - **Frame fit:** it breaks inside the 360 pane, at 390 wide, or in foundry-dark.

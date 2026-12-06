@@ -8,7 +8,7 @@
   [data-theme] {
     --q-bar-chart-title-fg: var(--q-fg);
     --q-bar-chart-title-font-size: var(--q-text-sm);
-    --q-bar-chart-title-weight: var(--q-weight-semibold);
+    --q-bar-chart-title-weight: var(--q-weight-heading);
     --q-bar-chart-dim-opacity: 0.45;
     --q-bar-chart-value-fg: var(--q-fg);
     --q-bar-chart-value-font-size: var(--q-text-2xs);
@@ -19,6 +19,7 @@
   .q-bar-chart__title {
     color: var(--q-bar-chart-title-fg);
     font-size: var(--q-bar-chart-title-font-size);
+    font-family: var(--q-font-heading);
     font-weight: var(--q-bar-chart-title-weight);
   }
 

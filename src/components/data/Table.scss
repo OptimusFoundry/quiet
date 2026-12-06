@@ -1,4 +1,4 @@
-// Table — sortable, selectable, expandable data table: label headers, faint row dividers, no
+// Table — sortable, selectable, expandable data table: label headers, dotted row dividers, no
 // vertical rules. BEM: .q-table (--sm/--md/--lg, --bordered: an outer frame only), __table,
 // __caption, __head, __sort, __sort-icon, __row (--clickable, --stripe), __cell (--first, --control),
 // __check, __expand, __detail, __skeleton-cell, __skeleton (--first), __empty,
@@ -9,6 +9,7 @@
   :root,
   [data-theme] {
     --q-table-border: var(--q-border);
+    --q-table-row-border: var(--q-border-strong);
     --q-table-radius: var(--q-radius-lg);
     --q-table-leading: var(--q-leading-compact);
     --q-table-sm-py: var(--q-space-1);
@@ -29,7 +30,7 @@
     --q-table-label-tracking: var(--q-tracking-label);
     --q-table-label-color: var(--q-fg-muted);
     --q-table-head-weight: var(--q-weight-label);
-    --q-table-head-border: var(--q-border);
+    --q-table-head-border: var(--q-fg); // an Ink rule under the head, dotted rules between rows
     --q-table-sort-gap: var(--q-space-0-75);
     --q-table-sort-color-active: var(--q-fg);
     --q-table-sort-icon-size: var(--q-icon-sm);
@@ -221,7 +222,7 @@
   }
 
   .q-table__cell {
-    border-top: var(--q-hairline) solid var(--q-table-border);
+    border-top: var(--q-hairline) dotted var(--q-table-row-border);
     color: var(--q-table-cell-color);
 
     &--first {
@@ -312,7 +313,7 @@
 
   .q-table__detail {
     padding: var(--q-table-detail-padding-top) var(--_px) var(--q-table-detail-padding-bottom);
-    border-top: var(--q-hairline) solid var(--q-table-border);
+    border-top: var(--q-hairline) dotted var(--q-table-row-border);
     background: var(--q-table-detail-bg);
     color: var(--q-table-detail-color);
     font-size: var(--q-table-detail-font-size);
@@ -320,7 +321,7 @@
 
   .q-table__skeleton-cell {
     padding: var(--_py) var(--_px);
-    border-top: var(--q-hairline) solid var(--q-table-border);
+    border-top: var(--q-hairline) dotted var(--q-table-row-border);
 
     tr:first-child > & {
       border-top: 0;

@@ -49,8 +49,9 @@ Two colour choices are kept exactly as designed and accepted:
 
 | Token | Contrast | Rule |
 |---|---|---|
-| `--q-fg-subtle` | ≈2.98:1 | non-essential text only: decorative serials, dimmed future items |
-| raw accent (`--q-accent`) as text | ≈3.87:1 | marks only; never body copy or a sole error message. Text and links use `--q-accent-fg` (≈5.6:1), which passes |
+| `--q-fg-subtle` | ≈3.2:1 | non-essential text only: decorative serials, dimmed future items |
+| Orange (`--q-status-warning-mark`) as text | ≈2.7:1 | marks only; never text. Warning text uses `--q-status-warning-fg` (≈5.9:1), which passes |
 
-Everything a user must read uses `--q-fg-muted` or darker. An error message's words are in body ink, and
-only its mark takes the accent.
+Everything a user must read uses `--q-fg-muted` or darker. The accent (`--q-accent`,
+Cobalt) is ≈7:1 on Paper and passes as text. An error message's words are in `--q-status-error-fg`
+or body ink.

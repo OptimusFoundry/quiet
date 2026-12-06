@@ -31,7 +31,7 @@ const MARK: Record<string, React.ReactNode> = {
 };
 
 /**
- * Rounded notification floating on --q-shadow-float. Variants mark status with a dot or a status icon.
+ * Notification floating on --q-shadow-float. Variants mark status with a dot or a status icon.
  * @startingPoint section="Feedback" subtitle="Transient notifications" viewport="600x360"
  */
 export function Toast({

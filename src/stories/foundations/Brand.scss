@@ -1,0 +1,43 @@
+/* Foundations/Brand specimens (Brand.stories.tsx). */
+
+.q-sb-brand {
+	&__grid {
+		grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+		gap: var(--q-space-card-gap);
+	}
+
+	&__swatch {
+		display: grid;
+		gap: var(--q-space-0-5);
+		min-width: 0;
+	}
+
+	/* --_swatch is the token the chip shows. */
+	&__chip {
+		height: var(--q-space-12);
+		margin-block-end: var(--q-space-1);
+		background: var(--_swatch);
+		box-shadow: var(--q-shadow-1);
+	}
+
+	&__token {
+		color: var(--q-fg-muted);
+	}
+
+	&__panels {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		gap: var(--q-space-card-gap);
+	}
+
+	&__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--q-space-inline);
+	}
+
+	&__type {
+		gap: var(--q-space-field);
+	}
+}

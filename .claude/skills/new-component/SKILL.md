@@ -28,14 +28,21 @@ npm run new -- <group> <PascalName>
 
 ## 3. Build
 
-The one look, built in from the start (`docs/plans/2026-10-12-one-look.md`):
+The one look, built in from the start (`docs/guidelines/foundations.md`):
 - **Ink and accent:** text from `--q-fg`/`--q-fg-body`/`--q-fg-muted`; accent text `--q-accent-fg`,
   fills `--q-accent-bg`, raw `--q-accent` for marks only. Never a gray palette step or black.
 - **Grounds, not rules:** group with `--q-bg-subtle`, never a border or divider (table rows
-  excepted). Floating layers take `--q-shadow-float` and no border.
-- **Type:** sizes from the roles and `--q-text-*`; labels sans, sentence case (`--q-font-label`,
-  `--q-case-label`). No mono caps, no italics, mono only for code, IDs and kbd.
-- **Shape:** controls are pills at the dense heights (`--q-control-sm`, `--q-field-md`).
+  excepted). Floating layers take `--q-shadow-float` (an Ink
+  hairline and one soft shadow) and no border of their own.
+- **Type:** sizes from the roles and `--q-text-*`; titles and metrics in `--q-font-heading` at
+  `--q-weight-heading`; labels in sentence case through `--q-font-label` and `--q-case-label`
+  (Geist Mono in foundry). No mono caps, no italics.
+- **Colour:** a primary action is `--q-bg-inverse` (Ink); the accent (Cobalt) is for links, focus,
+  current and selected; warnings and errors read `--q-status-*`, and square marks read
+  `--q-status-<status>-mark`. `--q-brand` (Ember) is for the lantern only.
+- **Shape:** square, through the `--q-radius-*` step that names the surface (every step is 0 in
+  foundry); `--q-radius-round` only for a radio or spinner. Controls sit at the
+  dense heights (`--q-control-sm`, `--q-field-md`).
 - **Icons:** `AppIcon` by name (`src/components/core/icons.ts`); add a missing stroke icon there.
   Never a unicode glyph (→ ✕ ✓ ⌄).
 - **Inside AppShell:** it must work in the 360 pane and at 390 wide; lay it out by container

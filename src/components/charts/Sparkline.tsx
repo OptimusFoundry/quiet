@@ -22,7 +22,7 @@ export interface SparklineProps {
 }
 
 /**
- * A word-sized trend for KPIs and table cells. Molten by default with the last point dotted; read
+ * A word-sized trend for KPIs and table cells. The accent by default with the last point dotted; read
  * out as one sentence (from, to, low, high), since there is nothing to explore at this size.
  * @startingPoint section="Charts" subtitle="Inline trend" viewport="400x120"
  */

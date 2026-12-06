@@ -18,7 +18,7 @@ export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectE
 
 const SIZES = ["sm", "md", "lg"];
 
-/** Native select in a pill field, with a chevron icon. */
+/** Native select in a dense field, with a chevron icon. */
 export function Select({
 	label,
 	options = [],

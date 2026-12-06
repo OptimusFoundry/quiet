@@ -1,6 +1,6 @@
 // Panel — titled surface section for app screens; groups with a ground, never a rule.
 // BEM: .q-panel, __header, __heading, __title, __count, __description, __actions, __body, __empty, __footer;
-// --{surface|outlined|plain}, --pad-{none|sm|md}; [data-empty] when collapsed to its empty line.
+// --{surface|outlined|plain}, --tint-{lilac|peach|sky|mint}, --pad-{none|sm|md}; [data-empty] when collapsed to its empty line.
 @use "../../styles/layers";
 
 @layer q.tokens {
@@ -19,7 +19,7 @@
 
     --q-panel-title-fg: var(--q-fg);
     --q-panel-title-font-size: var(--q-text-heading-4);
-    --q-panel-title-weight: var(--q-weight-semibold);
+    --q-panel-title-weight: var(--q-weight-heading);
     --q-panel-title-leading: var(--q-leading-heading);
     --q-panel-title-tracking: var(--q-tracking-h4);
     --q-panel-count-fg: var(--q-fg-muted);
@@ -55,6 +55,12 @@
     &--outlined {
       border: var(--q-hairline) solid var(--q-panel-outlined-border);
       background: var(--q-panel-outlined-bg);
+    }
+
+    @each $tint in lilac, peach, sky, mint {
+      &--surface.q-panel--tint-#{$tint} {
+        background: var(--q-tint-#{$tint});
+      }
     }
 
     &--plain {
@@ -118,6 +124,7 @@
     margin: 0;
     color: var(--q-panel-title-fg);
     font-size: var(--q-panel-title-font-size);
+    font-family: var(--q-font-heading);
     font-weight: var(--q-panel-title-weight);
     letter-spacing: var(--q-panel-title-tracking);
     line-height: var(--q-panel-title-leading);

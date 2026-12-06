@@ -13,19 +13,19 @@
     --q-elastic-slider-thumb: var(--q-space-2);
     --q-elastic-slider-rail-bg: var(--q-border);
     --q-elastic-slider-fill-bg: var(--q-fg);
-    --q-elastic-slider-over-bg: var(--q-accent);
+    --q-elastic-slider-over-bg: var(--q-status-warning-mark);
     --q-elastic-slider-line-bg: var(--q-fg-muted);
     --q-elastic-slider-line-height: var(--q-space-2);
     --q-elastic-slider-thumb-bg: var(--q-fg);
     --q-elastic-slider-thumb-ring: 0 0 0 3px var(--q-bg), 0 0 0 4px var(--q-fg);
-    --q-elastic-slider-thumb-ring-over: 0 0 0 3px var(--q-bg), 0 0 0 4px var(--q-accent);
+    --q-elastic-slider-thumb-ring-over: 0 0 0 3px var(--q-bg), 0 0 0 4px var(--q-status-warning-mark);
     --q-elastic-slider-stretch: 2; // extra width per unit of pull
     --q-elastic-slider-header-font-family: var(--q-font-label);
     --q-elastic-slider-header-font-size: var(--q-text-label);
     --q-elastic-slider-header-tracking: var(--q-tracking-label);
     --q-elastic-slider-header-fg: var(--q-fg-muted);
     --q-elastic-slider-value-fg: var(--q-fg);
-    --q-elastic-slider-value-fg-over: var(--q-accent-fg);
+    --q-elastic-slider-value-fg-over: var(--q-status-warning-fg);
     --q-elastic-slider-hint-font-size: var(--q-text-sm);
     --q-elastic-slider-hint-fg: var(--q-fg-muted);
     --q-elastic-slider-override-gap: var(--q-space-0-75);

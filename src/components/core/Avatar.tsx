@@ -19,7 +19,7 @@ export interface AvatarProps extends Omit<React.HTMLAttributes<HTMLSpanElement>,
 const SIZES: unknown[] = ["xs", "sm", "md", "lg", "xl", "2xl"];
 
 /**
- * Person or org avatar — image, initials, or fallback. Circle or soft rounded square.
+ * Person or org avatar — image, initials, or fallback. A square by default.
  * @startingPoint section="Primitives" subtitle="Image, initials, fallback" viewport="600x160"
  */
 export function Avatar({
