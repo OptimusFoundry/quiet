@@ -2,6 +2,15 @@
 
 quiet follows [semver](https://semver.org). Releases are git tags `vX.Y.Z`; nothing is published to a registry.
 
+## 2.1.0-cutdry.2
+
+A branch release on `feat/cutdry-theme`, like 2.1.0-cutdry.1.
+
+### Changed
+
+- Theme `cutdry`: the App shell follows the Distributor Portal nav. The sidebar ground is white,
+  and the current item is the grape tint with dark grape text instead of a raised white pill.
+
 ## 2.1.0-cutdry.1
 
 A branch release of 2.1.0 with a Cut+Dry theme. It is tagged on `feat/cutdry-theme` and is not on
