@@ -2,6 +2,20 @@
 
 quiet follows [semver](https://semver.org). Releases are git tags `vX.Y.Z`; nothing is published to a registry.
 
+## 2.1.0-cutdry.1
+
+A branch release of 2.1.0 with a Cut+Dry theme. It is tagged on `feat/cutdry-theme` and is not on
+`main`.
+
+### Added
+
+- Theme `cutdry`: Cut+Dry's Design System 3.0. White ground, Headline Ink titles, Cool Grey body,
+  Squid Ink buttons and focus ring, the Distributor Portal grape as the accent, chartreuse as the
+  brand mark, and the DS 3.0 status colours. Rounded corners (4/8/12/16 px) and soft shadows. Lato
+  for body, labels and headings; Poppins for display. Use `<QuietRoot theme="cutdry">` or
+  `applyTheme("cutdry")`.
+- `fonts.css` also loads Lato and Poppins.
+
 ## 2.1.0
 
 ### Added
