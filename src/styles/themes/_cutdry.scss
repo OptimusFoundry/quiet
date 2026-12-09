@@ -87,6 +87,13 @@
   --q-status-error-bg: var(--q-salmon-100);
   --q-status-error-border: var(--q-salmon-100);
 
+  // The app frame follows the Distributor Portal nav: a white sidebar, and the current item in
+  // Primary Light with Primary Hover text (SupplierPortalMenuBarDesktop), not a raised white pill.
+  --q-bg-canvas: var(--q-gray-0);
+  --q-sidebar-item-bg-current: var(--q-accent-subtle);
+  --q-sidebar-item-fg-current: var(--q-accent-fg);
+  --q-sidebar-item-shadow-current: none;
+
   // Radii: 4 chips, 8 inputs and buttons, 12 cards and tables, 16 modals.
   --q-radius-2xs: 2px;
   --q-radius-xs: 4px;
