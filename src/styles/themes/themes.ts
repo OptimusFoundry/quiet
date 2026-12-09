@@ -11,6 +11,7 @@ export interface ThemeDefinition {
 const builtInThemes = {
 	foundry: { label: "Foundry", colorScheme: "light" },
 	"foundry-dark": { label: "Foundry dark", colorScheme: "dark" },
+	cutdry: { label: "Cut+Dry", colorScheme: "light" },
 } as const satisfies Record<string, ThemeDefinition>;
 
 export type BuiltInTheme = keyof typeof builtInThemes;

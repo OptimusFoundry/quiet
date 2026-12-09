@@ -1,0 +1,118 @@
+// Theme: cutdry — Cut+Dry's Design System 3.0 (the DS 3.0 viewer, /internaltools/ui/design-system,
+// whose values live in the Cut+Dry app's lib/css/colors.js and lib/css/typography.ts).
+// White ground, Headline Ink titles, Cool Grey body, Squid Ink buttons and focus, the Distributor
+// Portal grape for the accent, chartreuse for the logo only. Rounded corners and soft shadows.
+[data-theme="cutdry"] {
+  // Neutrals: the DS 3.0 greys.
+  --q-gray-0: #fff;      // White
+  --q-gray-25: #f9fafb;  // Bg Grey
+  --q-gray-50: #f2f4f7;  // panels (cloudedIvory)
+  --q-gray-100: #eaecf0; // Hover Grey: hairlines
+  --q-gray-200: #d0d5dd; // Stroke Grey: control edges
+  --q-gray-400: #98a2b3; // mutedGrey: quiet marks
+  --q-gray-500: #667085; // Icon Grey: supporting text
+  --q-gray-600: #475467; // Cool Grey: body text
+  --q-gray-700: #344054; // Charcoal
+  --q-gray-800: #1d2939;
+  --q-gray-900: #101828; // Headline Ink
+  --q-squid-900: #090216; // Squid Ink: buttons, controls, focus
+
+  // Brand: DP grape (Primary, Primary Hover, Primary Light) and the logo's chartreuse.
+  --q-grape-100: #ebe9f9;
+  --q-grape-500: #7b6ad7;
+  --q-grape-700: #4d3ca8;
+  --q-chartreuse-500: #dcfe07;
+
+  // Status: solid, surface and text for each.
+  --q-green-100: #dff6ee;
+  --q-green-500: #2bc28c;
+  --q-green-700: #1a7454;
+  --q-amber-100: #fff4e0;
+  --q-amber-500: #ffb62f;
+  --q-amber-700: #735215;
+  --q-salmon-100: #fde9e9;
+  --q-salmon-500: #f36e6c;
+  --q-salmon-700: #924241;
+  --q-blue-100: #e3f0fe;
+  --q-blue-500: #4599fa;
+  --q-blue-700: #1e4e8c;
+
+  // quiet's palette names, so tokens that read them follow Cut+Dry.
+  --q-molten-500: var(--q-chartreuse-500);
+  --q-cobalt-500: var(--q-grape-500);
+  --q-orange-500: var(--q-amber-500);
+  --q-orange-700: var(--q-amber-700);
+  --q-red-600: var(--q-salmon-700);
+  --q-lilac-100: var(--q-grape-100);
+  --q-peach-100: var(--q-amber-100);
+  --q-sky-100: var(--q-blue-100);
+  --q-mint-100: var(--q-green-100);
+  --q-shadow-rgb: 16 24 40;
+
+  // Text: Headline Ink for titles, Cool Grey for body, Icon Grey for supporting text.
+  --q-fg-body: var(--q-gray-600);
+  --q-border-emphasis: var(--q-gray-200);
+
+  // Primary actions are Squid Ink with white text.
+  --q-bg-inverse: var(--q-squid-900);
+  --q-bg-inverse-hover: color-mix(in srgb, var(--q-squid-900) 82%, white);
+  --q-fg-on-inverse: var(--q-gray-0);
+
+  // The accent is DP grape. Grape is 4.3:1 on white, so accent text uses Primary Hover (8:1).
+  --q-accent: var(--q-grape-500);
+  --q-accent-fg: var(--q-grape-700);
+  --q-accent-bg-hover: var(--q-grape-700);
+  --q-fg-on-accent: var(--q-gray-0);
+  --q-accent-subtle: var(--q-grape-100);
+  --q-accent-subtle-hover: color-mix(in srgb, var(--q-grape-500) 16%, white);
+
+  // The DS 3.0 focus ring is Squid Ink.
+  --q-focus-ring-color: var(--q-squid-900);
+  --q-brand: var(--q-chartreuse-500);
+
+  --q-status-info-fg: var(--q-blue-700);
+  --q-status-info-mark: var(--q-blue-500);
+  --q-status-info-bg: var(--q-blue-100);
+  --q-status-info-border: var(--q-blue-100);
+  --q-status-success-fg: var(--q-green-700);
+  --q-status-success-mark: var(--q-green-500);
+  --q-status-success-bg: var(--q-green-100);
+  --q-status-success-border: var(--q-green-100);
+  --q-status-warning-fg: var(--q-amber-700);
+  --q-status-warning-mark: var(--q-amber-500);
+  --q-status-warning-bg: var(--q-amber-100);
+  --q-status-warning-border: var(--q-amber-100);
+  --q-status-error-fg: var(--q-salmon-700);
+  --q-status-error-mark: var(--q-salmon-500);
+  --q-status-error-bg: var(--q-salmon-100);
+  --q-status-error-border: var(--q-salmon-100);
+
+  // Radii: 4 chips, 8 inputs and buttons, 12 cards and tables, 16 modals.
+  --q-radius-2xs: 2px;
+  --q-radius-xs: 4px;
+  --q-radius-sm: 4px;
+  --q-radius-md: 8px;
+  --q-radius-lg: 12px;
+  --q-radius-xl: 16px;
+  --q-radius-pill: 8px;
+
+  // Elevation: the DS 3.0 shadows (XS, SM, LG, XL).
+  --q-shadow-1: 0 1px 2px rgb(var(--q-shadow-rgb) / 5%);
+  --q-shadow-2: 0 1px 3px rgb(var(--q-shadow-rgb) / 6%), 0 1px 2px rgb(var(--q-shadow-rgb) / 4%);
+  --q-shadow-float: 0 0 0 1px var(--q-border), 0 12px 16px -4px rgb(var(--q-shadow-rgb) / 8%), 0 4px 6px -2px rgb(var(--q-shadow-rgb) / 3%);
+  --q-shadow-3: 0 0 0 1px var(--q-border), 0 20px 24px -4px rgb(var(--q-shadow-rgb) / 10%), 0 8px 8px -4px rgb(var(--q-shadow-rgb) / 4%);
+
+  // Type: Lato for everything in product screens, Poppins for display, bold Lato headings.
+  --q-font-display: "Poppins", "Lato", sans-serif;
+  --q-font-sans: "Lato", -apple-system, "Helvetica Neue", arial, sans-serif;
+  --q-font-mono: ui-monospace, "SF Mono", menlo, consolas, monospace;
+  --q-font-heading: var(--q-font-sans);
+  --q-weight-heading: 700;
+  --q-font-label: var(--q-font-sans);
+  --q-weight-label: var(--q-weight-medium);
+
+  // Motion: DS 3.0 standard easing.
+  --q-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  color-scheme: light;
+}

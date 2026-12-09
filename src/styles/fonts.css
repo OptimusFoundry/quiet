@@ -1,3 +1,4 @@
 /* Shipped apart from quiet.css so a product whose theme sets other fonts can skip it.
-   Newsreader (headlines), Geist (body and UI) and Geist Mono (labels, runs, traces, logs). */
+   Newsreader (headlines), Geist (body and UI) and Geist Mono (labels, runs, traces, logs). Lato and Poppins for the cutdry theme. */
 @import "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap";
+@import "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@500;600;700;800&display=swap";
