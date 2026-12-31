@@ -60,8 +60,8 @@ export function CodeBlock({
 					{copyState === "copied" ? "Copied" : copyState === "failed" ? "Copy failed" : "Copy"}
 				</Button>
 			</figcaption>
-			{/* Focusable so the code can be scrolled from the keyboard. */}
-			<pre className="q-code-block__pre" tabIndex={0} aria-label={label}>
+			{/* Focusable region so the code can be scrolled from the keyboard. */}
+			<pre className="q-code-block__pre" role="region" tabIndex={0} aria-label={label}>
 				<code className="q-code-block__code">{code ?? children}</code>
 			</pre>
 			<span role="status" className="q-sr-only">
