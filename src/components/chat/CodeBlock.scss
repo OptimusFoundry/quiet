@@ -5,7 +5,7 @@
 @layer q.tokens {
   :root,
   [data-theme] {
-    --q-code-block-bg: var(--q-bg-subtle);
+    --q-code-block-bg: var(--q-bg-well);
     --q-code-block-radius: var(--q-radius-md);
     --q-code-block-fg: var(--q-fg);
     --q-code-block-font: var(--q-font-mono);
@@ -51,14 +51,18 @@
     margin: 0;
     padding: var(--q-space-0-5) var(--q-code-block-px) var(--q-code-block-py);
     overflow: auto;
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
     color: var(--q-code-block-fg);
     font-family: var(--q-code-block-font);
     font-size: var(--q-code-block-size);
     line-height: var(--q-code-block-leading);
     tab-size: 2;
 
+    // Inside the block: the frame clips its children, which cut an outset ring.
     &:focus-visible {
       outline: 0;
+      outline-offset: calc(var(--q-space-0-25) * -1) !important;
       box-shadow: var(--q-code-block-focus-ring);
     }
   }

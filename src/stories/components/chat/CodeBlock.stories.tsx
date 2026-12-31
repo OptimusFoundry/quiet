@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Panel } from "../../../components/app/Panel";
 import { CodeBlock } from "../../../components/chat/CodeBlock";
 import { Column } from "../Story";
 import { SQL } from "./fixtures";
@@ -62,4 +63,25 @@ export const LongLine: Story = {
 
 export const NoLanguage: Story = {
 	args: { code: "run 8f21 finished in 4m 12s · 3 artifacts", language: undefined },
+};
+
+export const OnTintedPanels: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story:
+					"Uses `--q-bg-well` so the block reads on Stone and tinted `Panel` grounds without a CSS override.",
+			},
+		},
+	},
+	render: () => (
+		<Column wide>
+			<Panel title="Stone panel">
+				<CodeBlock language="sql" code={SQL} />
+			</Panel>
+			<Panel title="Sky panel" tint="sky">
+				<CodeBlock language="bash" code={LONG_LINE} />
+			</Panel>
+		</Column>
+	),
 };

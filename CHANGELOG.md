@@ -2,6 +2,18 @@
 
 quiet follows [semver](https://semver.org). Releases are git tags `vX.Y.Z`; nothing is published to a registry.
 
+## 2.2.1
+
+### Fixed
+
+- `CodeBlock`: inset the keyboard focus ring on the scrollable `<pre>` so `.q-code-block`'s
+  `overflow: hidden` no longer clips it on left, right, or bottom; inherit bottom corner radii.
+- `CodeBlock`: use `--q-bg-well` (4% ink wash) instead of opaque `--q-bg-subtle` so the block
+  reads on Stone and tinted `Panel` grounds (`lilac`, `peach`, `sky`, `mint`) without a CSS
+  override, matching `ChatProse` and `ChatSources`.
+- `CodeBlock`: add `role="region"` to the focusable `<pre aria-label={label}>` so its accessible
+  name is valid under ARIA (`aria-prohibited-attr`).
+
 ## 2.2.0
 
 ### Changed
