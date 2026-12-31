@@ -2,6 +2,19 @@
 
 quiet follows [semver](https://semver.org). Releases are git tags `vX.Y.Z`; nothing is published to a registry.
 
+## 2.2.0
+
+### Changed
+
+- `foundry` light theme uses the Cool Whisper neutral ramp (`#fcfdfe` ground, `#f2f4f7` canvas,
+  `#f0f2f5` Stone panels, `#e4e7ec` hairlines, `#d0d5dd` control edges, `#868b94` `--q-gray-400`,
+  and `--q-shadow-rgb: 15 23 42`).
+- `foundry-dark` theme uses the paired Whisper Dark neutral ramp (`#0b0d12` ground, `#07090d`
+  canvas, `#151922` panels, `#232936` hairlines, `#343d4e` control edges, and `#f3f6fa` primary
+  text).
+- Storybook light and dark chrome in `.storybook/theme.ts` mirror the updated `foundry` and
+  `foundry-dark` palettes.
+
 ## 2.1.0
 
 ### Added

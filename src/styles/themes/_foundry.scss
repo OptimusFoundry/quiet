@@ -3,12 +3,12 @@
 // The default. Tier 1 palette: themes are the only place raw colour values live.
 :root,
 [data-theme="foundry"] {
-  --q-gray-0: #faf8f3; // Paper: the ground
-  --q-gray-25: #f4f1eb;
-  --q-gray-50: #ece9e3; // Stone: panels
-  --q-gray-100: #e4e1da; // hairlines
-  --q-gray-200: #cfccc4; // control edges
-  --q-gray-400: #8f8a80; // dotted edges, quiet marks
+  --q-gray-0: #fcfdfe; // Paper: the ground
+  --q-gray-25: #f6f7f9;
+  --q-gray-50: #f0f2f5; // Stone: panels
+  --q-gray-100: #e4e7ec; // hairlines
+  --q-gray-200: #d0d5dd; // control edges
+  --q-gray-400: #868b94; // dotted edges, quiet marks
   --q-gray-500: #55545c; // Mute: secondary text
   --q-gray-600: #3b3a42;
   --q-gray-700: #2c2b33;
@@ -23,7 +23,9 @@
   --q-peach-100: #fde8da;
   --q-sky-100: #e2e9f9;
   --q-mint-100: #e0f2e8;
-  --q-shadow-rgb: 11 11 16;
+  --q-shadow-rgb: 15 23 42;
+
+  --q-bg-canvas: #f2f4f7;
 
   color-scheme: light;
 }
