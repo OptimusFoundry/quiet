@@ -25,6 +25,12 @@
   --q-fg: var(--q-gray-800);
   --q-fg-body: var(--q-gray-600);
   --q-bg-subtle: var(--q-gray-50);
+  // Drop weights by 50 in dark mode to compensate for optical bloom of light text on dark grounds.
+  --q-weight-regular: 400;
+  --q-weight-medium: 500;
+  --q-weight-semibold: 550;
+  --q-weight-heading: 550;
+  --q-weight-label: 500;
   --q-accent: var(--q-molten-500);
   --q-accent-fg: var(--q-accent);
   --q-accent-bg-hover: color-mix(in oklab, var(--q-accent) 85%, white);

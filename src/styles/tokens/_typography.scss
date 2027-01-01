@@ -1,12 +1,12 @@
-// Tier 2 — typography. Signal sets headlines in Newsreader, body and UI in Geist, and labels, runs,
-// traces and logs in Geist Mono. Components never use a size outside these scales.
+// Tier 2 — typography. quiet sets headings, body, UI and labels in Geist, and reserves Geist Mono
+// for code, IDs, runs, traces and logs. Components never use a size outside these scales.
 :root {
-  --q-font-display: "Newsreader", georgia, serif;
   --q-font-sans: "Geist", -apple-system, "Helvetica Neue", arial, sans-serif;
+  --q-font-display: var(--q-font-sans);
   --q-font-mono: "Geist Mono", ui-monospace, "SF Mono", menlo, monospace;
 
-  --q-weight-regular: 400;
-  --q-weight-medium: 500;
+  --q-weight-regular: 450;
+  --q-weight-medium: 550;
   --q-weight-semibold: 600;
   --q-weight-bold: 700;
 
@@ -25,71 +25,69 @@
   --q-text-6xl: 68px;
   --q-text-display: clamp(56px, 9vw, 128px);
 
-  --q-leading-display: 0.92;
+  --q-leading-display: 1.05;
   --q-leading-none: 1;
-  --q-leading-heading: 1.05;
-  --q-leading-tight: 1.1;
+  --q-leading-heading: 1.15;
+  --q-leading-tight: 1.2;
   --q-leading-snug: 1.15;
   --q-leading-ui: 1.4;
-  --q-leading-compact: 1.45;
-  --q-leading-body: 1.55;
+  --q-leading-compact: 1.35;
+  --q-leading-body: 1.5;
 
   --q-tracking-mono: 0.06em;
   --q-tracking-wide: 0.04em;
   --q-tracking-none: 0;
-  --q-tracking-tight: -0.01em;
-  --q-tracking-display: -0.045em;
+  --q-tracking-tight: -0.015em;
+  --q-tracking-display: -0.03em;
 }
 
-// Type roles for product screens: a dense Geist body, Newsreader titles a step larger than the
-// body so the serif reads at regular weight, and mono labels in sentence case.
-// Declared on every [data-theme] too, so a scoped product theme that sets a font or the
-// --q-text-* scale gets its own labels, hints, headings and body font.
+// Type roles for product screens: Geist across headings, body and sentence-case labels with three
+// weight stops (450 body, 550 labels/KPIs, 600 headings). Dark themes drop weights by 50 to
+// compensate for optical bloom. Declared on every [data-theme] so scoped themes inherit overrides.
 :root,
 [data-theme] {
-  --q-font-body: var(--q-weight-regular) var(--q-text-md) / 22px var(--q-font-sans);
-  // Product screens are text-heavy: the body range steps down a notch (body 15 → 14, small
-  // 13 → 12), so every component that sizes from the scale follows.
+  --q-font-body: var(--q-weight-regular) var(--q-text-md) / var(--q-leading-body) var(--q-font-sans);
+  // Product screens are text-heavy: the body range steps down a notch so every component follows.
   --q-text-2xs: 10.5px;
   --q-text-xs: 11px;
   --q-text-sm: 12px;
   --q-text-md: 14px;
-  --q-text-lg: 16px;
-  --q-text-xl: 18px;
+  --q-text-lg: 15px;
+  --q-text-xl: 19px;
   --q-text-2xl: 22px;
-  --q-text-3xl: 28px; // the page title (PageHeader); 40 and up stay marketing steps
+  --q-text-3xl: 26px; // the page title (PageHeader); 40 and up stay marketing steps
 
-  --q-font-display: "Newsreader", georgia, serif;
   --q-font-sans: "Geist", -apple-system, "Helvetica Neue", arial, sans-serif;
+  --q-font-display: var(--q-font-sans);
   --q-font-mono: "Geist Mono", ui-monospace, "SF Mono", menlo, monospace;
-  // Ink is near-black, so the weights are the plain ones: body 400, names and nav 500, strong 600.
-  --q-weight-regular: 400;
-  --q-weight-medium: 500;
+  // Three weight stops on Geist variable: body 450, labels/KPIs/medium 550, headings/strong 600.
+  --q-weight-regular: 450;
+  --q-weight-medium: 550;
   --q-weight-semibold: 600;
 
-  // Headings are Newsreader at regular weight: size and the serif carry the rank, not weight.
-  --q-font-heading: var(--q-font-display);
-  --q-text-heading-1: var(--q-text-3xl);
-  --q-text-heading-2: var(--q-text-2xl);
-  --q-text-heading-3: var(--q-text-xl);
-  --q-text-heading-4: var(--q-text-lg);
-  --q-text-metric: var(--q-text-3xl);
+  // Headings are Geist at semibold weight with size-scaled negative tracking.
+  --q-font-heading: var(--q-font-sans);
+  --q-text-heading-1: var(--q-text-2xl);
+  --q-text-heading-2: var(--q-text-xl);
+  --q-text-heading-3: var(--q-text-lg);
+  --q-text-heading-4: var(--q-text-md);
+  --q-text-metric: var(--q-text-2xl);
   --q-text-intro: var(--q-text-md);
-  --q-weight-heading: 400;
+  --q-weight-heading: 600;
   --q-tracking-h4: var(--q-tracking-none);
-  --q-tracking-h3: var(--q-tracking-tight);
-  --q-tracking-h2: var(--q-tracking-tight);
+  --q-tracking-h3: -0.015em;
+  --q-tracking-h2: -0.022em;
   --q-period-display: none;
 
-  // Labels are Geist Mono in the mute ink, sentence case.
-  --q-font-label: var(--q-font-mono);
+  // Labels are Geist Sans in the mute ink, sentence case, at 11px.
+  --q-font-label: var(--q-font-sans);
   --q-text-label: var(--q-text-xs);
-  --q-weight-label: var(--q-weight-regular);
+  --q-weight-label: var(--q-weight-medium);
   --q-tracking-label: var(--q-tracking-none);
   --q-case-label: none;
 
   --q-font-hint: var(--q-font-sans);
   --q-text-hint: var(--q-text-xs);
   --q-tracking-hint: var(--q-tracking-none);
-  --q-hint-leading: var(--q-leading-body);
+  --q-hint-leading: var(--q-leading-compact);
 }

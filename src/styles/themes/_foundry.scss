@@ -29,10 +29,10 @@
   color-scheme: light;
 }
 
-// Softer ink (headings 700, body 600), whisper-soft panel ground, and the orange accent.
+// Softer ink (headings 800, body 600), whisper-soft panel ground, and the orange accent.
 // Scoped to foundry and an unthemed root so foundry-dark or a product theme keeps its own values.
 :is(:root:not([data-theme]), [data-theme="foundry"]) {
-  --q-fg: var(--q-gray-700);
+  --q-fg: var(--q-gray-800);
   --q-fg-body: var(--q-gray-600);
   --q-bg-subtle: color-mix(in srgb, var(--q-accent) 0.5%, var(--q-gray-25));
   --q-accent: var(--q-molten-500);

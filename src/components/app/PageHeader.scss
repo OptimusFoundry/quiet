@@ -21,10 +21,10 @@
     --q-page-header-eyebrow-font-size: var(--q-text-sm);
 
     --q-page-header-title-fg: var(--q-fg);
-    --q-page-header-title-font-size: var(--q-text-3xl); // 24: the one display size on a product screen
+    --q-page-header-title-font-size: var(--q-text-3xl); // 26: the one display size on a product screen
     --q-page-header-title-weight: var(--q-weight-heading);
-    --q-page-header-title-tracking: -0.02em; // tighter than --q-tracking-tight at display size
-    --q-page-header-title-leading: var(--q-leading-tight);
+    --q-page-header-title-tracking: -0.028em; // tighter display tracking for Geist
+    --q-page-header-title-leading: var(--q-leading-heading);
     --q-page-header-status-gap: var(--q-space-1-5);
 
     --q-page-header-description-fg: var(--q-fg-muted);
