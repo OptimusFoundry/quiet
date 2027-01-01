@@ -1,35 +1,38 @@
-// Theme: foundry-dark — Signal on Ink. The landing site is light only, so this is derived from
-// the same palette: Ink ground (the site's code panel), Paper text, a lifted Cobalt (the code
-// panel's key colour), the same Orange and Ember.
+// Theme: foundry-dark — Original Soft dark mode with lifted muted orange accent.
 [data-theme="foundry-dark"] {
-  --q-gray-0: #0b0d12;
-  --q-gray-25: #10141c;
-  --q-gray-50: #151922;
-  --q-gray-100: #232936;
-  --q-gray-200: #343d4e;
-  --q-gray-400: #697386;
-  --q-gray-500: #9aa3b2;
-  --q-gray-600: #bac2d0;
-  --q-gray-700: #cfd6e2;
-  --q-gray-800: #dce2ec;
-  --q-gray-900: #f3f6fa;
-  --q-molten-500: #e0531a;
-  --q-cobalt-500: #9fb1ff;
-  --q-orange-500: #ff6a1f;
-  --q-orange-700: #ff9a66;
-  --q-red-600: #ff8a80;
-  --q-lilac-100: #1c1930;
-  --q-peach-100: #2a1a12;
-  --q-sky-100: #141b33;
-  --q-mint-100: #10231a;
+  --q-gray-0: #121316;
+  --q-gray-25: #16171a;
+  --q-gray-50: #1a1b1f;
+  --q-gray-100: #26272b;
+  --q-gray-200: #3a3b40;
+  --q-gray-400: #75757b;
+  --q-gray-500: #9a9aa0;
+  --q-gray-600: #b4b4ba;
+  --q-gray-700: #c8c8cd;
+  --q-gray-800: #d6d6dc;
+  --q-gray-900: #ececef;
+  --q-molten-500: #e88456;
+  --q-cobalt-500: #9eb5c9;
+  --q-orange-500: #e88456;
+  --q-orange-700: #e8a07a;
+  --q-red-600: #d9928c;
+  --q-lilac-100: #1c1926;
+  --q-peach-100: #281e19;
+  --q-sky-100: #1a2128;
+  --q-mint-100: #17211c;
   --q-shadow-rgb: 0 0 0;
 
+  --q-fg: #e2e2e6;
+  --q-fg-body: #b8b8bf;
+  --q-bg-subtle: #18191d;
+  --q-accent: var(--q-molten-500);
+  --q-accent-fg: var(--q-accent);
   --q-accent-bg-hover: color-mix(in oklab, var(--q-accent) 85%, white);
 
-  --q-scrim: rgb(0 0 0 / 60%);
+  --q-scrim: rgb(0 0 0 / 55%);
 
   // The canvas sits darker than the page ground, so the panel reads as the lifted one.
-  --q-bg-canvas: #07090d;
+  --q-bg-canvas: #0b0c0e;
 
   color-scheme: dark;
 }

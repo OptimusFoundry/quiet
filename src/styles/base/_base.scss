@@ -51,3 +51,11 @@
   background: var(--q-bg);
   color: var(--q-fg-body);
 }
+
+// Progressive enhancement: continuous squircle corners across quiet elements.
+// Browsers without corner-shape keep circular border-radius arcs.
+@supports (corner-shape: squircle) {
+  :where([data-quiet] *) {
+    corner-shape: squircle;
+  }
+}

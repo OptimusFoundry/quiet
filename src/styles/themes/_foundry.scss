@@ -1,31 +1,40 @@
-// Theme: foundry — the Signal brand (the Hinzel press kit): Paper ground, Ink text and buttons,
-// Cobalt for what is allowed, Orange for what asks a person, Ember for the lantern only.
+// Theme: foundry — Original Soft (restored from reference-archive) with the soft orange accent.
 // The default. Tier 1 palette: themes are the only place raw colour values live.
 :root,
 [data-theme="foundry"] {
-  --q-gray-0: #fcfdfe; // Paper: the ground
-  --q-gray-25: #f6f7f9;
-  --q-gray-50: #f0f2f5; // Stone: panels
-  --q-gray-100: #e4e7ec; // hairlines
-  --q-gray-200: #d0d5dd; // control edges
-  --q-gray-400: #868b94; // dotted edges, quiet marks
-  --q-gray-500: #55545c; // Mute: secondary text
-  --q-gray-600: #3b3a42;
-  --q-gray-700: #2c2b33;
-  --q-gray-800: #26262e; // Ink, hovered
-  --q-gray-900: #0b0b10; // Ink
-  --q-molten-500: #e0531a; // Ember
-  --q-cobalt-500: #2f45d6;
-  --q-orange-500: #ff6a1f;
-  --q-orange-700: #a8410c; // Orange as text (5.9:1 on Paper)
-  --q-red-600: #b3261e;
-  --q-lilac-100: #ebe6fb;
-  --q-peach-100: #fde8da;
-  --q-sky-100: #e2e9f9;
-  --q-mint-100: #e0f2e8;
-  --q-shadow-rgb: 15 23 42;
+  --q-gray-0: #fff;
+  --q-gray-25: #fcfcfc; // panel ground: barely off white
+  --q-gray-50: #f6f6f7;
+  --q-gray-100: #eaeaed; // hairlines
+  --q-gray-200: #d3d3d9; // control edges
+  --q-gray-400: #95959c; // dotted edges, quiet marks
+  --q-gray-500: #6e6e75; // secondary text
+  --q-gray-600: #5b5b63; // body ink
+  --q-gray-700: #3b3b42; // heading and primary ink
+  --q-gray-800: #36363c;
+  --q-gray-900: #1b1b1f;
+  --q-molten-500: #e0531a; // orange accent
+  --q-cobalt-500: #4a6378; // muted slate-blue for success status
+  --q-orange-500: #e0531a;
+  --q-orange-700: #b84314; // orange as text
+  --q-red-600: #c04942;
+  --q-lilac-100: #f2f0f6;
+  --q-peach-100: #fcf2ec;
+  --q-sky-100: #f1f4f7;
+  --q-mint-100: #eef4f0;
+  --q-shadow-rgb: 27 27 31;
 
-  --q-bg-canvas: #f2f4f7;
+  --q-bg-canvas: #f6f6f7;
 
   color-scheme: light;
+}
+
+// Softer ink (headings 700, body 600), whisper-soft panel ground, and the orange accent.
+// Scoped to foundry and an unthemed root so foundry-dark or a product theme keeps its own values.
+:is(:root:not([data-theme]), [data-theme="foundry"]) {
+  --q-fg: var(--q-gray-700);
+  --q-fg-body: var(--q-gray-600);
+  --q-bg-subtle: color-mix(in srgb, var(--q-accent) 0.5%, var(--q-gray-25));
+  --q-accent: var(--q-molten-500);
+  --q-accent-fg: var(--q-orange-700);
 }

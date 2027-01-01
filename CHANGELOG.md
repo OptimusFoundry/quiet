@@ -2,6 +2,23 @@
 
 quiet follows [semver](https://semver.org). Releases are git tags `vX.Y.Z`; nothing is published to a registry.
 
+## 2.3.0
+
+### Changed
+
+- Concentric squircle corner scale (4B · True Soft) replaces the square `0` radii in
+  `src/styles/tokens/_radius.scss`: `2xs: 6px`, `xs: 6px`, `sm: 11px`, `md: 16px`, `lg: 17px`,
+  `xl: 24px`, `pill: 12px`, `round: 999px`.
+- Added progressive `corner-shape: squircle` enhancement under `@supports (corner-shape: squircle)`
+  scoped to `[data-quiet]` in `src/styles/base/_base.scss`.
+- `AppShell` panel radius uses `--q-radius-xl` (`24px`); `ChatComposer` uses `22px`;
+  `ChatMessage` user bubble uses `18px`.
+- `foundry` light theme restores the Original Soft greys (`--q-fg: #3b3b42`, `--q-fg-body: #5b5b63`,
+  `--q-gray-25: #fcfcfc`, `--q-gray-100: #eaeaed`, `--q-shadow-rgb: 27 27 31`) with the soft
+  orange accent (`#e0531a`, text `#b84314`) and muted slate-blue success (`#4a6378`).
+- `foundry-dark` pairs with Original Soft dark greys (`#121316` ground, `#18191d` subtle panel,
+  `#e2e2e6` primary text) and lifted muted orange accent (`#e88456`).
+
 ## 2.2.1
 
 ### Fixed

@@ -1,14 +1,14 @@
-// Tier 2 — radii. Signal is square: every step is 0, so a control, a card and a mark share one
-// corner. The scale stays so a product theme can round a step. --q-radius-round is for what must
-// be a circle to be read: a radio, a spinner, a slider thumb.
+// Tier 2 — radii. Concentric squircle scale (4B · True Soft): outer panes sit widest, inner cards
+// and controls step down cleanly. --q-radius-round stays circular for radios, spinners, dots and
+// slider thumbs.
 :root {
   --q-radius-none: 0;
-  --q-radius-2xs: 0;  // tiny marks inside controls
-  --q-radius-xs: 0;   // checkboxes, tiny chips
-  --q-radius-sm: 0;   // tooltips, menu and nav items, segments
-  --q-radius-md: 0;   // inputs, selects, alerts, avatars
-  --q-radius-lg: 0;   // cards, tables, popovers, toasts
-  --q-radius-xl: 0;   // dialogs, drawers, command palette
-  --q-radius-pill: 0; // buttons, tags, badges: the control shape
+  --q-radius-2xs: 6px;   // tiny marks inside controls, kbd, inline code
+  --q-radius-xs: 6px;    // checkboxes, tiny chips, avatar marks
+  --q-radius-sm: 11px;   // tooltips, menu and nav items, segments, inner rows
+  --q-radius-md: 16px;   // inputs, selects, alerts, tool calls, code blocks
+  --q-radius-lg: 17px;   // cards, tables, popovers, toasts, panels
+  --q-radius-xl: 24px;   // shell panes, dialogs, drawers, command palette
+  --q-radius-pill: 12px; // buttons, tags, badges: concentric squircle control shape
   --q-radius-round: 999px;
 }
