@@ -2,6 +2,26 @@
 
 quiet follows [semver](https://semver.org). Releases are git tags `vX.Y.Z`; nothing is published to a registry.
 
+## 2.4.0
+
+### Changed
+
+- Replaced `Newsreader` serif headings and `Geist Mono` labels with `Geist` Sans across
+  `src/styles/tokens/_typography.scss`. `Geist Mono` stays on `--q-font-mono` for code, IDs, runs,
+  traces, and logs.
+- Dropped the `Newsreader` Google Font import from `src/styles/fonts.css`.
+- Set three Geist variable weight stops (`450` body, `550` labels/KPIs, `600` headings) and
+  stepped dark-mode weights down by `50` (`400` / `500` / `550`) in
+  `src/styles/themes/_foundry-dark.scss` to compensate for optical bloom.
+- Refined the product type scale (`26` page title, `22` h1/metric, `19` h2, `15` h3, `14` body,
+  `11` labels), size-scaled heading tracking (`-0.028em` page title, `-0.022em` h2, `-0.015em` h3,
+  `0` h4), and Geist leading (`1.05` display, `1.15` heading/snug, `1.2` tight, `1.35` compact,
+  `1.5` body).
+- Raised primary heading ink `--q-fg` in `src/styles/themes/_foundry.scss` from `--q-gray-700` to
+  `--q-gray-800`.
+- Aligned `PageHeader.scss`, `Panel.scss`, and `StatCard.scss` title and KPI tokens with the new
+  Geist Sans hierarchy.
+
 ## 2.3.1
 
 ### Fixed
