@@ -53,9 +53,25 @@
 }
 
 // Progressive enhancement: continuous squircle corners across quiet elements.
-// Browsers without corner-shape keep circular border-radius arcs.
+// Browsers without corner-shape keep circular border-radius arcs. Circles stay round.
 @supports (corner-shape: squircle) {
   :where([data-quiet] *) {
     corner-shape: squircle;
+  }
+
+  :where(
+    [data-quiet]
+      :is(
+        .q-spinner__ring,
+        .q-radio__control,
+        .q-radio__dot,
+        .q-status-dot__dot,
+        .q-badge__dot,
+        .q-slider__rail,
+        .q-slider__fill,
+        .q-slider__thumb
+      )
+  ) {
+    corner-shape: round;
   }
 }

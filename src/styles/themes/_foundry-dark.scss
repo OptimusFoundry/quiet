@@ -2,14 +2,14 @@
 [data-theme="foundry-dark"] {
   --q-gray-0: #121316;
   --q-gray-25: #16171a;
-  --q-gray-50: #1a1b1f;
+  --q-gray-50: #18191d;
   --q-gray-100: #26272b;
   --q-gray-200: #3a3b40;
   --q-gray-400: #75757b;
   --q-gray-500: #9a9aa0;
-  --q-gray-600: #b4b4ba;
+  --q-gray-600: #b8b8bf;
   --q-gray-700: #c8c8cd;
-  --q-gray-800: #d6d6dc;
+  --q-gray-800: #e2e2e6;
   --q-gray-900: #ececef;
   --q-molten-500: #e88456;
   --q-cobalt-500: #9eb5c9;
@@ -22,9 +22,9 @@
   --q-mint-100: #17211c;
   --q-shadow-rgb: 0 0 0;
 
-  --q-fg: #e2e2e6;
-  --q-fg-body: #b8b8bf;
-  --q-bg-subtle: #18191d;
+  --q-fg: var(--q-gray-800);
+  --q-fg-body: var(--q-gray-600);
+  --q-bg-subtle: var(--q-gray-50);
   --q-accent: var(--q-molten-500);
   --q-accent-fg: var(--q-accent);
   --q-accent-bg-hover: color-mix(in oklab, var(--q-accent) 85%, white);

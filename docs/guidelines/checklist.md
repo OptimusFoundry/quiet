@@ -28,7 +28,7 @@ the `quiet:quiet-screen-reviewer` agent (apps) use this list. Every item should 
 ## Colour
 - [ ] There are no raw colours. Everything is a tier-2 `--q-*` token (no `--q-<component>-*` token in app CSS).
 - [ ] Text is Ink and its steps (`--q-fg`, `--q-fg-body`, `--q-fg-muted`): no raw grey or palette step.
-- [ ] The accent (Cobalt) is present where it should be (the current nav icon, links, selected and checked states, focus) and nowhere else: never a primary button, a section, panel or page background, or body text. The primary button is Ink, at most one per view.
+- [ ] The accent (`--q-accent`, soft orange) is present where it should be (the current nav icon, links, selected and checked states, focus) and nowhere else: never a primary button, a section, panel or page background, or body text. The primary button is soft Ink, at most one per view.
 - [ ] Ember (`--q-brand`) appears only on the lantern. Orange appears only where something asks a person or warns.
 - [ ] Every status reads without its dot: it has a word and a tinted `Badge` variant; statuses that mean different things look different.
 - [ ] Status hues come from `--q-status-*` through component props: Cobalt allowed, Orange asks a person, red blocked. A panel tint (`Panel tint`) never stands for a status.
@@ -38,14 +38,14 @@ the `quiet:quiet-screen-reviewer` agent (apps) use this list. Every item should 
 ## Type, controls and spacing
 - [ ] The only sizes are 11 / 12 / 14 / 16 / 18 / 22 / 28, each through a component prop, with no `font-size` in screen code.
 - [ ] Titles and metrics are Newsreader, labels Geist Mono, both through components. Sentence case everywhere; no mono caps and no italics; numbers compared in columns are tabular and right-aligned.
-- [ ] Controls are dense and square at one size (`size="sm"`, 32; fields 36). Toolbar and in-panel actions are ghost buttons.
+- [ ] Controls are dense at one size (`size="sm"`, 32; fields 36), using concentric squircle radii (`--q-radius-pill`). Toolbar and in-panel actions are ghost buttons.
 - [ ] Filters and view switches are segmented `Tabs variant="enclosed"`.
 - [ ] Every gap is a job token: inline 8, stack 16, field 24, card-pad 24, block 32, section 48 (comfortable). No 12 / 20 / 28 between blocks and no margins on quiet components.
 - [ ] Gaps step up with structure (inline < stack < field < block < section), so the page doesn't read as one even list.
 
 ## Surfaces and motion
 - [ ] Nothing has a blurred shadow at rest: the frame (panel, pane, current nav item) has a hairline edge. Floating layers (menus, popovers, dialogs, toasts) have an Ink hairline and one soft shadow.
-- [ ] Corners are square, through the `--q-radius-*` step that names the surface, with no raw radius. Only a radio or a spinner is round.
+- [ ] Corners use the concentric `--q-radius-*` step that names the surface, with no raw radius. Radios, spinners, dots, and slider rails/thumbs use `--q-radius-round` and stay circular.
 - [ ] One moving thing per surface: no bounce, no ambient loops, no scroll-triggered motion.
 
 ## Links and icons

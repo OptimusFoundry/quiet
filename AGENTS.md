@@ -34,18 +34,22 @@ TypeScript (strict), formatted and linted by Biome; only SCSS goes through Style
 
 ## One look
 
-quiet has a single look: the Signal brand, as the Hinzel press kit defines it (the landing site's
-`/presskit/` page). Paper ground and Ink text, square corners, Newsreader titles on a Geist body
+quiet has a single look: Original Soft. Whisper-light Paper ground, soft charcoal Ink text,
+a soft orange accent (`#e0531a`), concentric squircle corners, Newsreader titles on a Geist body
 with Geist Mono labels, grounds instead of rules, dense controls, panes over drawers.
 docs/plans/2026-10-12-one-look.md records why there is one look; its colours and shapes are history.
 
 - `data-density` is spacing only: `comfortable` (default) or `compact`.
 - Ink is the primary action: `Button variant="primary"` is `--q-bg-inverse` + `--q-fg-on-inverse`.
-- The accent is Cobalt (`--q-accent`, 7:1 on Paper): links, focus, current, selected, checked.
-  Steps: `--q-accent-fg` (text), `--q-accent-bg`/`-bg-hover` + `--q-fg-on-accent` (fills),
-  `--q-accent-subtle`/`-subtle-hover` (tints), `--q-accent-border`.
+- The accent is soft orange (`--q-accent`: `#e0531a` light, `#e88456` dark): links, focus, current,
+  selected, checked. Steps: `--q-accent-fg` (text, `#b84314` on light), `--q-accent-bg`/`-bg-hover`
+  + `--q-fg-on-accent` (fills), `--q-accent-subtle`/`-subtle-hover` (tints), `--q-accent-border`.
 - Ember is `--q-brand`: the lantern in the logo and the helper, nothing else.
-- Square: every `--q-radius-*` step is 0. `--q-radius-round` is for a radio or a spinner.
+- Concentric squircles: outer panes use `--q-radius-xl` (`24px`), cards `--q-radius-lg` (`17px`),
+  controls `--q-radius-pill` (`12px`), inner rows `--q-radius-sm` (`11px`). `--q-radius-round`
+  stays circular for radios, spinners, dots, and slider rails/thumbs. `_base.scss` applies
+  `corner-shape: squircle` progressively under `@supports (corner-shape: squircle)` while keeping
+  circular elements `round`.
 - Titles and metrics use `--q-font-heading` (Newsreader, weight 400); labels use `--q-font-label`
   (Geist Mono, sentence case).
 - Flat: `--q-shadow-1`/`-2` are hairline edges; floating layers take `--q-shadow-float` (an Ink

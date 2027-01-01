@@ -1,9 +1,9 @@
 # quiet — DESIGN.md
 
 quiet is its own design system with one look: an inset three-pane shell
-with a push inspector, in the Signal brand (the Hinzel press kit): Paper and Ink, a Cobalt accent,
-square corners, Newsreader titles on a Geist body, grounds instead of rules, dense controls, panes
-over drawers. How to build screens with it is in
+with a push inspector, in Original Soft: whisper-light Paper and soft charcoal Ink, a soft orange
+accent, concentric squircle corners, Newsreader titles on a Geist body, grounds instead of rules,
+dense controls, panes over drawers. How to build screens with it is in
 [docs/guidelines/](docs/guidelines/README.md).
 
 It began as a port of the Optimus Foundry "Soft" design system from Claude Design. That mirror was

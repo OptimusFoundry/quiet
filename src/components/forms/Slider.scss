@@ -92,7 +92,7 @@
     top: 50%;
     left: 0;
     height: var(--_rail);
-    border-radius: var(--q-radius-pill);
+    border-radius: var(--q-radius-round);
     transform: translateY(-50%);
   }
 
@@ -113,7 +113,7 @@
     left: calc(var(--_pct) - var(--_k) / 2);
     width: var(--_k);
     height: var(--_k);
-    border-radius: var(--q-radius-pill);
+    border-radius: var(--q-radius-round);
     background: var(--q-slider-thumb-bg);
     // The thumb draws its own ring. An earlier layer's !important beats the global one's (q.utilities).
     outline: none !important;

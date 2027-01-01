@@ -104,7 +104,7 @@
     box-sizing: border-box;
     width: var(--q-badge-dot-size);
     height: var(--q-badge-dot-size);
-    border-radius: var(--q-radius-pill);
+    border-radius: var(--q-radius-round);
     background: var(--q-badge-dot-solid-ink);
 
     &--on-accent {

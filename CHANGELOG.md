@@ -2,6 +2,22 @@
 
 quiet follows [semver](https://semver.org). Releases are git tags `vX.Y.Z`; nothing is published to a registry.
 
+## 2.3.1
+
+### Fixed
+
+- Replaced raw `22px` and `18px` tier-3 radii in `ChatComposer.scss` and `ChatMessage.scss` with
+  `var(--q-radius-xl)` and `var(--q-radius-lg)`.
+- Replaced raw hex values on `--q-fg`, `--q-fg-body`, and `--q-bg-subtle` in
+  `src/styles/themes/_foundry-dark.scss` with `var(--q-gray-800)`, `var(--q-gray-600)`, and
+  `var(--q-gray-50)`.
+- Kept circular elements truly round under `corner-shape: squircle` in `src/styles/base/_base.scss`,
+  and updated `StatusDot.scss`, `Badge.scss`, and `Slider.scss` dots/rails/thumbs to use
+  `--q-radius-round`.
+- Synced `.storybook/theme.ts` with Original Soft colours and rounded chrome radii.
+- Updated `DESIGN.md`, `AGENTS.md`, `docs/guidelines/foundations.md`, and
+  `docs/guidelines/checklist.md` to reflect concentric squircles and the soft orange accent.
+
 ## 2.3.0
 
 ### Changed

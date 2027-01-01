@@ -130,11 +130,13 @@ page layouts: [grid.md](grid.md), [layouts.md](layouts.md), [sections.md](sectio
 
 ## Shape and size
 
-- **Everything is square.** Every `--q-radius-*` step is 0 in foundry, so a button, a field, a
-  `Panel` and a dialog share one corner. Use the step that names the surface (`--q-radius-md` for a
-  field, `--q-radius-lg` for a panel) so a product theme can round it. Never write a raw radius.
-- **Round only to be read:** a radio and a spinner take `--q-radius-round`.
-  Status marks are squares.
+- **Concentric squircle corners.** Every `--q-radius-*` step scales inward from outer panes
+  (`--q-radius-xl`, `24px`) through cards (`--q-radius-lg`, `17px`), fields/blocks
+  (`--q-radius-md`, `16px`), controls (`--q-radius-pill`, `12px`), inner rows (`--q-radius-sm`,
+  `11px`), down to marks (`--q-radius-xs`/`2xs`, `6px`). Browsers with `corner-shape: squircle`
+  render continuous curves. Never write a raw radius.
+- **Round only to be read:** radios, spinners, status dots, badge dots, and slider rails/thumbs
+  take `--q-radius-round` and keep `corner-shape: round`.
 - **Controls are dense.** Buttons, tags, badges, switches and segmented tabs are 32 high
   (`--q-control-sm`, `size="sm"`). Fields (`TextField`, `Select` …) are 36 (`--q-field-md`) with a
   `--q-border-strong` edge.
